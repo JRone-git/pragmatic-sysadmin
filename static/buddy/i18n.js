@@ -39,6 +39,9 @@ const TRANSLATIONS = {
       notNow: "Not now",
       notify: "Notify Me",
       badEmail: "Please enter a valid email.",
+      sent: "Almost done — just press send in your email app.",
+      sendHint: "This opens your email app with the address filled in — just press send.",
+      orWriteTo: "Or write to",
       saved: "✓ You're on the list!"
     },
     checkin: {
@@ -400,6 +403,9 @@ const TRANSLATIONS = {
       notNow: "Ahora no",
       notify: "Avísame",
       badEmail: "Por favor, ingresa un correo válido.",
+      sent: "Ya casi está — solo pulsa enviar en tu app de correo.",
+      sendHint: "Esto abre tu app de correo con la dirección rellenada — solo pulsa enviar.",
+      orWriteTo: "O escribe a",
       saved: "✓ ¡Estás en la lista!"
     },
     checkin: {
@@ -754,6 +760,9 @@ const TRANSLATIONS = {
       notNow: "Pas maintenant",
       notify: "Me prévenir",
       badEmail: "Veuillez entrer un email valide.",
+      sent: "C'est presque fait — il ne reste qu'à appuyer sur envoyer dans votre app de courrier.",
+      sendHint: "Cela ouvre votre app de courrier avec l'adresse pré-remplie — il ne reste qu'à appuyer sur envoyer.",
+      orWriteTo: "Ou écrivez à",
       saved: "✓ Vous êtes inscrit !"
     },
     checkin: {
@@ -1108,6 +1117,9 @@ const TRANSLATIONS = {
       notNow: "Nicht jetzt",
       notify: "Benachrichtigen",
       badEmail: "Bitte geben Sie eine gültige E-Mail ein.",
+      sent: "Fast geschafft — drücken Sie nur noch auf Senden in Ihrer E-Mail-App.",
+      sendHint: "Das öffnet Ihre E-Mail-App mit der ausgefüllten Adresse — drücken Sie nur auf Senden.",
+      orWriteTo: "Oder schreiben Sie an",
       saved: "✓ Sie sind auf der Liste!"
     },
     checkin: {
@@ -1462,6 +1474,9 @@ const TRANSLATIONS = {
       notNow: "Agora não",
       notify: "Avise-me",
       badEmail: "Por favor, insira um email válido.",
+      sent: "Quase lá — é só apertar enviar no seu app de e-mail.",
+      sendHint: "Isso abre o seu app de e-mail com o endereço preenchido — é só apertar enviar.",
+      orWriteTo: "Ou escreva para",
       saved: "✓ Você está na lista!"
     },
     checkin: {
@@ -1816,6 +1831,9 @@ const TRANSLATIONS = {
       notNow: "暂不",
       notify: "通知我",
       badEmail: "请输入有效的邮箱。",
+      sent: "快好了 —— 在你的邮件应用里点发送就行。",
+      sendHint: "这会打开你的邮件应用并填好地址 —— 点发送就行。",
+      orWriteTo: "或者写信到",
       saved: "✓ 已加入列表！"
     },
     checkin: {
@@ -2170,6 +2188,9 @@ const TRANSLATIONS = {
       notNow: "Ei nyt",
       notify: "Ilmoita minulle",
       badEmail: "Anna kelvollinen sähköposti.",
+      sent: "Melkein valmista — paina vain lähetä sähköpostisovelluksessa.",
+      sendHint: "Tämä avaa sähköpostisovelluksen osoitteen täytettynä — paina vain lähetä.",
+      orWriteTo: "Tai kirjoita osoitteeseen",
       saved: "✓ Olet listalla!"
     },
     checkin: {

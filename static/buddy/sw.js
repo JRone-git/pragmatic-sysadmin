@@ -34,7 +34,7 @@
  * handler drops the old cache.
  */
 
-const CACHE = 'buddy-da02bcbc3802';
+const CACHE = 'buddy-2c0f7700cb28';
 
 const SHELL = [
   './',

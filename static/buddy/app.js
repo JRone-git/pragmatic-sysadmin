@@ -1105,6 +1105,10 @@ $('#check-scam').addEventListener('click', () => {
   recordEvent('buddy_scam_check', { result: result.level });
 });
 // ========== UPGRADE MODAL ==========
+// The address the waitlist mail goes to. The same address the rest of the
+// site uses, so there is one place to change it if it ever moves.
+const BUDDY_CONTACT = 'pragmatic@pragmaticsysadmin.help';
+
 $('#upgrade-btn').addEventListener('click', () => $('#upgrade-modal').classList.add('show'));
 $('#upgrade-cancel').addEventListener('click', () => $('#upgrade-modal').classList.remove('show'));
 $('#upgrade-save').addEventListener('click', () => {
@@ -1119,7 +1123,22 @@ $('#upgrade-save').addEventListener('click', () => {
   recordEvent('buddy_upgrade_interest');
   $('#upgrade-email').value = '';
   $('#upgrade-modal').classList.remove('show');
-  toast(t('upgrade.saved'));
+
+  // The waitlist used to save the address on the phone and stop there.
+  // That meant the promise "leave your email and we'll let you know" could
+  // never be kept: the only copy of the address was on the reader's own
+  // device, and the person who would send the news never saw it.
+  //
+  // Now the address opens in the reader's own mail app, pre-filled, and
+  // they press send. Nothing is sent without them asking for it, and the
+  // address they typed is the one that arrives.
+  const subject = encodeURIComponent('Buddy Plus — please let me know when it launches');
+  const body = encodeURIComponent(
+    'Please let me know when Buddy Plus launches.\n\n' +
+    'The email address to use: ' + email + '\n'
+  );
+  toast(t('upgrade.sent'));
+  window.location.href = 'mailto:' + encodeURIComponent(BUDDY_CONTACT) + '?subject=' + subject + '&body=' + body;
 });
 
 // ========== LANGUAGE MODAL ==========
