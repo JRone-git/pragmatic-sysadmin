@@ -50,11 +50,17 @@ buddy/
 ├── i18n.js          — translations for all 7 languages (268 keys each)
 ├── scam-patterns.js — the scam word lists, one set per language
 ├── analytics.js     — anonymous usage counts (cookieless, switchable)
-├── sw.js            — offline service worker
-└── README.md        — this file
+└── sw.js            — offline service worker
 ```
 
 No build step. No dependencies. Pure HTML/CSS/JS.
+
+This file used to live at `static/buddy/README.md`, which meant Hugo
+published it: it was readable at `pragmaticsysadmin.help/buddy/README.md`.
+It describes what the site is trying to achieve and what the thresholds
+are for acting on it, which is not for the public to read. It lives in
+`docs/` now, next to the other internal documentation, and is not
+published.
 
 ## Install on pragmaticsysadmin.help
 

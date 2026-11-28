@@ -23,6 +23,10 @@ Hugo static site for [pragmaticsysadmin.help](https://pragmaticsysadmin.help).
 │   ├── generate-products.sh  # ⭐ Generate sales pages from catalog
 │   └── scan-posts.sh         # ⭐ Find posts with product potential
 ├── products/             # Source product files (zips, scripts, guides)
+├── docs/                 # Internal documentation (not published)
+│   ├── buddy.md          # Buddy app: structure, i18n, scam checker, metrics
+│   ├── BLOGFORGE.md
+│   └── PROMOTION.md
 └── hugo.toml             # Hugo config + main menu
 ```
 
