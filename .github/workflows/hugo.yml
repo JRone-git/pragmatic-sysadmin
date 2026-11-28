@@ -42,6 +42,39 @@ jobs:
       - name: Build
         run: hugo --minify --buildFuture --environment production --cleanDestinationDir --gc
 
+      - name: Setup Node
+        # Buddy's tests run on Node. Pin it: jsdom 31 asks for
+        # node >= 22.22.2, and the runner image's default Node drifts
+        # without notice. A build gate that fails because the runner
+        # moved is a gate people learn to ignore.
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install Buddy test dependencies
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Check Buddy still works
+        # Buddy is the site's flagship app and its tests were never run by
+        # the build - they ran when somebody remembered, which in practice
+        # meant never. The Notes section shipped broken for months because
+        # of it.
+        #
+        # These suites cover the failure modes that never raise an error:
+        # a translation key rendering as raw text, a scam in Finnish that
+        # the English-only checker waves through, and a malformed saved
+        # state that blanks the whole app.
+        run: npm run test:buddy
+
+      - name: Check Buddy in a real browser
+        # The unit suites check structure. These drive the thing a person
+        # actually does: set a PIN, save a note, open the app with no
+        # signal.
+        run: npm run test:buddy:browser
+
       - name: Check affiliate links earn what they promise
         # The site once claimed a commission on links that carried no
         # tracking at all. This check makes that impossible to reintroduce:

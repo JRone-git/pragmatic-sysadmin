@@ -837,6 +837,13 @@
 **/package-lock.json
 **/.npm/
 
+# ...except the one at the root. Buddy's test suites are a build gate
+# now, and a gate that resolves a new version of a dependency on every
+# run is a gate that breaks for reasons that have nothing to do with the
+# code. Pinning the lockfile means a red build means the change broke
+# something, not that jsdom published a release on a Friday.
+!/package-lock.json
+
 # Yarn
 **/yarn.lock
 **/.yarn/
