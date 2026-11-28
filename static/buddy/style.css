@@ -762,6 +762,30 @@ textarea:focus, input:focus {
   border: 2px solid #E8D88C;
   color: #6B5520;
 }
+/* One weak signal. A gentle nudge, not an alarm — the checker used to
+   paint this red and it used to cry wolf on ordinary family messages. */
+.result.maybe {
+  background: #FDF6E3;
+  border: 2px solid #E8D88C;
+  color: #6B5520;
+}
+/* Several strong signals. Louder than .warn on purpose. */
+.result.danger {
+  background: #FBE7E2;
+  border: 2px solid var(--warn);
+  color: #6E2415;
+}
+
+/* Which language the checker read. A checker that only knows English
+   must not look like it read the whole message. */
+.result-note {
+  margin: 0.5rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+  text-align: left;
+}
+.result-note.hidden { display: none; }
 
 /* ============ TOPICS ============ */
 .topics { display: grid; gap: 0.75rem; margin-top: 1rem; }

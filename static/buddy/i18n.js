@@ -98,6 +98,9 @@ const TRANSLATIONS = {
       tooShort: "⚠️ Please paste the full message — I need at least a sentence or two to check it.",
       clean: "✅ I don't see the usual warning signs. That doesn't mean it's 100% safe — when in doubt, call the person or company directly using a phone number you look up yourself (not one from the message).",
       risky: "🚨 This looks risky. I spotted {n} warning sign{s}: {hits}. Don't click any links. Don't send money or share codes. Call someone you trust before doing anything.",
+      maybe: "⚠️ One thing about this message looks a little odd. If it asks for money, your details or a code, don't act on it — call the person or company directly on a number you look up yourself.",
+      danger: "🚨 This has {n} warning sign{s}: {hits}. Don't reply, don't click any links, don't send money or codes. Call the person or company directly on a number you look up yourself.",
+      languageNote: "I looked for scam wording in {lang}, and for links and shouting in any language.",
       trustedTitle: "Trusted Numbers",
       trustedHint: "These are the people you trust. If they ask for money or info, double-check by calling them back on a number you know is theirs.",
       emptyTrusted: "Add people you trust from \"My People\" on the home screen.",
@@ -117,7 +120,9 @@ const TRANSLATIONS = {
       sensitive: "Asks for sensitive info",
       familyEmergency: "Family emergency scam",
       threat: "Fear-based threats",
-      fakeCompany: "Fake company notice"
+      fakeCompany: "Fake company notice",
+      shortener: "A shortened link that hides where it goes",
+      shouting: "Shouting in capital letters",
     },
     topics: {
       screenshotIphone: {
@@ -522,6 +527,9 @@ const TRANSLATIONS = {
       tooShort: "⚠️ Pega el mensaje completo — necesito al menos una o dos frases para revisarlo.",
       clean: "✅ No veo las señales de alerta usuales. Eso no significa que sea 100% seguro — si tienes dudas, llama directamente usando un número que tú mismo busques.",
       risky: "🚨 Esto parece riesgoso. Detecté {n} señal{es} de alerta: {hits}. No hagas clic en enlaces. No envíes dinero ni códigos. Llama a alguien de confianza antes de actuar.",
+      maybe: "⚠️ Algo en este mensaje se ve un poco raro. Si te pide dinero, tus datos o un código, no actúes — llama directamente a la persona o la empresa con un número que tú busques.",
+      danger: "🚨 Esto tiene {n} señal{es} de alerta: {hits}. No respondas, no hagas clic en enlaces, no envíes dinero ni códigos. Llama directamente a la persona o la empresa con un número que tú busques.",
+      languageNote: "Busqué señales de estafa en {lang}, y enlaces y mayúsculas en cualquier idioma.",
       trustedTitle: "Números de Confianza",
       trustedHint: "Estas son las personas en las que confías. Si piden dinero, verifica llamándolas a un número que ya conoces.",
       emptyTrusted: "Agrega personas de confianza desde \"Mis Personas\" en el inicio.",
@@ -565,7 +573,9 @@ const TRANSLATIONS = {
       sensitive: "Pide información sensible",
       familyEmergency: "Estafa familiar de emergencia",
       threat: "Amenazas de miedo",
-      fakeCompany: "Aviso falso de empresa"
+      fakeCompany: "Aviso falso de empresa",
+      shortener: "Un enlace corto que esconde a dónde lleva",
+      shouting: "Gritando en mayúsculas",
     },
     topics: {
       screenshotIphone: {
@@ -863,6 +873,9 @@ const TRANSLATIONS = {
       tooShort: "⚠️ Collez le message complet — j'ai besoin d'au moins une ou deux phrases.",
       clean: "✅ Je ne vois pas les signes d'alerte habituels. Cela ne signifie pas que c'est sûr à 100 % — en cas de doute, appelez directement en utilisant un numéro que vous avez trouvé vous-même.",
       risky: "🚨 Cela semble risqué. J'ai repéré {n} signe{s} d'alerte : {hits}. Ne cliquez pas sur les liens. N'envoyez pas d'argent ni de codes. Appelez quelqu'un de confiance avant d'agir.",
+      maybe: "⚠️ Quelque chose dans ce message semble un peu bizarre. S'il demande de l'argent, vos informations ou un code, n'agissez pas — appelez directement la personne ou l'entreprise à un numéro que vous cherchez vous-même.",
+      danger: "🚨 Ce message contient {n} signal{s} d'alerte : {hits}. Ne répondez pas, ne cliquez sur aucun lien, n'envoyez ni argent ni codes. Appelez directement la personne ou l'entreprise à un numéro que vous cherchez vous-même.",
+      languageNote: "J'ai cherché des mots d'arnaque en {lang}, et des liens et des majuscules dans n'importe quelle langue.",
       trustedTitle: "Numéros de confiance",
       trustedHint: "Voici les personnes en qui vous avez confiance. Si elles demandent de l'argent, vérifiez en les rappelant à un numéro que vous connaissez.",
       emptyTrusted: "Ajoutez des proches de confiance depuis \"Mes Proches\" sur l'accueil.",
@@ -906,7 +919,9 @@ const TRANSLATIONS = {
       sensitive: "Demande d'infos sensibles",
       familyEmergency: "Arnaque urgence familiale",
       threat: "Menaces effrayantes",
-      fakeCompany: "Faux avis d'entreprise"
+      fakeCompany: "Faux avis d'entreprise",
+      shortener: "Un lien raccourci qui cache sa destination",
+      shouting: "Des cris en majuscules",
     },
     topics: {
       screenshotIphone: {
@@ -1204,6 +1219,9 @@ const TRANSLATIONS = {
       tooShort: "⚠️ Bitte die ganze Nachricht einfügen — ich brauche mindestens ein bis zwei Sätze.",
       clean: "✅ Ich sehe keine üblichen Warnzeichen. Das heißt nicht, dass es zu 100 % sicher ist — im Zweifel rufen Sie direkt an mit einer Nummer, die Sie selbst nachgeschlagen haben.",
       risky: "🚨 Das sieht riskant aus. Ich habe {n} Warnzeichen gefunden: {hits}. Klicken Sie keine Links an. Senden Sie kein Geld und keine Codes. Rufen Sie vorher jemanden an, dem Sie vertrauen.",
+      maybe: "⚠️ Irgendetwas an dieser Nachricht sieht etwas seltsam aus. Wenn sie nach Geld, Ihren Daten oder einem Code fragt, handeln Sie nicht — rufen Sie die Person oder Firma direkt an unter einer Nummer, die Sie selbst nachschlagen.",
+      danger: "🚨 Das hier hat {n} Warnzeichen: {hits}. Antworten Sie nicht, klicken Sie auf keine Links, senden Sie kein Geld und keine Codes. Rufen Sie die Person oder Firma direkt an unter einer Nummer, die Sie selbst nachschlagen.",
+      languageNote: "Ich habe nach Betrugswörtern auf {lang} gesucht und nach Links und Großschreibung in jeder Sprache.",
       trustedTitle: "Vertrauenswürdige Nummern",
       trustedHint: "Das sind die Menschen, denen Sie vertrauen. Wenn sie nach Geld fragen, prüfen Sie es, indem Sie sie unter einer bekannten Nummer zurückrufen.",
       emptyTrusted: "Fügen Sie vertrauenswürdige Personen unter \"Meine Leute\" hinzu.",
@@ -1247,7 +1265,9 @@ const TRANSLATIONS = {
       sensitive: "Fragt nach sensiblen Daten",
       familyEmergency: "Familien-Notfall-Betrug",
       threat: "Angstbasierte Drohungen",
-      fakeCompany: "Falsche Firmenmitteilung"
+      fakeCompany: "Falsche Firmenmitteilung",
+      shortener: "Ein gekürzter Link, der sein Ziel versteckt",
+      shouting: "Schreiende Großschreibung",
     },
     topics: {
       screenshotIphone: {
@@ -1545,6 +1565,9 @@ const TRANSLATIONS = {
       tooShort: "⚠️ Cole a mensagem completa — preciso de pelo menos uma ou duas frases para checar.",
       clean: "✅ Não vejo os sinais de alerta comuns. Isso não significa 100% seguro — na dúvida, ligue diretamente usando um número que você mesmo procurar.",
       risky: "🚨 Isso parece arriscado. Encontrei {n} indício{s} de alerta: {hits}. Não clique em links. Não envie dinheiro nem códigos. Ligue para alguém de confiança antes de agir.",
+      maybe: "⚠️ Algo nesta mensagem parece um pouco estranho. Se ela pedir dinheiro, seus dados ou um código, não aja — ligue direto para a pessoa ou empresa em um número que você mesmo procurar.",
+      danger: "🚨 Isto tem {n} indício{s} de alerta: {hits}. Não responda, não clique em links, não envie dinheiro nem códigos. Ligue direto para a pessoa ou empresa em um número que você mesmo procurar.",
+      languageNote: "Procurei palavras de golpe em {lang}, e links e letras maiúsculas em qualquer idioma.",
       trustedTitle: "Números de Confiança",
       trustedHint: "Estas são as pessoas em quem você confia. Se pedirem dinheiro, confirme ligando de volta para um número que você já conhece.",
       emptyTrusted: "Adicione pessoas de confiança em \"Minhas Pessoas\" no início.",
@@ -1588,7 +1611,9 @@ const TRANSLATIONS = {
       sensitive: "Pede informação sensível",
       familyEmergency: "Golpe de emergência familiar",
       threat: "Ameaças com medo",
-      fakeCompany: "Aviso falso de empresa"
+      fakeCompany: "Aviso falso de empresa",
+      shortener: "Um link encurtado que esconde para onde ele vai",
+      shouting: "Gritando em letras maiúsculas",
     },
     topics: {
       screenshotIphone: {
@@ -1886,6 +1911,9 @@ const TRANSLATIONS = {
       tooShort: "⚠️ 请粘贴完整消息 — 我至少需要一两句话。",
       clean: "✅ 我没看到常见的诈骗信号。但不代表 100% 安全 — 如有疑问，请用您自己查到的电话号码直接拨打。",
       risky: "🚨 这看起来有风险。我发现了 {n} 个警告信号：{hits}。不要点击链接。不要转账或发送验证码。先打电话给您信任的人。",
+      maybe: "⚠️ 这条消息有些地方看起来不太对。如果它要钱、要你的个人信息或验证码，不要照做 —— 用你自己查到的号码直接打给对方或公司。",
+      danger: "🚨 这条消息有 {n} 个危险信号：{hits}。不要回复，不要点任何链接，不要转账或提供验证码。用你自己查到的号码直接打给对方或公司。",
+      languageNote: "我用{lang}查了诈骗用语，也用任何语言查了链接和大写字母。",
       trustedTitle: "可信电话",
       trustedHint: "这些都是您信任的人。如果他们要钱，请用您已知的号码回拨确认。",
       emptyTrusted: "请到首页的 \"我的家人\" 添加可信任的联系人。",
@@ -1929,7 +1957,9 @@ const TRANSLATIONS = {
       sensitive: "索要敏感信息",
       familyEmergency: "家人紧急骗局",
       threat: "恐吓威胁",
-      fakeCompany: "假冒公司通知"
+      fakeCompany: "假冒公司通知",
+      shortener: "隐藏真实地址的短链接",
+      shouting: "用大写字母大喊",
     },
     topics: {
       screenshotIphone: {
@@ -2227,6 +2257,9 @@ const TRANSLATIONS = {
       tooShort: "⚠️ Liitä koko viesti — tarvitsen ainakin yhden tai kaksi lausetta.",
       clean: "✅ En näe tavallisia varoitusmerkkejä. Se ei tarkoita 100 %:n turvallisuutta — epäselvissä tapauksissa soita suoraan numeroon, jonka olet itse hakenut.",
       risky: "🚨 Tämä vaikuttaa riskialttiilta. Löysin {n} mahdollista vaaraa: {hits}. Älä klikkaa linkkejä. Älä lähetä rahaa tai koodeja. Soita luotetulle henkilölle ennen toimimista.",
+      maybe: "⚠️ Tässä viestissä on jotain outoa. Jos se pyytää rahaa, tietojasi tai koodia, älä toimi — soita henkilölle tai yritykselle suoraan numerolla, jonka itse etsit.",
+      danger: "🚨 Tässä on {n} varoitusta: {hits}. Älä vastaa, älä klikkaa linkkejä, älä lähetä rahaa tai koodeja. Soita henkilölle tai yritykselle suoraan numerolla, jonka itse etsit.",
+      languageNote: "Etsin huijaussanoja kielellä {lang} sekä linkkejä ja isoja kirjaimia kaikilla kielillä.",
       trustedTitle: "Luotetut numerot",
       trustedHint: "Nämä ovat henkilöitä, joihin luotat. Jos he pyytävät rahaa, varmista soittamalla takaisin numeroon, jonka tiedät.",
       emptyTrusted: "Lisää luotettuja henkilöitä etusivun \"Läheiseni\"-kohdassa.",
@@ -2270,7 +2303,9 @@ const TRANSLATIONS = {
       sensitive: "Pyytää arkaluonteisia tietoja",
       familyEmergency: "Perheen hätäviesti-huijaus",
       threat: "Pelotteluuhkaukset",
-      fakeCompany: "Valeyritysilmoitus"
+      fakeCompany: "Valeyritysilmoitus",
+      shortener: "Lyhennetty linkki, joka piilottaa määränpäänsä",
+      shouting: "Huutamista isoilla kirjaimilla",
     },
     topics: {
       screenshotIphone: {

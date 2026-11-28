@@ -549,37 +549,195 @@ function renderSafetyList() {
 }
 
 // ========== SCAM CHECK ==========
-const SCAM_PATTERNS = [
-  { re: /\b(act now|act fast|urgent|immediately|right away|don'?t delay|24 hours|as soon as possible)\b/i, label: 'urgency' },
-  { re: /\b(wire transfer|gift card|bitcoin|crypto|western union|money order|cash app|venmo|zelle)\b/i, label: 'payment' },
-  { re: /\b(IRS|Social Security|Medicare|policeman|sheriff|court|dea|fbi|tax authority)\b/i, label: 'authority' },
-  { re: /\b(verify your account|confirm your identity|update (your )?payment|suspend(ed)? account|reactivate)\b/i, label: 'verify' },
-  { re: /\b(click here|tap (the )?link|open (this|the) link)\b/i, label: 'link' },
-  { re: /\b(congratulations|you'?ve won|selected|winner|claim your prize|free gift|lucky)\b/i, label: 'prize' },
-  { re: /\b(password|social security number|credit card number|pin number|bank account|routing number)\b/i, label: 'sensitive' },
-  { re: /\b(grandma|grandpa|mom|dad|mother|father).*\b(emergency|accident|hospital|arrest|jail)\b/i, label: 'familyEmergency' },
-  { re: /\b(arrested|warrant|jail|lawsuit|legal action|consequences)\b/i, label: 'threat' },
-  { re: /\b(amazon|apple|microsoft|netflix|geico|bank).*(refund|charge|unauthorized|suspicious|locked)\b/i, label: 'fakeCompany' }
+//
+// Hits are scored, not counted. One weak signal is a nudge; several strong
+// signals are an alarm. The pattern data lives in scam-patterns.js, which is
+// loaded before this file — see the comment at the top of it for why the
+// patterns have to be per language.
+
+const SIGNAL_WEIGHT = {
+  urgency: 2, payment: 3, authority: 1, verify: 2, link: 1, prize: 2,
+  sensitive: 2, threat: 2, familyEmergency: 3, fakeCompany: 2
+};
+
+// Signals that work whatever language the message is in, because they are
+// about the shape of a message rather than its words.
+const NEUTRAL_SIGNALS = [
+  { label: 'link', weight: 1, re: /(https?:\/\/|www\.)\S+/i },
+  { label: 'shortener', weight: 2, re: /\b(bit\.ly|tinyurl\.com|t\.co|goo\.gl|ow\.ly|is\.gd|cutt\.ly|rebrand\.ly|shorturl\.at|t\.ly|tiny\.cc|rb\.gy)\b/i },
+  { label: 'shouting', weight: 1, re: /\b[A-Z]{8,}\b/ }
 ];
+
+const CJK_LANGS = new Set(['zh']);
+
+// How far apart a pair of words can be and still count as one phrase:
+// "Mum" and "hospital", "Amazon" and "refund".
+const PAIR_WINDOW = 60;
+
+function escapePhrase(p) {
+  return p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+// Builds a case-insensitive matcher for a list of phrases.
+//
+// Latin scripts get letter boundaries so "urgent" does not fire twice on
+// "urgently". A plain \b cannot do this job on its own: JavaScript's \b only
+// knows about ASCII word characters, so a phrase ending in an accented
+// character ("sofort" is fine, but "über" is not) would never match.
+// Chinese has no word boundaries at all, so those languages match on plain
+// substrings.
+function phraseMatcher(phrases, lang) {
+  if (!phrases || !phrases.length) return null;
+  const escaped = phrases
+    .map(escapePhrase)
+    .sort((a, b) => b.length - a.length)
+    .join('|');
+  if (CJK_LANGS.has(lang)) return new RegExp(escaped, 'iu');
+  return new RegExp(`(?:^|[^\\p{L}\\p{N}])(?:${escaped})(?![\\p{L}\\p{N}])`, 'iu');
+}
+
+// The matchers are built once. Rebuilding a dozen regexes on every keypress
+// on an old phone is not free.
+let SCAM_MATCHERS = null;
+function scamMatchers() {
+  if (SCAM_MATCHERS) return SCAM_MATCHERS;
+  SCAM_MATCHERS = {};
+  for (const lang of SCAM_LANGS) {
+    const bySignal = {};
+    const words = SCAM_WORDS[lang] || {};
+    for (const signal of Object.keys(words)) {
+      // `sensitive` has its own matcher, below.
+      if (signal === 'sensitive') continue;
+      bySignal[signal] = phraseMatcher(words[signal], lang);
+    }
+    SCAM_MATCHERS[lang] = bySignal;
+  }
+  return SCAM_MATCHERS;
+}
+
+// The `sensitive` signal fires only when a sensitive phrase and a demand
+// verb share a sentence. "Your social security number is not required for
+// this appointment" mentions a sensitive thing without asking for it, and
+// flagging that is how a checker teaches people to ignore it.
+function sensitiveHit(text, lang) {
+  const words = SCAM_WORDS[lang];
+  const demands = SCAM_DEMANDS[lang];
+  if (!words || !words.sensitive || !demands) return false;
+  const nounRe = phraseMatcher(words.sensitive, lang);
+  const demandRe = phraseMatcher(demands, lang);
+  if (!nounRe || !demandRe) return false;
+
+  const sentences = text.split(/[.!?\n;]+/);
+  for (const s of sentences) {
+    if (!s.trim()) continue;
+    if (!nounRe.test(s)) continue;
+    if (demandRe.test(s)) return true;
+  }
+
+  // A stated value is a request in disguise: "your verification code is
+  // 839104". The number has to sit right next to the phrase.
+  const escaped = words.sensitive
+    .map(escapePhrase)
+    .sort((a, b) => b.length - a.length)
+    .join('|');
+  if (CJK_LANGS.has(lang)) {
+    return new RegExp(`(?:${escaped})[^\\n]{0,12}?\\d{4,}`, 'iu').test(text);
+  }
+  return new RegExp(
+    `(?:^|[^\\p{L}\\p{N}])(?:${escaped})(?![\\p{L}\\p{N}])[^.!?\\n]{0,15}?\\b(?:is|was|are|:)\\b[^.!?\\n]{0,15}?\\d{4,}`,
+    'iu'
+  ).test(text);
+}
+
+// Two signals are about two things appearing near each other. The distance
+// limit stops "Mum" in one sentence and "hospital" in the next from
+// matching each other.
+function pairHit(text, lang, signal) {
+  const pair = (SCAM_PAIRS[lang] || {})[signal];
+  if (!pair) return false;
+  const whoRe = phraseMatcher(pair.who, lang);
+  const whatRe = phraseMatcher(pair.what, lang);
+  if (!whoRe || !whatRe) return false;
+  const global = new RegExp(whatRe.source, whatRe.flags + 'g');
+  let m;
+  while ((m = global.exec(text)) !== null) {
+    const before = ' ' + text.slice(Math.max(0, m.index - PAIR_WINDOW), m.index);
+    if (whoRe.test(before)) return true;
+    if (m.index === global.lastIndex) global.lastIndex++;
+  }
+  return false;
+}
+
+// Scores a message in one language. Returns the total weight and the
+// signals that fired.
+function scoreText(text, lang) {
+  const hits = new Map();
+  const add = (label, weight) => {
+    hits.set(label, Math.max(hits.get(label) || 0, weight));
+  };
+
+  const bySignal = scamMatchers()[lang] || {};
+  for (const signal of Object.keys(bySignal)) {
+    const re = bySignal[signal];
+    if (re && re.test(text)) add(signal, SIGNAL_WEIGHT[signal] || 1);
+  }
+
+  if (sensitiveHit(text, lang)) add('sensitive', SIGNAL_WEIGHT.sensitive);
+  if (pairHit(text, lang, 'familyEmergency')) add('familyEmergency', SIGNAL_WEIGHT.familyEmergency);
+  if (pairHit(text, lang, 'fakeCompany')) add('fakeCompany', SIGNAL_WEIGHT.fakeCompany);
+
+  for (const n of NEUTRAL_SIGNALS) {
+    if (n.re.test(text)) add(n.label, n.weight);
+  }
+
+  let score = 0;
+  for (const w of hits.values()) score += w;
+  return { score, hits };
+}
 
 function checkScam(text) {
   const trimmed = (text || '').trim();
   if (trimmed.length < 10) {
-    return { level: 'neutral', msg: t('safety.tooShort') };
-  }
-  const hits = [];
-  for (const p of SCAM_PATTERNS) if (p.re.test(trimmed)) hits.push(t(`scamPatterns.${p.label}`));
-
-  if (hits.length === 0) {
-    return { level: 'ok', msg: t('safety.clean') };
+    return { level: 'neutral', msg: t('safety.tooShort'), score: 0, lang: getLang() };
   }
 
-  const joined = hits.join('; ');
-  const n = hits.length;
-  return {
-    level: 'warn',
-    msg: t('safety.risky', { n, s: n, hits: joined })
-  };
+  const primary = getLang();
+  let best = scoreText(trimmed, primary);
+  let usedLang = primary;
+
+  // A Finnish user may paste an English message, and a parent who reads two
+  // languages may paste either one. If the app's own language found nothing,
+  // try the rest before saying "no warning signs" — saying that about a
+  // scam is the worst thing this screen can do.
+  if (best.score === 0) {
+    for (const lang of SCAM_LANGS) {
+      if (lang === primary) continue;
+      const alt = scoreText(trimmed, lang);
+      if (alt.score > best.score) { best = alt; usedLang = lang; }
+    }
+  }
+
+  const labels = Array.from(best.hits.keys());
+  const n = labels.length;
+  const joined = labels.map(l => t(`scamPatterns.${l}`)).join('; ');
+
+  let level, msg;
+  if (best.score === 0) {
+    level = 'ok';
+    msg = t('safety.clean');
+  } else if (best.score <= 1) {
+    level = 'maybe';
+    msg = t('safety.maybe');
+  } else if (best.score < 4) {
+    level = 'warn';
+    msg = t('safety.risky', { n, s: n, hits: joined });
+  } else {
+    level = 'danger';
+    msg = t('safety.danger', { n, s: n, hits: joined });
+  }
+
+  const langName = (TRANSLATIONS[usedLang] && TRANSLATIONS[usedLang].meta.nativeName) || usedLang;
+  return { level, msg, score: best.score, lang: usedLang, langName };
 }
 
 // ========== TOPICS ==========
@@ -828,8 +986,15 @@ $('#check-scam').addEventListener('click', () => {
   const out = $('#scam-result');
   out.className = `result show ${result.level}`;
   out.textContent = result.msg;
+  // Say which language was checked. A checker that only reads English
+  // words must not imply it read the whole message.
+  const note = $('#scam-note');
+  if (note) {
+    note.textContent = result.lang ? t('safety.languageNote', { lang: result.langName }) : '';
+    note.classList.toggle('hidden', !result.lang);
+  }
+  recordEvent('buddy_scam_check', { result: result.level });
 });
-
 // ========== UPGRADE MODAL ==========
 $('#upgrade-btn').addEventListener('click', () => $('#upgrade-modal').classList.add('show'));
 $('#upgrade-cancel').addEventListener('click', () => $('#upgrade-modal').classList.remove('show'));
