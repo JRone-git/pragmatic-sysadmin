@@ -106,6 +106,9 @@ const TRANSLATIONS = {
       emptyTrusted: "Add people you trust from \"My People\" on the home screen.",
       call911: "🚨 Call {number}"
     },
+    storage: {
+      warn: "This browser is blocking storage, so Buddy cannot save your changes. Everything still works, but it will forget when you close this tab.",
+    },
     help: {
       title: "How Can I Help?",
       hint: "Step-by-step guides for common phone tasks."
@@ -535,6 +538,9 @@ const TRANSLATIONS = {
       emptyTrusted: "Agrega personas de confianza desde \"Mis Personas\" en el inicio.",
       call911: "🚨 Llamar al {number}"
     },
+    storage: {
+      warn: "Este navegador está bloqueando el almacenamiento, así que Buddy no puede guardar tus cambios. Todo sigue funcionando, pero olvidará todo cuando cierres esta pestaña.",
+    },
     help: {
       title: "¿Cómo Puedo Ayudar?",
       hint: "Guías paso a paso para tareas comunes del teléfono."
@@ -880,6 +886,9 @@ const TRANSLATIONS = {
       trustedHint: "Voici les personnes en qui vous avez confiance. Si elles demandent de l'argent, vérifiez en les rappelant à un numéro que vous connaissez.",
       emptyTrusted: "Ajoutez des proches de confiance depuis \"Mes Proches\" sur l'accueil.",
       call911: "🚨 Appeler le {number}"
+    },
+    storage: {
+      warn: "Ce navigateur bloque le stockage, donc Buddy ne peut pas enregistrer vos modifications. Tout fonctionne, mais il oubliera tout quand vous fermerez cet onglet.",
     },
     help: {
       title: "Comment Puis-je Aider ?",
@@ -1227,6 +1236,9 @@ const TRANSLATIONS = {
       emptyTrusted: "Fügen Sie vertrauenswürdige Personen unter \"Meine Leute\" hinzu.",
       call911: "🚨 {number} anrufen"
     },
+    storage: {
+      warn: "Dieser Browser blockiert den Speicher, daher kann Buddy Ihre Änderungen nicht speichern. Alles funktioniert, aber er vergisst alles, wenn Sie diesen Tab schließen.",
+    },
     help: {
       title: "Wie Kann Ich Helfen?",
       hint: "Schritt-für-Schritt-Anleitungen für häufige Aufgaben am Telefon."
@@ -1572,6 +1584,9 @@ const TRANSLATIONS = {
       trustedHint: "Estas são as pessoas em quem você confia. Se pedirem dinheiro, confirme ligando de volta para um número que você já conhece.",
       emptyTrusted: "Adicione pessoas de confiança em \"Minhas Pessoas\" no início.",
       call911: "🚨 Ligar {number}"
+    },
+    storage: {
+      warn: "Este navegador está bloqueando o armazenamento, então o Buddy não consegue salvar suas alterações. Tudo continua funcionando, mas ele vai esquecer quando você fechar esta aba.",
     },
     help: {
       title: "Como Posso Ajudar?",
@@ -1919,6 +1934,9 @@ const TRANSLATIONS = {
       emptyTrusted: "请到首页的 \"我的家人\" 添加可信任的联系人。",
       call911: "🚨 拨打 {number}"
     },
+    storage: {
+      warn: "这个浏览器阻止了存储，所以 Buddy 无法保存你的更改。所有功能都正常，但关掉这个标签页后就会忘记。",
+    },
     help: {
       title: "我能帮您做什么？",
       hint: "手机常见操作的一步步教程。"
@@ -2264,6 +2282,9 @@ const TRANSLATIONS = {
       trustedHint: "Nämä ovat henkilöitä, joihin luotat. Jos he pyytävät rahaa, varmista soittamalla takaisin numeroon, jonka tiedät.",
       emptyTrusted: "Lisää luotettuja henkilöitä etusivun \"Läheiseni\"-kohdassa.",
       call911: "🚨 Soita {number}"
+    },
+    storage: {
+      warn: "Tämä selain estää tallennuksen, joten Buddy ei voi tallentaa muutoksiasi. Kaikki toimii, mutta se unohtaa kaiken, kun suljet tämän välilehden.",
     },
     help: {
       title: "Miten Voin Auttaa?",

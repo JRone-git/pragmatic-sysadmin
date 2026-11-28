@@ -390,6 +390,22 @@ input, textarea, select { font-family: inherit; font-size: 1rem; }
 }
 .foot a { color: var(--accent); font-weight: 500; }
 
+/* ============ STORAGE WARNING ============ */
+/* The browser will not let Buddy save. Say so, rather than letting a
+   person believe their notes are safe when they are not. */
+.storage-warn {
+  margin: 0.6rem 0 0;
+  padding: 0.6rem 0.75rem;
+  background: #FDF6E3;
+  border: 2px solid #E8D88C;
+  border-radius: 10px;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: #6B5520;
+  text-align: left;
+}
+.storage-warn.hidden { display: none; }
+
 /* ============ BACK BUTTON ============ */
 .back {
   background: transparent;

@@ -3,6 +3,10 @@
  * Requires: i18n.js loaded before this file.
  */
 
+// The saved-state schema. Bumped when the shape of the stored object
+// changes, so a future version can migrate instead of guessing.
+const SCHEMA_VERSION = 3;
+
 const state = {
   people: [],
   meds: [],
@@ -19,7 +23,8 @@ const state = {
   onboardingComplete: false,
   displaySize: 'comfortable',  // 'comfortable' | 'large' | 'extra-large'
   notificationsEnabled: false, // for med alarms
-  medAlarmTimers: {}           // { medId: timeoutId } — active alarm timers
+  medAlarmTimers: {},           // { medId: timeoutId } — active alarm timers
+  schemaVersion: SCHEMA_VERSION
 };
 
 // ========== i18n ==========
@@ -117,16 +122,93 @@ function safeParse(json) {
 // ========== STORAGE ==========
 const KEY = 'buddy-state-v2'; // bumped: schema now includes lang/visits/feedback
 
+// Buddy runs on whatever phone a parent happens to have, and some of them
+// have storage switched off: a hardened browser profile, a policy at a care
+// home, an old private-browsing mode. localStorage then throws on every
+// call, and the first call is at boot — so the app never starts and the
+// user sees a blank page with nothing to report.
+//
+// So: probe storage once. If it does not work, keep the state in memory
+// for the session. Buddy still works; it just forgets when the tab closes,
+// and it says so in the footer rather than pretending.
+let storageWorks = true;
+let storageWriteFailed = false;
+
+function probeStorage() {
+  try {
+    const probe = '__buddy_probe__';
+    localStorage.setItem(probe, '1');
+    localStorage.removeItem(probe);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+// A saved blob can survive a schema change, a half-finished write, a
+// hand-edit in devtools, or an app version that renamed a field. Merging it
+// straight into the live state means one null in the wrong place blanks the
+// whole app with no error anywhere — which is exactly what happened: six
+// of seventeen malformed states crashed Buddy on load.
+//
+// Every field is therefore coerced to the shape the code expects. The
+// defaults are the ones the fresh-install path uses.
+function sanitiseState(data) {
+  const str = (v, fallback) => (typeof v === 'string' ? v : fallback);
+  const bool = (v, fallback) => (typeof v === 'boolean' ? v : fallback);
+  const num = (v, fallback) => (typeof v === 'number' && isFinite(v) ? v : fallback);
+  const arr = (v) => (Array.isArray(v) ? v : []);
+  const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
+  const objects = (v) => arr(v).filter(o => o && typeof o === 'object');
+
+  return {
+    people: objects(data.people),
+    meds: objects(data.meds),
+    notes: objects(data.notes),
+    emails: arr(data.emails).filter(e => typeof e === 'string'),
+    visits: arr(data.visits).filter(v => typeof v === 'string'),
+    feedback: objects(data.feedback),
+    notesPin: typeof data.notesPin === 'string' ? data.notesPin : null,
+    pinAttempts: Math.max(0, num(data.pinAttempts, 0)),
+    pinLockoutUntil: num(data.pinLockoutUntil, 0),
+    takenToday: obj(data.takenToday),
+    lang: (typeof data.lang === 'string' && TRANSLATIONS[data.lang]) ? data.lang : null,
+    onboardingComplete: bool(data.onboardingComplete, false),
+    displaySize: ['comfortable', 'large', 'extra-large'].includes(data.displaySize)
+      ? data.displaySize : 'comfortable',
+    notificationsEnabled: bool(data.notificationsEnabled, false),
+    medAlarmTimers: obj(data.medAlarmTimers),
+    schemaVersion: SCHEMA_VERSION
+  };
+}
+
 function load() {
-  const saved = localStorage.getItem(KEY);
+  storageWorks = probeStorage();
+
+  let saved = null;
+  if (storageWorks) {
+    try {
+      saved = localStorage.getItem(KEY);
+    } catch (e) {
+      console.warn('Could not read saved data', e);
+      storageWorks = false;
+    }
+  }
+
   if (saved) {
     try {
       const data = JSON.parse(saved);
-      Object.assign(state, data);
-      // Reset session-only flags
-      state.notesUnlocked = false;
-    } catch (e) { console.warn('Could not load saved data', e); }
+      // A saved state that is an array or a plain string is not a state.
+      if (data && typeof data === 'object' && !Array.isArray(data)) {
+        Object.assign(state, sanitiseState(data));
+        // Session-only flags never come back from storage.
+        state.notesUnlocked = false;
+      }
+    } catch (e) {
+      console.warn('Could not load saved data', e);
+    }
   }
+
   // First-time demo data (only if no onboarding completed and no people/meds yet)
   if (state.people.length === 0 && state.meds.length === 0 && !state.onboardingComplete) {
     state.people = [
@@ -142,7 +224,23 @@ function load() {
   }
 }
 
+// The footer warning. It has to be re-evaluated whenever the answer can
+// change, not only at boot: storage can be switched off by a policy halfway
+// through a session, and a full disk can start refusing writes after the
+// app has been running for an hour. Checking once at startup meant a person
+// could lose an afternoon's notes with nothing on screen to say so.
+function updateStorageWarning() {
+  const warn = $('#storage-warn');
+  if (!warn) return;
+  warn.classList.toggle('hidden', !( !storageWorks || storageWriteFailed ));
+}
+
 function save() {
+  if (!storageWorks) {
+    // In-memory only. The footer says so.
+    updateStorageWarning();
+    return;
+  }
   try {
     // notesUnlocked is session-only. load() resets it, but writing it out
     // at all is a landmine: any future code that trusted the stored flag
@@ -150,7 +248,15 @@ function save() {
     const persisted = { ...state };
     delete persisted.notesUnlocked;
     localStorage.setItem(KEY, JSON.stringify(persisted));
-  } catch (e) { console.warn('Could not save', e); }
+    storageWriteFailed = false;
+  } catch (e) {
+    console.warn('Could not save', e);
+    // The write failed but reading may still work, so storage is not
+    // switched off — the person is just told their last change did not
+    // stick.
+    storageWriteFailed = true;
+  }
+  updateStorageWarning();
 }
 
 // ========== HELPERS ==========
