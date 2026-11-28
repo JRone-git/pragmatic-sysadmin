@@ -406,6 +406,41 @@ input, textarea, select { font-family: inherit; font-size: 1rem; }
 }
 .storage-warn.hidden { display: none; }
 
+/* ============ PRIVACY NOTE ============ */
+/* Buddy counts how the app is used. Saying so here — in the app, in plain
+   words, next to a switch — is better than a privacy policy nobody opens. */
+.privacy {
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+  text-align: left;
+}
+.privacy-text {
+  margin: 0 0 0.6rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+.privacy-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.875rem;
+  color: var(--text-soft);
+  cursor: pointer;
+  /* A checkbox has to be tappable by an unsteady hand. */
+  padding: 0.35rem 0;
+}
+.privacy-toggle input[type="checkbox"] {
+  width: 1.35rem;
+  height: 1.35rem;
+  min-width: 1.35rem;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.privacy-link-wrap { margin: 0.5rem 0 0; }
+.privacy-link { font-size: 0.8125rem; }
+
 /* ============ BACK BUTTON ============ */
 .back {
   background: transparent;

@@ -109,6 +109,11 @@ const TRANSLATIONS = {
     storage: {
       warn: "This browser is blocking storage, so Buddy cannot save your changes. Everything still works, but it will forget when you close this tab.",
     },
+    privacy: {
+      body: "Buddy counts how the app is used so I can make it better. No cookies, no ads — and your contacts, medicines and notes never leave this phone.",
+      toggle: "Send anonymous usage counts",
+      link: "How your data is handled",
+    },
     help: {
       title: "How Can I Help?",
       hint: "Step-by-step guides for common phone tasks."
@@ -541,6 +546,11 @@ const TRANSLATIONS = {
     storage: {
       warn: "Este navegador está bloqueando el almacenamiento, así que Buddy no puede guardar tus cambios. Todo sigue funcionando, pero olvidará todo cuando cierres esta pestaña.",
     },
+    privacy: {
+      body: "Buddy cuenta cómo se usa la app para poder mejorarla. Sin cookies, sin anuncios — y tus contactos, medicamentos y notas nunca salen de este teléfono.",
+      toggle: "Enviar recuentos de uso anónimos",
+      link: "Cómo se tratan tus datos",
+    },
     help: {
       title: "¿Cómo Puedo Ayudar?",
       hint: "Guías paso a paso para tareas comunes del teléfono."
@@ -889,6 +899,11 @@ const TRANSLATIONS = {
     },
     storage: {
       warn: "Ce navigateur bloque le stockage, donc Buddy ne peut pas enregistrer vos modifications. Tout fonctionne, mais il oubliera tout quand vous fermerez cet onglet.",
+    },
+    privacy: {
+      body: "Buddy compte comment l'application est utilisée pour que je puisse l'améliorer. Pas de cookies, pas de publicités — et vos contacts, vos médicaments et vos notes ne quittent jamais ce téléphone.",
+      toggle: "Envoyer des compteurs d'utilisation anonymes",
+      link: "Comment vos données sont traitées",
     },
     help: {
       title: "Comment Puis-je Aider ?",
@@ -1239,6 +1254,11 @@ const TRANSLATIONS = {
     storage: {
       warn: "Dieser Browser blockiert den Speicher, daher kann Buddy Ihre Änderungen nicht speichern. Alles funktioniert, aber er vergisst alles, wenn Sie diesen Tab schließen.",
     },
+    privacy: {
+      body: "Buddy zählt, wie die App genutzt wird, damit ich sie verbessern kann. Keine Cookies, keine Werbung — und Ihre Kontakte, Medikamente und Notizen verlassen dieses Telefon nie.",
+      toggle: "Anonyme Nutzungszahlen senden",
+      link: "Wie mit Ihren Daten umgegangen wird",
+    },
     help: {
       title: "Wie Kann Ich Helfen?",
       hint: "Schritt-für-Schritt-Anleitungen für häufige Aufgaben am Telefon."
@@ -1587,6 +1607,11 @@ const TRANSLATIONS = {
     },
     storage: {
       warn: "Este navegador está bloqueando o armazenamento, então o Buddy não consegue salvar suas alterações. Tudo continua funcionando, mas ele vai esquecer quando você fechar esta aba.",
+    },
+    privacy: {
+      body: "O Buddy conta como o app é usado para que eu possa melhorá-lo. Sem cookies, sem anúncios — e seus contatos, remédios e anotações nunca saem deste celular.",
+      toggle: "Enviar contagens de uso anônimas",
+      link: "Como seus dados são tratados",
     },
     help: {
       title: "Como Posso Ajudar?",
@@ -1937,6 +1962,11 @@ const TRANSLATIONS = {
     storage: {
       warn: "这个浏览器阻止了存储，所以 Buddy 无法保存你的更改。所有功能都正常，但关掉这个标签页后就会忘记。",
     },
+    privacy: {
+      body: "Buddy 会统计 App 的使用情况，方便我改进。没有 Cookie，没有广告 —— 你的联系人、药品和笔记都不会离开这部手机。",
+      toggle: "发送匿名使用统计",
+      link: "你的数据如何被处理",
+    },
     help: {
       title: "我能帮您做什么？",
       hint: "手机常见操作的一步步教程。"
@@ -2285,6 +2315,11 @@ const TRANSLATIONS = {
     },
     storage: {
       warn: "Tämä selain estää tallennuksen, joten Buddy ei voi tallentaa muutoksiasi. Kaikki toimii, mutta se unohtaa kaiken, kun suljet tämän välilehden.",
+    },
+    privacy: {
+      body: "Buddy laskee, kuinka sovellusta käytetään, jotta voisin parantaa sitä. Ei evästeitä, ei mainoksia — ja yhteystiedot, lääkkeet ja muistiinpanot eivät koskaan poistu tästä puhelimesta.",
+      toggle: "Lähetä anonyymejä käyttötilastoja",
+      link: "Miten tietojasi käsitellään",
     },
     help: {
       title: "Miten Voin Auttaa?",

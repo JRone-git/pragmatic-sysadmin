@@ -34,7 +34,7 @@
  * handler drops the old cache.
  */
 
-const CACHE = 'buddy-7d382a51f05d';
+const CACHE = 'buddy-da02bcbc3802';
 
 const SHELL = [
   './',
@@ -43,6 +43,7 @@ const SHELL = [
   './app.js',
   './i18n.js',
   './scam-patterns.js',
+  './analytics.js',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',

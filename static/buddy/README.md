@@ -19,10 +19,12 @@ A mobile-first companion with four giant buttons:
 |------|--------------|
 | 👥 **My People** | One-tap calls to family, doctor, neighbor |
 | 💊 **Medicines** | Daily reminders, check off what you took |
-| 🛡️ **Stay Safe** | Paste a suspicious message → scam-pattern check |
+| 🛡️ **Stay Safe** | Paste a suspicious message → scam check in your own language |
 | 💡 **How-To** | Step-by-step guides (screenshots, video calls, Wi-Fi, passwords…) |
 
 Plus a big red **emergency** button on the home screen — number adapts to the user's country (911 US, 112 EU, etc.).
+
+The scam checker reads the message in the language it is written in. It has a word list per language and it scores what it finds rather than counting hits, so one weak signal is a nudge and several strong ones is an alarm. A checker that flags your own daughter's message as a scam gets ignored, and then it cannot do its job either.
 
 ## Languages
 
@@ -43,9 +45,12 @@ Plus a big red **emergency** button on the home screen — number adapts to the 
 ```
 buddy/
 ├── index.html       — single-page app shell with i18n hooks
-├── style.css        — elderly-first styles (18-20px base, big touch targets, high contrast)
-├── app.js           — state, rendering, i18n, demand validation
-├── i18n.js          — translations for all 6 languages (1450 lines)
+├── style.css        — elderly-first styles (17-22px base, big touch targets, high contrast)
+├── app.js           — state, rendering, i18n, scam check
+├── i18n.js          — translations for all 7 languages (268 keys each)
+├── scam-patterns.js — the scam word lists, one set per language
+├── analytics.js     — anonymous usage counts (cookieless, switchable)
+├── sw.js            — offline service worker
 └── README.md        — this file
 ```
 
@@ -87,13 +92,18 @@ For RTL languages (Arabic, Hebrew): add `dir="rtl"` to `<html>` when those langu
 This is the right approach. Here's what the app already measures:
 
 ### Built-in signals (no setup required)
-1. **Email captures** — saved to `state.emails[]` in localStorage. Pull from dev tools: `JSON.parse(localStorage.getItem('buddy-state-v2')).emails`
+1. **Usage counts** — anonymous, cookieless events in GA4: app opened, language, and which features were used. Read them in the GA4 events report. This is the only measurement that does not need the user's cooperation.
 2. **Visit frequency** — `state.visits[]` array of unique day strings. Use this to measure stickiness.
 3. **Feedback** — `state.feedback[]` with `{date, rating, text}`. Real signal from real users.
 
+### The one signal that needs the user to cooperate
+The waitlist email used to be saved to `state.emails[]` in localStorage, which meant the address only existed on the reader's own phone and the promise "leave your email and we'll let you know" could never be kept. Now the app opens the reader's own mail app with the address filled in and they press send. Nothing is sent without them asking for it, and the address that arrives is the one they typed.
+
 ### Server-side tracking (add later when worth it)
 
-For multi-device tracking, add a tiny Cloudflare Worker or similar:
+The cookieless counts already answer "is anyone using it, and in which language". For multi-device tracking — how many people use Buddy on a phone and on a tablet — you would need a backend, which means accounts and a privacy story that Buddy does not currently have. Do not add it until the cookieless numbers show there is a reason to.
+
+If you do, add a tiny Cloudflare Worker or similar:
 ```js
 // On every page load, fire-and-forget a beacon
 const beacon = navigator.sendBeacon.bind(navigator);
@@ -114,7 +124,7 @@ Or simpler: drop in **Plausible Analytics** (privacy-friendly, no cookies, GDPR-
 
 | Signal | Threshold | Action |
 |--------|-----------|--------|
-| Email captures | 100 | Add Stripe for $7/mo tier |
+| Buddy Plus waitlist emails | 100 | Add Stripe for $7/mo tier |
 | Daily unique visitors | 50 | Add affiliate links (phones for seniors) |
 | Repeat-visit rate >40% | — | Safe to invest in family dashboard feature |
 | Feedback "hard" >30% | — | UX fix sprint before any monetization |
@@ -192,9 +202,11 @@ Genuinely help first. Mention Buddy once.
 State prominently on the site:
 - "We don't sell your data. Ever."
 - "All your contacts and medicines stay on your phone."
-- "No ads. No tracking pixels."
+- "No ads. No tracking pixels. No cookies in the app."
 - "Family dashboard requires explicit consent."
 - "You can delete everything with one tap."
+
+The one measurement Buddy does make is anonymous usage counts, and it is cookieless: GA4 runs in Consent Mode with analytics storage denied, so no `_ga` cookie is written, no identifier is attached, and no contact name, phone number, medicine, note or message text is ever sent. There is a switch in the app's footer. Turn it off and nothing is sent at all. The site's own article pages still use GA4 with cookies, which the privacy page says plainly.
 
 This is your biggest competitive moat against VC-funded competitors.
 

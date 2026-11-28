@@ -1013,6 +1013,7 @@ function saveModal() {
     save();
     renderNotesList();
     modalEditing = null;
+    recordEvent('buddy_note_saved');
     toast(t('toast.saved'));
     closeModal();
     return;
@@ -1068,6 +1069,7 @@ function saveModal() {
     renderPeople();
     renderSafetyList();
     renderOnboardingLists();
+    recordEvent('buddy_person_added');
     toast(t('toast.added'));
   } else if (modalMode === 'med') {
     state.meds.push({
@@ -1080,6 +1082,7 @@ function saveModal() {
     renderMeds();
     renderHome();
     renderOnboardingLists();
+    recordEvent('buddy_med_added');
     toast(t('toast.added'));
   }
   closeModal();
@@ -1113,6 +1116,7 @@ $('#upgrade-save').addEventListener('click', () => {
   state.emails = state.emails || [];
   if (!state.emails.includes(email)) state.emails.push(email);
   save();
+  recordEvent('buddy_upgrade_interest');
   $('#upgrade-email').value = '';
   $('#upgrade-modal').classList.remove('show');
   toast(t('upgrade.saved'));
@@ -1134,6 +1138,7 @@ $('#lang-btn').addEventListener('click', () => {
     btn.addEventListener('click', () => {
       const code = btn.dataset.lang;
       state.lang = code;
+      recordEvent('buddy_lang_changed', { app_lang: code });
       save();
       applyI18n();
       renderHome();
@@ -1178,6 +1183,7 @@ function maybeShowFeedback() {
 
 $('#fb-easy').addEventListener('click', () => {
   state.feedback.push({ date: new Date().toISOString(), rating: 'easy', text: '' });
+  recordEvent('buddy_feedback', { rating: 'easy' });
   save();
   $('#feedback-modal').classList.remove('show');
   toast(t('feedback.easyThanks'));
@@ -1194,6 +1200,7 @@ $('#fb-skip').addEventListener('click', () => {
 $('#fb-send').addEventListener('click', () => {
   const text = $('#feedback-text').value.trim();
   state.feedback.push({ date: new Date().toISOString(), rating: 'hard', text });
+  recordEvent('buddy_feedback', { rating: 'hard' });
   save();
   $('#feedback-text').value = '';
   $('#feedback-detail').style.display = 'none';
@@ -1306,6 +1313,7 @@ function onboardingFinish() {
   state.onboardingComplete = true;
   save();
   hideOnboarding();
+  recordEvent('buddy_onboarding_complete', { app_lang: getLang() });
   toast(t('onboarding.toastDone'));
 }
 
@@ -1571,6 +1579,7 @@ function pinKeyPress(key, mode) {
           // Verify match
           if (setupPin === setupPinConfirm) {
             state.notesPin = hashPin(setupPin);
+            recordEvent('buddy_pin_set');
             state.notesUnlocked = true;
             save();
             pinChangeMode = false;
@@ -1758,6 +1767,20 @@ function openNoteModal(existing) {
 
 let modalEditing = null;
 
+// ========== USAGE COUNTS ==========
+// Buddy counts how the app is used, cookieless and without sending any
+// personal data — see analytics.js. This wrapper exists so the rest of the
+// app can record a step without caring whether that module loaded.
+function recordEvent(name, params) {
+  try {
+    if (window.BuddyAnalytics && typeof window.BuddyAnalytics.track === 'function') {
+      window.BuddyAnalytics.track(name, params);
+    }
+  } catch (e) {
+    // Measurement must never be able to break the app.
+  }
+}
+
 // ========== INIT ==========
 load();
 applyI18n();
@@ -1772,6 +1795,33 @@ trackVisit();
 initOnboarding();
 initNotes();
 rescheduleAllMedAlarms();
+
+// ========== PRIVACY NOTE + USAGE COUNTS ==========
+// The footer says plainly that the app is counted, and the person can
+// switch it off. Nothing is sent at all once it is off.
+(function initPrivacyNote() {
+  const toggle = $('#analytics-toggle');
+  if (toggle && window.BuddyAnalytics) {
+    toggle.checked = window.BuddyAnalytics.optedIn();
+    toggle.addEventListener('change', () => {
+      window.BuddyAnalytics.setOptIn(toggle.checked);
+    });
+  }
+  if (window.BuddyAnalytics) {
+    window.BuddyAnalytics.load();
+    recordEvent('buddy_open', {
+      app_lang: getLang(),
+      display_size: state.displaySize,
+      returning: state.visits.length > 1
+    });
+  }
+  const warn = $('#storage-warn');
+  if (warn) {
+    // If the browser is blocking storage, or the last write failed, the
+    // person is losing their changes and has to be told.
+    updateStorageWarning();
+  }
+})();
 
 // Re-render check-in status periodically
 setInterval(renderHome, 60 * 1000);

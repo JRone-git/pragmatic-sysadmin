@@ -137,6 +137,18 @@
              notes are safe is not. It sits above the privacy note because
              it is the more urgent of the two. -->
         <p class="storage-warn hidden" id="storage-warn" data-i18n="storage.warn">This browser is blocking storage, so Buddy cannot save your changes. Everything still works, but it will forget when you close this tab.</p>
+
+        <!-- Privacy note. Buddy counts how the app is used, cookieless and
+             without sending anything personal, and says so here rather than
+             only in a privacy policy nobody opens. -->
+        <div class="privacy" id="privacy-box">
+          <p class="privacy-text" data-i18n="privacy.body">Buddy counts how the app is used so I can make it better. No cookies, no ads — and your contacts, medicines and notes never leave this phone.</p>
+          <label class="privacy-toggle">
+            <input type="checkbox" id="analytics-toggle" />
+            <span data-i18n="privacy.toggle">Send anonymous usage counts</span>
+          </label>
+          <p class="privacy-link-wrap"><a class="privacy-link" href="https://pragmaticsysadmin.help/privacy/" target="_blank" rel="noopener" data-i18n="privacy.link">How your data is handled</a></p>
+        </div>
       </footer>
     </section>
 
@@ -384,6 +396,7 @@
 
   <script src="i18n.js"></script>
   <script src="scam-patterns.js"></script>
+  <script src="analytics.js"></script>
   <script src="app.js"></script>
   <script>
     // Register the offline cache.

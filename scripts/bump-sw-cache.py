@@ -40,6 +40,7 @@ SHELL = [
     "app.js",
     "i18n.js",
     "scam-patterns.js",
+    "analytics.js",
     "manifest.webmanifest",
     "icon-192.png",
     "icon-512.png",
