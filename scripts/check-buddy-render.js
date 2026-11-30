@@ -12,16 +12,20 @@
  * an earlier version of this script set a localStorage key the app never
  * reads and so silently checked English seven times.
  *
- * Writes screenshots to /workspace/buddy-shots/ for eyeballing.
+ * Writes screenshots for eyeballing to $BUDDY_SHOTS_DIR, or to a
+ * temporary directory when that is not set. It used to write to a fixed
+ * path, which worked on the machine it was written on and failed in CI
+ * with EACCES, because a GitHub runner has no /workspace to write to.
  */
 
 const http = require('http');
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
 
 const ROOT = path.resolve(__dirname, '..', 'static', 'buddy');
-const SHOTS = '/workspace/buddy-shots';
+const SHOTS = process.env.BUDDY_SHOTS_DIR || path.join(os.tmpdir(), 'buddy-shots');
 const PORT = Number(process.env.BUDDY_RENDER_PORT || 8149);
 
 const MIME = {

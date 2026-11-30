@@ -75,6 +75,17 @@ jobs:
         # signal.
         run: npm run test:buddy:browser
 
+      - name: Upload Buddy screenshots
+        # The render check photographs every language. If one of the
+        # browser tests fails, the picture of what the screen actually
+        # looked like is the difference between guessing and knowing.
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: buddy-screenshots
+          path: ${{ runner.temp }}/buddy-shots
+          if-no-files-found: ignore
+
       - name: Check affiliate links earn what they promise
         # The site once claimed a commission on links that carried no
         # tracking at all. This check makes that impossible to reintroduce:
