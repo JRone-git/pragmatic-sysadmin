@@ -1,6 +1,6 @@
 {
   "last_posted": {
-    "bluesky": "2026-11-28T17:00:22+00:00",
+    "bluesky": "2026-11-30T16:53:49+00:00",
     "devto": "2026-11-14T15:15:12+00:00",
     "mastodon": "2026-11-13T16:34:20+00:00"
   },
@@ -150,8 +150,9 @@
     "bashbuddy-300-lines-bash-terminal-ai-companion": {
       "channels": {
         "bluesky": {
-          "at": "2026-10-05T10:25:08+00:00",
-          "status": "seeded"
+          "at": "2026-11-30T16:53:49+00:00",
+          "ref": "at://did:plc:v4dlyf3ushulmfjn2ja2owpz/app.bsky.feed.post/3n3k72ke7yf2h",
+          "status": "posted"
         },
         "devto": {
           "at": "2026-11-07T15:27:53+00:00",
