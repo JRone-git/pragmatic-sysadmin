@@ -102,13 +102,28 @@ async function findEnglishWords(page, lang, where) {
 
   await page.goto(`http://localhost:${PORT}/`, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('#lang-btn', { state: 'visible', timeout: 15000 });
-  await page.waitForTimeout(400);
 
-  // get past the onboarding wizard once
-  const skip = page.locator('[data-skip]').first();
-  if (await skip.count() && await skip.isVisible()) {
-    await skip.click();
-    await page.waitForTimeout(600);
+  // Get past the setup wizard once.
+  //
+  // The wizard opens on a 600ms timer, so it is often not on screen yet
+  // when the page has finished loading. Looking for the skip button and
+  // giving up if it is not there was a race: on a fast machine the
+  // wizard appeared after the check, covered the header, and the click
+  // on the language button timed out after thirty seconds. It passed
+  // locally because the browser took longer to start there. A test that
+  // only passes when the machine is slow is not a test.
+  //
+  // So: wait for the wizard, dismiss it, and wait for it to actually be
+  // gone. Clicking is not the same as gone, and the difference is a
+  // thirty second timeout later.
+  const onboarding = page.locator('#onboarding');
+  const wizardAppeared = await onboarding
+    .waitFor({ state: 'visible', timeout: 10000 })
+    .then(() => true)
+    .catch(() => false);
+  if (wizardAppeared) {
+    await page.locator('#onboarding [data-skip]').first().click();
+    await onboarding.waitFor({ state: 'hidden', timeout: 15000 });
   }
 
   for (const lang of LANGS) {
