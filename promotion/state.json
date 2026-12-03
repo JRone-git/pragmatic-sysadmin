@@ -1,6 +1,6 @@
 {
   "last_posted": {
-    "bluesky": "2026-12-02T05:56:32+00:00",
+    "bluesky": "2026-12-03T06:20:40+00:00",
     "devto": "2026-11-14T15:15:12+00:00",
     "mastodon": "2026-11-13T16:34:20+00:00"
   },
@@ -212,8 +212,9 @@
     "best-phones-for-seniors-2026": {
       "channels": {
         "bluesky": {
-          "at": "2026-10-05T10:25:08+00:00",
-          "status": "seeded"
+          "at": "2026-12-03T06:20:40+00:00",
+          "ref": "at://did:plc:v4dlyf3ushulmfjn2ja2owpz/app.bsky.feed.post/3n3qn35342b2m",
+          "status": "posted"
         },
         "devto": {
           "at": "2026-11-07T15:29:09+00:00",
