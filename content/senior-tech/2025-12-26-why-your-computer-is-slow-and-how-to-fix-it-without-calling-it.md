@@ -26,6 +26,8 @@ I talk to small business owners all the time who think slow computers are just "
 
 Let me show you what's actually slowing you down and how to fix it yourself.
 
+{{< aff-disclosure-inline >}}
+
 ## The #1 Culprit: Too Many Programs Starting With Your Computer
 
 Every time you install something, it wants to start automatically when your computer boots up. Spotify. Dropbox. That PDF reader. Microsoft Teams. Slack. That printer software from 2015.
