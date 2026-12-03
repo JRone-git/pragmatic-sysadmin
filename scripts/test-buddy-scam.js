@@ -149,6 +149,31 @@ if (r.level === 'ok' || r.level === 'neutral') {
   passed.push(`English scam caught from a Finnish app, level=${r.level}, lang=${r.lang}`);
 }
 
+// The hard case: a scam in one language that also contains a link.
+//
+// Nearly every scam has a link in it, and a link is a signal in every
+// language. The first version only looked at the other languages when
+// the app's own language found nothing at all, so the link was enough
+// to stop the search: the German words were never read, the result was
+// a warning instead of an alarm, and the note said it had looked in
+// English. Found on the deployed site, in a real browser, with a real
+// German scam.
+const germanScam = check(
+  'Hallo Mama, ich brauche dringend deine Hilfe. Deine Bank hat dein Konto gesperrt. ' +
+  'Klicke hier und gib deine Kreditkartennummer ein: http://tinyurl.com/abc123',
+  'en'
+);
+if (germanScam.level !== 'danger') {
+  errors.push(`a German scam with a link scored ${germanScam.level} instead of danger (score ${germanScam.score})`);
+} else {
+  passed.push(`German scam with a link scored on its German words, level=${germanScam.level}, lang=${germanScam.lang}`);
+}
+if (germanScam.lang !== 'de') {
+  errors.push(`the German scam was reported as being read in ${germanScam.lang}, not German`);
+} else {
+  passed.push('the app names the language it actually read');
+}
+
 // --- 5. Shorteners and shouting -------------------------------------------
 console.log('\n=== Shape signals ===\n');
 

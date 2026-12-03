@@ -792,10 +792,21 @@ function scoreText(text, lang) {
   if (pairHit(text, lang, 'familyEmergency')) add('familyEmergency', SIGNAL_WEIGHT.familyEmergency);
   if (pairHit(text, lang, 'fakeCompany')) add('fakeCompany', SIGNAL_WEIGHT.fakeCompany);
 
-  for (const n of NEUTRAL_SIGNALS) {
-    if (n.re.test(text)) add(n.label, n.weight);
-  }
+  let score = 0;
+  for (const w of hits.values()) score += w;
+  return { score, hits };
+}
 
+// The signals that do not belong to any language: a shortened link,
+// shouting in capitals, a bare URL. They are scored on their own,
+// because they are not evidence about the words in the message - and
+// keeping them out of the language score is what lets every language be
+// checked properly (see checkScam).
+function scoreNeutral(text) {
+  const hits = new Map();
+  for (const n of NEUTRAL_SIGNALS) {
+    if (n.re.test(text)) hits.set(n.label, n.weight);
+  }
   let score = 0;
   for (const w of hits.values()) score += w;
   return { score, hits };
@@ -812,29 +823,42 @@ function checkScam(text) {
   let usedLang = primary;
 
   // A Finnish user may paste an English message, and a parent who reads two
-  // languages may paste either one. If the app's own language found nothing,
-  // try the rest before saying "no warning signs" — saying that about a
-  // scam is the worst thing this screen can do.
-  if (best.score === 0) {
-    for (const lang of SCAM_LANGS) {
-      if (lang === primary) continue;
-      const alt = scoreText(trimmed, lang);
-      if (alt.score > best.score) { best = alt; usedLang = lang; }
-    }
+  // languages may paste either one. So every language is checked, and the
+  // one whose words match best is the one the app reports.
+  //
+  // Every language, not only the others as a fallback. The first version
+  // tried the rest only when the app's own language found nothing at all,
+  // and nearly every scam has a link in it. The link alone was enough to
+  // stop the search, so a German scam pasted into an English app was
+  // scored on the link and never on the German words: a warning instead
+  // of an alarm, and a note saying it had looked in English.
+  for (const lang of SCAM_LANGS) {
+    if (lang === primary) continue;
+    const alt = scoreText(trimmed, lang);
+    // Strictly greater, so the app's own language wins a tie.
+    if (alt.score > best.score) { best = alt; usedLang = lang; }
   }
+
+  // The language-neutral signals are added on top: they are true whoever
+  // wrote the message.
+  const neutral = scoreNeutral(trimmed);
+  for (const [label, weight] of neutral.hits) {
+    best.hits.set(label, Math.max(best.hits.get(label) || 0, weight));
+  }
+  const total = best.score + neutral.score;
 
   const labels = Array.from(best.hits.keys());
   const n = labels.length;
   const joined = labels.map(l => t(`scamPatterns.${l}`)).join('; ');
 
   let level, msg;
-  if (best.score === 0) {
+  if (total === 0) {
     level = 'ok';
     msg = t('safety.clean');
-  } else if (best.score <= 1) {
+  } else if (total <= 1) {
     level = 'maybe';
     msg = t('safety.maybe');
-  } else if (best.score < 4) {
+  } else if (total < 4) {
     level = 'warn';
     msg = t('safety.risky', { n, s: n, hits: joined });
   } else {
@@ -843,7 +867,7 @@ function checkScam(text) {
   }
 
   const langName = (TRANSLATIONS[usedLang] && TRANSLATIONS[usedLang].meta.nativeName) || usedLang;
-  return { level, msg, score: best.score, lang: usedLang, langName };
+  return { level, msg, score: total, lang: usedLang, langName };
 }
 
 // ========== TOPICS ==========
