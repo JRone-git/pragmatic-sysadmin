@@ -42,6 +42,19 @@ jobs:
       - name: Build
         run: hugo --minify --buildFuture --environment production --cleanDestinationDir --gc
 
+      - name: Check the sitemap covers the site
+        # A page that renders, says "index, follow" and points its
+        # canonical at itself is a page Google is allowed to index -- so
+        # it has to be in the sitemap. /buddy/, the homepage, /start-here/
+        # and /newsletter/ were all rendered and missing, for two
+        # different reasons: "build: list: false" hides a page from
+        # Hugo's .Data.Pages, and a static file is not a Hugo page at all.
+        # Nothing errored. The pages just were not there to be found.
+        #
+        # Runs before the Node setup so a sitemap problem fails in
+        # seconds instead of after a browser download.
+        run: python scripts/check-sitemap-coverage.py
+
       - name: Setup Node
         # Buddy's tests run on Node. Pin it: jsdom 31 asks for
         # node >= 22.22.2, and the runner image's default Node drifts

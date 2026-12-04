@@ -43,8 +43,11 @@ for sha in "$@"; do
     fi
   done
 
-  # The browser suites need a real browser, so they are slower.
+  # The browser suites need a real browser, so they are slower. Set
+  # SKIP_BROWSER=1 to leave them out when you only want the fast pass
+  # -- four commits of browser suites will not fit in one CI step.
   for suite in check-buddy-render test-buddy-offline test-buddy-notes; do
+    [ "${SKIP_BROWSER:-0}" = "1" ] && continue
     if [ -f "$dir/scripts/$suite.js" ]; then
       out=$(cd "$dir" && node "scripts/$suite.js" 2>&1)
       rc=$?
@@ -57,6 +60,38 @@ for sha in "$@"; do
       fi
     fi
   done
+
+  # Build the site and run the guards that watch what the build produces.
+  # A commit that only passes once a later commit lands cannot be
+  # reviewed on its own, and a sitemap that only becomes correct in the
+  # final commit is exactly that.
+  HUGO_BIN="${HUGO:-hugo}"
+  if [ -f "$dir/hugo.toml" ] && command -v "$HUGO_BIN" >/dev/null 2>&1; then
+    if (cd "$dir" && "$HUGO_BIN" --minify --buildFuture --environment production --cleanDestinationDir --gc --quiet) >/dev/null 2>&1; then
+      echo "  ok    hugo build"
+      for check in check-sitemap-coverage check-affiliate-links; do
+        if [ -f "$dir/scripts/$check.py" ]; then
+          if [ "$check" = "check-affiliate-links" ]; then
+            out=$(cd "$dir" && python3 "scripts/$check.py" public 2>&1)
+          else
+            out=$(cd "$dir" && python3 "scripts/$check.py" 2>&1)
+          fi
+          rc=$?
+          if [ $rc -ne 0 ]; then
+            echo "  FAIL  $check"
+            printf '%s
+' "$out" | grep -E "FAIL|^     http" | head -6 | sed 's/^/          /'
+            fail=1
+          else
+            echo "  ok    $check"
+          fi
+        fi
+      done
+    else
+      echo "  FAIL  hugo build"
+      fail=1
+    fi
+  fi
 
   if [ $fail -ne 0 ]; then overall=1; echo "  >>> $sha IS NOT GREEN"; else echo "  >>> $sha is green"; fi
   git -C "$REPO" worktree remove --force "$dir" 2>/dev/null
