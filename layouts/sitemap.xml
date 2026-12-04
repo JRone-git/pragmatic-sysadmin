@@ -31,18 +31,25 @@
     <loc>{{ .path | absURL }}</loc>
   </url>
   {{- end }}
-  {{/* Static game pages are not Hugo pages, so they never appear via
-       .Data.Pages. List them here so Google can discover them. */}}
+  {{/* Pages that Hugo's page collection cannot see. Some carry
+       "build: list: false" -- rendered, but kept out of .Data.Pages, which
+       is what this template ranges over. Others are static files that are
+       not Hugo pages at all: /buddy/ among them. The homepage was in here
+       too, and had never been in the sitemap.
+
+       The list lives in catalog/sitemap-extra.yaml, so there is exactly
+       one place to keep it, and scripts/check-sitemap-coverage.py checks
+       the result. */}}
+  {{- $extra := index site.Data "sitemap-extra" }}
+  {{- range $extra.pages }}
   <url>
-    <loc>{{ .Site.BaseURL }}games/</loc>
-    <changefreq>monthly</changefreq>
+    <loc>{{ .path | absURL }}</loc>
+    {{- with .changefreq }}
+    <changefreq>{{ . }}</changefreq>
+    {{- end }}
+    {{- with .priority }}
+    <priority>{{ . }}</priority>
+    {{- end }}
   </url>
-  <url>
-    <loc>{{ .Site.BaseURL }}games/phishing/index.html</loc>
-    <changefreq>yearly</changefreq>
-  </url>
-  <url>
-    <loc>{{ .Site.BaseURL }}games/sos/index.html</loc>
-    <changefreq>yearly</changefreq>
-  </url>
+  {{- end }}
 </urlset>
