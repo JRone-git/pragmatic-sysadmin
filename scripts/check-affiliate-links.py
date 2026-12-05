@@ -255,7 +255,17 @@ def main() -> int:
                 state = "Earns nothing - no code yet"
             print(f"  {merchant:<20} {counts[merchant]:>3} link(s)   {state}")
     else:
-        print("  no affiliate links found")
+        # Zero links is not a pass. This site always has affiliate links,
+        # so finding none means the scan looked at a site that was not
+        # really built -- a missing theme, a missing content directory,
+        # a wrong path. The old version reported "no affiliate links
+        # found" and moved on, which is a check that cannot fail.
+        print(f"FAIL - no affiliate links found in {public}.")
+        print("  That is not the same as the site having no links. It usually")
+        print("  means the site was not really built -- the theme is a git")
+        print("  submodule, so a plain checkout without --recursive leaves")
+        print("  themes/PaperMod empty and most pages silently do not build.")
+        return 1
 
     if untracked:
         print()
@@ -294,7 +304,7 @@ def main() -> int:
         return 1
 
     print("PASS - no link promises a commission it cannot deliver.")
-    if untracked or warnings:
+    if untracked:
         print(f"      {len(set(untracked))} merchant(s) still need a code.")
     return 0
 

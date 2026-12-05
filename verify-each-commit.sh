@@ -26,6 +26,18 @@ for sha in "$@"; do
   echo "================================================================"
   git -C "$REPO" worktree add -q --detach "$dir" "$sha" || { echo "  worktree failed"; overall=1; continue; }
 
+  # themes/PaperMod is a git submodule. A fresh worktree gets an empty
+  # themes/PaperMod directory, so Hugo silently builds a small fraction
+  # of the site -- no section pages, no taxonomy pages, no post list
+  # pages. Every check that ran over that wreckage would have passed for
+  # the wrong reason. This is the bug that made a green build mean
+  # nothing.
+  (cd "$dir" && git submodule update --init --recursive --quiet) >/dev/null 2>&1
+  if [ ! -f "$dir/themes/PaperMod/layouts/baseof.html" ]; then
+    echo "  FAIL  theme missing -- the build would not be the real site"
+    fail=1
+  fi
+
   fail=0
   # Run whichever suites exist at this commit.
   for suite in check-buddy-i18n test-buddy test-buddy-scam test-buddy-boot test-buddy-analytics; do

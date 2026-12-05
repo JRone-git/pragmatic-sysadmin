@@ -37,6 +37,9 @@ from pathlib import Path
 BASE = "https://pragmaticsysadmin.help/"
 PUBLIC = Path("public")
 
+# A build that produced fewer pages than this is not the site.
+MIN_PAGES = 200
+
 # Rendered, indexable, and deliberately kept out of search results.
 # Every entry needs a reason, or it is a mistake waiting to happen.
 # Keys are site-root relative paths.
@@ -107,6 +110,16 @@ def main() -> int:
     pages = sorted(PUBLIC.rglob("*.html"))
     if not pages:
         print("FAIL: no built pages found in public/ -- build the site first.")
+        return 1
+
+    # The site builds to roughly 600 pages. A build that comes out with a
+    # handful is not the site -- it is a site without its theme, and every
+    # check that follows would pass over the wreckage.
+    if len(pages) < MIN_PAGES:
+        print(f"FAIL: only {len(pages)} page(s) were built. This site has hundreds.")
+        print("      themes/PaperMod is a git submodule: without it most pages")
+        print("      do not build, and a check that runs over the leftovers")
+        print("      proves nothing. Check out the submodules and build again.")
         return 1
 
     indexable: list[tuple[str, Path, str | None]] = []
