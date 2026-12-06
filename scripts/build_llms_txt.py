@@ -67,8 +67,18 @@ def parse_post(file_path: Path):
 
     rel = file_path.relative_to(CONTENT_DIR).as_posix()
     rel = re.sub(r"\.md$", "", rel)
-    url = f"{BASE_URL}/{rel}/"
     section = file_path.parent.name
+
+    # When a post carries an explicit slug, Hugo serves it at
+    # /section/slug/ and the file name is only where the source lives.
+    # Building the URL from the file name instead gave a URL that 404s:
+    # 14 posts have a slug, and llms.txt handed AI crawlers a dead link
+    # for most of them.
+    slug = fm.get("slug", "").strip().strip("/")
+    if slug:
+        rel = f"{section}/{slug}"
+    url = f"{BASE_URL}/{rel}/"
+
     return {
         "title": title,
         "description": desc,
