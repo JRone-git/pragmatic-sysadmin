@@ -812,6 +812,18 @@ That was not a clever saving. It was one line in a cost report nobody had opened
 
 Most cloud cost advice stops at "use the disc...
 
+### Why your homepage wasn't in your sitemap
+URL: https://pragmaticsysadmin.help/sysadmin/2026-12-06-why-your-homepage-wasnt-in-your-sitemap/
+Section: sysadmin
+Description: Your sitemap can list 98 URLs, every one of them indexable, and still not mention your homepage. Here is the one Hugo setting that hides it, and how to find yours.
+Excerpt: My sitemap had 98 URLs in it. Every one of them was a real page, returned 200, and told Google it was welcome in the index.
+
+It didn't contain my homepage.
+
+It didn't contain the app I started building in June, or the page I send new visitors to. Somewhere in that list were 33 posts, 20 tool pages and three games, and the front door was nowhere on it.
+
+Nothing was broken. The build was green, every page rendered, Google loaded them all. They'd ne...
+
 ### AI for IT Troubleshooting: Real-World Use Cases
 URL: https://pragmaticsysadmin.help/sysadmin/ai-for-it-troubleshooting-2026/
 Section: sysadmin
