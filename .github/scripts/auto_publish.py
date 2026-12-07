@@ -8,6 +8,12 @@ Blocking: set `no_publish: true` in a post's frontmatter to hold it down
 regardless of its date. The daily cron used to flip every dated draft to
 live, which meant "take this post down" silently reversed itself the next
 morning. `no_publish` is the explicit opt-out for that.
+
+An AI-assisted post also needs `reviewed: true`. blogforge publish --due
+enforces the same rule and the repo's own scheduler calls that function, so
+there were two publish paths and only one of them honoured the trust rail.
+This one runs on a cron. The linter already treats an unreviewed AI post
+that is live as invalid.
 """
 
 import os
@@ -24,6 +30,8 @@ SECTIONS = ["sysadmin", "senior-tech", "meta", "posts"]
 DATE_PATTERN = re.compile(r'^date:\s*["\']?([0-9]{4}-[0-9]{2}-[0-9]{2})', re.MULTILINE)
 DRAFT_PATTERN = re.compile(r'^draft:\s*true\b', re.MULTILINE)
 NO_PUBLISH_PATTERN = re.compile(r'^no_publish:\s*true\b', re.MULTILINE)
+REVIEWED_PATTERN = re.compile(r'^reviewed:\s*true\b', re.MULTILINE)
+AI_ASSISTED_PATTERN = re.compile(r'^aiAssisted:\s*true\b', re.MULTILINE)
 
 now = datetime.now(timezone.utc).date()
 published_count = 0
@@ -48,6 +56,13 @@ for section in SECTIONS:
         # is never flipped to live.
         if NO_PUBLISH_PATTERN.search(content):
             print(f"Held (no_publish): {section}/{path.name}")
+            continue
+
+        # An AI-assisted post needs a human to have read it before it goes
+        # live. A draft dated for the day it was written used to go out
+        # that same morning, with nobody having opened it.
+        if AI_ASSISTED_PATTERN.search(content) and not REVIEWED_PATTERN.search(content):
+            print(f"Held (not reviewed): {section}/{path.name}")
             continue
 
         if date_match and draft_match:
