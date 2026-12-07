@@ -1,5 +1,0 @@
-Your sitemap can list 98 URLs, every one of them indexable, and still not mention your homepage
-
-https://pragmaticsysadmin.help/sysadmin/2026-12-06-why-your-homepage-wasnt-in-your-sitemap/
-
-#hugo #blogging #staticsites

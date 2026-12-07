@@ -1,13 +1,14 @@
 ---
 title: "Why your homepage wasn't in your sitemap"
 date: 2026-12-06
-draft: false
+draft: true
 description: "Your sitemap can list 98 URLs, every one of them indexable, and still not mention your homepage. Here is the one Hugo setting that hides it, and how to find yours."
 tags: ["hugo", "blogging", "static-sites", "seo", "troubleshooting"]
 categories: ["System administration"]
 author: "Pragmatic Sysadmin"
 showToc: false
 reviewed: false
+no_publish: true
 aiAssisted: true
 blogforge:
   provider: assistant
