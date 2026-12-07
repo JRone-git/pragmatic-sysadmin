@@ -1,6 +1,6 @@
 {
   "last_posted": {
-    "bluesky": "2026-12-05T17:19:51+00:00",
+    "bluesky": "2026-12-07T14:47:47+00:00",
     "devto": "2026-11-14T15:15:12+00:00",
     "mastodon": "2026-11-13T16:34:20+00:00"
   },
@@ -305,8 +305,9 @@
     "build-your-own-free-cloud-home-server-guide": {
       "channels": {
         "bluesky": {
-          "at": "2026-10-05T10:25:08+00:00",
-          "status": "seeded"
+          "at": "2026-12-07T14:47:47+00:00",
+          "ref": "at://did:plc:v4dlyf3ushulmfjn2ja2owpz/app.bsky.feed.post/3n43lbmzu2326",
+          "status": "posted"
         },
         "devto": {
           "at": "2026-11-09T16:16:08+00:00",
