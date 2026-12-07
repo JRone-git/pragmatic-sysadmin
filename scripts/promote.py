@@ -974,6 +974,22 @@ def _is_fresh(ps: dict) -> bool:
     )
 
 
+def _publishable_slugs() -> set:
+    """The slugs whose source post is still publishable right now.
+
+    A queued package outlives the post it was made for. If the post goes
+    back to being a draft -- held for review, or taken down -- its package
+    is still on disk, and the queue would post it to the social channels
+    anyway. The post file is the source of truth, so ask it.
+    """
+    slugs = set()
+    for post in iter_posts():
+        slug = post.get("slug")
+        if slug:
+            slugs.add(slug)
+    return slugs
+
+
 def _pending_posts(state: dict, channel: str):
     """Posts whose package exists and this channel hasn't succeeded yet.
 
@@ -984,7 +1000,12 @@ def _pending_posts(state: dict, channel: str):
     that already has a package is therefore eligible for dev.to.
     """
     candidates = []
+    publishable = _publishable_slugs()
     for slug, ps in state["posts"].items():
+        if slug not in publishable:
+            # The post is a draft again, or was taken down. Its package is
+            # still on disk, and the queue would post it anyway.
+            continue
         pkg = QUEUE_DIR / slug
         if not (pkg / "package.json").exists():
             continue
