@@ -1,6 +1,6 @@
 {
   "last_posted": {
-    "bluesky": "2026-12-07T14:47:47+00:00",
+    "bluesky": "2026-12-08T19:44:08+00:00",
     "devto": "2026-11-14T15:15:12+00:00",
     "mastodon": "2026-11-13T16:34:20+00:00"
   },
@@ -336,8 +336,9 @@
     "building-your-own-linux-from-scratch": {
       "channels": {
         "bluesky": {
-          "at": "2026-10-05T10:25:08+00:00",
-          "status": "seeded"
+          "at": "2026-12-08T19:44:08+00:00",
+          "ref": "at://did:plc:v4dlyf3ushulmfjn2ja2owpz/app.bsky.feed.post/3n46mchdlw227",
+          "status": "posted"
         },
         "devto": {
           "at": "2026-11-09T16:16:43+00:00",
