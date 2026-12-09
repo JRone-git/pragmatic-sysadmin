@@ -42,6 +42,13 @@ jobs:
       - name: Build
         run: hugo --minify --buildFuture --environment production --cleanDestinationDir --gc
 
+      - name: Check the publish path
+        # `no_publish: true` is a hold. The cron and the promotion queue
+        # both honoured it; `blogforge publish --due` did not, and that is
+        # the command a human is told to run. Fast, and it fails before
+        # the browser download below.
+        run: python3 scripts/test_blogforge_publish.py
+
       - name: Check the sitemap covers the site
         # A page that renders, says "index, follow" and points its
         # canonical at itself is a page Google is allowed to index -- so

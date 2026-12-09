@@ -525,6 +525,12 @@ def publish_due(
     for post in posts:
         if not post.draft:
             continue
+        # `no_publish: true` is an explicit hold: the post stays down even
+        # after its date has passed. The auto-publish cron and the promotion
+        # queue both honour it. This path did not, and this is the command
+        # the style guide tells a human to run.
+        if str(post.front.get("no_publish", "")).lower() == "true":
+            continue
         if post.ai_assisted and not post.reviewed and not allow_unreviewed:
             continue
         post_date = site.parse_date(post.front.get("date")) or site.parse_date(
