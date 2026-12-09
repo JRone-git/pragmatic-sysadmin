@@ -1,6 +1,6 @@
 {
   "last_posted": {
-    "bluesky": "2026-12-08T19:44:08+00:00",
+    "bluesky": "2026-12-09T23:33:14+00:00",
     "devto": "2026-11-14T15:15:12+00:00",
     "mastodon": "2026-11-13T16:34:20+00:00"
   },
@@ -405,8 +405,9 @@
     "compile-linux-kernel-systemd-part-2": {
       "channels": {
         "bluesky": {
-          "at": "2026-10-05T10:25:08+00:00",
-          "status": "seeded"
+          "at": "2026-12-09T23:33:14+00:00",
+          "ref": "at://did:plc:v4dlyf3ushulmfjn2ja2owpz/app.bsky.feed.post/3n4bjkzy35g2c",
+          "status": "posted"
         },
         "devto": {
           "at": "2026-11-09T16:17:18+00:00",
