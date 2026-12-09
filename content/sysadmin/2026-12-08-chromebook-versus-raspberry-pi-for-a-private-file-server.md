@@ -1,13 +1,13 @@
 ---
 title: "A Chromebook versus a Raspberry Pi for a private file server"
 date: 2026-12-08
-draft: true
+draft: false
 description: "The Chromebook has USB 3 and no Ethernet. The Pi has Ethernet and no USB 3. Each is bad at the opposite end of the same pipe, and one of them can be fixed for about $28."
 tags: ["homelab", "self-hosted", "diy", "chromebook", "raspberry-pi"]
 categories: ["System administration"]
 author: "Pragmatic Sysadmin"
 showToc: false
-reviewed: false
+reviewed: true
 no_publish: true
 aiAssisted: true
 blogforge:
