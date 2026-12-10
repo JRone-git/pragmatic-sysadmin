@@ -540,5 +540,50 @@ class QueueOrdering(unittest.TestCase):
         )
 
 
+
+class HeldPostsAreNotPosted(unittest.TestCase):
+    """A queued package must not outlive the post it was made for.
+
+    A post that goes back to being a draft -- held for review, or taken
+    down -- keeps its package on disk and its entry in the state, so the
+    social queue would post it anyway. The post file is the source of
+    truth, and the queue asks it.
+    """
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self._queue = Path(self._tmp.name)
+        for slug in ("still-live", "back-to-draft"):
+            pkg = self._queue / slug
+            pkg.mkdir(parents=True)
+            (pkg / "package.json").write_text("{}", encoding="utf-8")
+        self._orig = promote.QUEUE_DIR
+        promote.QUEUE_DIR = self._queue
+
+    def tearDown(self):
+        promote.QUEUE_DIR = self._orig
+        self._tmp.cleanup()
+
+    def _state(self):
+        entry = lambda: {"queued_at": "2026-11-09T00:00:00+00:00",
+                       "published_at": "2026-11-09T00:00:00+00:00",
+                       "channels": {}}
+        return {"posts": {"still-live": entry(), "back-to-draft": entry()}}
+
+    def _posted(self, publishable=None):
+        return [s for s, _, _ in promote._pending_posts(self._state(), "bluesky", publishable)]
+
+    def test_without_the_filter_the_queue_is_unchanged(self):
+        # The function stays a pure function of the state it is given, so
+        # it can be tested on its own.
+        self.assertEqual(sorted(self._posted()), ["back-to-draft", "still-live"])
+
+    def test_a_post_that_went_back_to_draft_is_skipped(self):
+        self.assertEqual(self._posted({"still-live"}), ["still-live"])
+
+    def test_the_filter_never_adds_a_post(self):
+        self.assertEqual(self._posted(set()), [])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

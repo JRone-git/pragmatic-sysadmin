@@ -990,7 +990,7 @@ def _publishable_slugs() -> set:
     return slugs
 
 
-def _pending_posts(state: dict, channel: str):
+def _pending_posts(state: dict, channel: str, publishable: set | None = None):
     """Posts whose package exists and this channel hasn't succeeded yet.
 
     "seeded" means the post was judged historical when the queue was
@@ -998,11 +998,17 @@ def _pending_posts(state: dict, channel: str):
     evergreen resharing. dev.to is different: it is an article library,
     not a feed, and a cross-post there interrupts nobody. A seeded post
     that already has a package is therefore eligible for dev.to.
+
+    `publishable` is the set of slugs whose source post is still
+    publishable. A queued package outlives the post it was made for, so a
+    post that goes back to being a draft -- held for review, or taken down
+    -- would otherwise be posted anyway. The post file is the source of
+    truth, so it is asked. None means "do not filter", which keeps this
+    function a pure function of the state it is given.
     """
     candidates = []
-    publishable = _publishable_slugs()
     for slug, ps in state["posts"].items():
-        if slug not in publishable:
+        if publishable is not None and slug not in publishable:
             # The post is a draft again, or was taken down. Its package is
             # still on disk, and the queue would post it anyway.
             continue
@@ -1102,6 +1108,9 @@ def cmd_auto_post(args) -> int:
     exit_code = 0
     force = getattr(args, "force", False)
     release = load_release()
+    # A queued package outlives the post it was made for. Ask the post
+    # files which of them are still publishable before posting anything.
+    publishable = _publishable_slugs()
     devto_published = 0
     for channel in AUTO_CHANNELS:
         if args.channels and channel not in args.channels.split(","):
@@ -1119,7 +1128,7 @@ def cmd_auto_post(args) -> int:
                 continue
         limit = CHANNEL_MAX_PER_RUN.get(channel, MAX_PER_RUN)
         posted = 0
-        for slug, ps, pkg in _pending_posts(state, channel):
+        for slug, ps, pkg in _pending_posts(state, channel, publishable):
             if posted >= limit:
                 break
             text = (pkg / f"{channel}.txt").read_text(encoding="utf-8")

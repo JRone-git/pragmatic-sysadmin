@@ -45,9 +45,14 @@ jobs:
       - name: Check the publish path
         # `no_publish: true` is a hold. The cron and the promotion queue
         # both honoured it; `blogforge publish --due` did not, and that is
-        # the command a human is told to run. Fast, and it fails before
-        # the browser download below.
-        run: python3 scripts/test_blogforge_publish.py
+        # the command a human is told to run.
+        #
+        # The promotion suite was never run by the build, which is how a
+        # change to the queue filter sat broken for a day. Both suites now
+        # fail the build instead of waiting for somebody to remember.
+        run: |
+          python3 scripts/test_blogforge_publish.py
+          python3 scripts/test_promote.py
 
       - name: Check the sitemap covers the site
         # A page that renders, says "index, follow" and points its
