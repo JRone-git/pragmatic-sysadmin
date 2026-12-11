@@ -1,6 +1,6 @@
 {
   "last_posted": {
-    "bluesky": "2026-12-09T23:33:14+00:00",
+    "bluesky": "2026-12-11T01:42:35+00:00",
     "devto": "2026-11-14T15:15:12+00:00",
     "mastodon": "2026-12-09T23:53:03+00:00"
   },
@@ -479,8 +479,9 @@
     "git-things-easy-to-mess-up": {
       "channels": {
         "bluesky": {
-          "at": "2026-10-05T10:25:08+00:00",
-          "status": "seeded"
+          "at": "2026-12-11T01:42:35+00:00",
+          "ref": "at://did:plc:v4dlyf3ushulmfjn2ja2owpz/app.bsky.feed.post/3n4ebbakhdv2z",
+          "status": "posted"
         },
         "devto": {
           "at": "2026-11-09T16:17:55+00:00",
