@@ -1,0 +1,73 @@
+name: Search Console export
+
+# Pulls the last 90 days of search performance into analytics/inbox/, so
+# scripts/analyse-gsc-exports.py always has current data to read.
+#
+# The manual CSV export this replaced stopped at 2026-08-15. Everything
+# after that -- the cloud-cost cluster, Buddy, the sitemap fix -- was
+# decided without a measurement, because there was not one to look at.
+
+on:
+  schedule:
+    # Daily in the morning. Search Console itself lags about two days,
+    # so this catches everything through the day before yesterday.
+    - cron: '40 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gsc-export
+  cancel-in-progress: false
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Fetch the performance data
+        env:
+          GSC_SA_JSON: ${{ secrets.GSC_SA_JSON }}
+        run: python3 scripts/fetch-gsc-performance.py
+
+      - name: Analyse it
+        # The point of the run: the numbers, in this job's log, without
+        # anyone having to download a CSV first.
+        run: python3 scripts/analyse-gsc-exports.py || true
+
+      - name: Keep the export in the repo
+        # The export is committed so that
+        #   python3 scripts/analyse-gsc-exports.py
+        # always works on current data instead of on a CSV from August.
+        # "[skip ci]" stops this commit from starting another deploy.
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add analytics/inbox/
+          if git diff --staged --quiet; then
+            echo "the export has not changed"
+            exit 0
+          fi
+          git commit -m "Search Console performance export [skip ci]"
+          for attempt in 1 2 3; do
+            if git fetch origin --quiet && git rebase origin/main --quiet; then
+              if git push origin HEAD:main --quiet; then
+                echo "export committed"
+                exit 0
+              fi
+            fi
+            git rebase --abort || true
+            echo "push attempt $attempt failed, retrying"
+            sleep 10
+          done
+          echo "could not push the export; the analysis is in this job's log"

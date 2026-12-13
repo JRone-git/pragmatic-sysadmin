@@ -42,17 +42,19 @@ jobs:
       - name: Build
         run: hugo --minify --buildFuture --environment production --cleanDestinationDir --gc
 
-      - name: Check the publish path
+      - name: Run the Python test suites
         # `no_publish: true` is a hold. The cron and the promotion queue
         # both honoured it; `blogforge publish --due` did not, and that is
         # the command a human is told to run.
         #
         # The promotion suite was never run by the build, which is how a
-        # change to the queue filter sat broken for a day. Both suites now
-        # fail the build instead of waiting for somebody to remember.
+        # change to the queue filter sat broken for a day. All three
+        # suites now fail the build instead of waiting for somebody to
+        # remember.
         run: |
           python3 scripts/test_blogforge_publish.py
           python3 scripts/test_promote.py
+          python3 scripts/test_fetch_gsc_performance.py
 
       - name: Check the sitemap covers the site
         # A page that renders, says "index, follow" and points its
@@ -157,3 +159,19 @@ jobs:
         env:
           GSC_SA_JSON: ${{ secrets.GSC_SA_JSON }}
         run: python scripts/submit-searchconsole.py
+
+      - name: Refresh the Search Console performance data
+        # The same numbers the analysis script reads, pulled from the API
+        # instead of from a CSV the owner had to download by hand. The
+        # manual export stopped at 2026-08-15, and every decision after
+        # that was made without a measurement.
+        #
+        # Read-only: the export itself is committed by the separate
+        # Search Console export workflow, which has contents: write.
+        # This step puts the numbers in the build log.
+        continue-on-error: true
+        env:
+          GSC_SA_JSON: ${{ secrets.GSC_SA_JSON }}
+        run: |
+          python3 scripts/fetch-gsc-performance.py
+          python3 scripts/analyse-gsc-exports.py || true
