@@ -1,6 +1,6 @@
 {
   "last_posted": {
-    "bluesky": "2026-12-15T05:23:03+00:00",
+    "bluesky": "2026-12-16T19:01:03+00:00",
     "devto": "2026-11-14T15:15:12+00:00",
     "mastodon": "2026-12-09T23:53:03+00:00"
   },
@@ -630,8 +630,9 @@
     "i-built-my-own-jarvis-local-multi-agent-ai-assistant": {
       "channels": {
         "bluesky": {
-          "at": "2026-10-05T10:25:08+00:00",
-          "status": "seeded"
+          "at": "2026-12-16T19:01:03+00:00",
+          "ref": "at://did:plc:v4dlyf3ushulmfjn2ja2owpz/app.bsky.feed.post/3n4snmrtfpq25",
+          "status": "posted"
         },
         "devto": {
           "at": "2026-11-14T15:14:37+00:00",
