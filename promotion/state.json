@@ -2,7 +2,7 @@
   "last_posted": {
     "bluesky": "2026-12-16T19:01:03+00:00",
     "devto": "2026-11-14T15:15:12+00:00",
-    "mastodon": "2026-12-09T23:53:03+00:00"
+    "mastodon": "2026-12-16T19:15:51+00:00"
   },
   "posts": {
     "2fa-elderly-parent-email": {
@@ -1150,9 +1150,9 @@
           "status": "seeded"
         },
         "mastodon": {
-          "at": "2026-10-14T14:18:56+00:00",
+          "at": "2026-12-16T19:15:51+00:00",
           "kind": "evergreen",
-          "ref": "https://mastodon.social/@JRone/117439695169700749",
+          "ref": "https://mastodon.social/@JRone/117797588233286687",
           "status": "posted"
         },
         "reddit": {
