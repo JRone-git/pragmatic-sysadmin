@@ -812,6 +812,28 @@ That was not a clever saving. It was one line in a cost report nobody had opened
 
 Most cloud cost advice stops at "use the disc...
 
+### A Chromebook versus a Raspberry Pi for a private file server
+URL: https://pragmaticsysadmin.help/sysadmin/2026-12-08-chromebook-versus-raspberry-pi-for-a-private-file-server/
+Section: sysadmin
+Description: The Chromebook has USB 3 and no Ethernet. The Pi has Ethernet and no USB 3. Each is bad at the opposite end of the same pipe, and one of them can be fixed for about $28.
+Excerpt: The Chromebook has USB 3. The Raspberry Pi has an Ethernet port.
+
+The Chromebook has no Ethernet port. The Raspberry Pi has no USB 3.
+
+That sounds like a tidy little trade-off until you notice what it means. Each machine is missing exactly the thing the other one has, and for a file server those are the two ends of the same pipe. One end is the network, and one end is the disk. Neither box is good at both.
+
+I have both. The Chromebook is running...
+
+### One Cross-Platform Bash + rsync Script for Home Network Backups
+URL: https://pragmaticsysadmin.help/sysadmin/2026-12-17-one-cross-platform-bash-rsync-script-home-network-backups/
+Section: sysadmin
+Description: Automate home network backups across Linux, macOS, and Windows/WSL with a single OS-aware Bash and rsync script—complete with lock protection, free-space checks, and alerts.
+Excerpt: > TL;DR: rsync is battle-tested, fast, and already in your toolkit, but naive cron + rsync one-liners break silently when a NAS share isn't mounted, a disk fills up, or you move between Linux, macOS, and Windows/WSL. This single OS-aware Bash script handles lockfiles, free-space checks, logging, and native alerts across platforms.
+
+ Why Most Home Backup Scripts Fail Quietly
+
+If you run enough home machines—a Linux desktop, a macOS laptop, a secon...
+
 ### AI for IT Troubleshooting: Real-World Use Cases
 URL: https://pragmaticsysadmin.help/sysadmin/ai-for-it-troubleshooting-2026/
 Section: sysadmin

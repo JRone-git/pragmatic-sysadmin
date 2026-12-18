@@ -1,7 +1,7 @@
 ---
 title: "Practical Security Checklist Before Selling or Donating an Old Laptop or Phone"
 date: 2026-12-17
-draft: true
+draft: false
 description: "Don't just hit factory reset. Follow this practical, step-by-step checklist to properly wipe your data, unlink accounts, and protect your privacy before handing off an old device."
 tags: ["security", "privacy", "checklist", "caregivers", "diy"]
 categories: ["Guides", "Home IT"]
