@@ -1,1 +1,0 @@
-one-cross-platform-bash-rsync-script-home-network-backups

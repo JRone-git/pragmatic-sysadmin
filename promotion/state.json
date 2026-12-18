@@ -1,6 +1,6 @@
 {
   "last_posted": {
-    "bluesky": "2026-12-16T19:01:03+00:00",
+    "bluesky": "2026-12-18T15:08:53+00:00",
     "devto": "2026-11-14T15:15:12+00:00",
     "mastodon": "2026-12-16T19:15:51+00:00"
   },
@@ -845,7 +845,13 @@
       "url": "https://pragmaticsysadmin.help/senior-tech/2026-11-09-make-text-bigger-parent-phone/"
     },
     "one-cross-platform-bash-rsync-script-home-network-backups": {
-      "channels": {},
+      "channels": {
+        "bluesky": {
+          "at": "2026-12-18T15:08:53+00:00",
+          "ref": "at://did:plc:v4dlyf3ushulmfjn2ja2owpz/app.bsky.feed.post/3n4xbli2yec2a",
+          "status": "posted"
+        }
+      },
       "published_at": "2026-12-17T00:00:00+00:00",
       "queued_at": "2026-12-17T17:37:51+00:00",
       "section": "sysadmin",
