@@ -5,7 +5,7 @@ draft: false
 description: "Don't just hit factory reset. Follow this practical, step-by-step checklist to properly wipe your data, unlink accounts, and protect your privacy before handing off an old device."
 tags: ["security", "privacy", "checklist", "caregivers", "diy"]
 categories: ["Guides", "Home IT"]
-draft: true
+draft: false
 showToc: true
 topics: ["security", "privacy", "checklist"]
 ---

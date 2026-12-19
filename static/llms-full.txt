@@ -834,6 +834,16 @@ Excerpt: > TL;DR: rsync is battle-tested, fast, and already in your toolkit, but
 
 If you run enough home machines—a Linux desktop, a macOS laptop, a secon...
 
+### Practical Security Checklist Before Selling or Donating an Old Laptop or Phone
+URL: https://pragmaticsysadmin.help/sysadmin/2026-12-17-practical-security-checklist-selling-donating-device/
+Section: sysadmin
+Description: Don't just hit factory reset. Follow this practical, step-by-step checklist to properly wipe your data, unlink accounts, and protect your privacy before handing off an old device.
+Excerpt: > TL;DR: A standard factory reset often isn't enough—especially on older drives or when accounts remain linked. Walk through these phases in order to make sure your data stays yours and the next owner gets a clean, usable device.
+
+ Why a Quick Factory Reset Isn't Enough
+
+I've watched someone donate a laptop and forget to sign out of Chrome. The next owner had access to their Gmail, password manager vault, and tax documents before the drive had co...
+
 ### AI for IT Troubleshooting: Real-World Use Cases
 URL: https://pragmaticsysadmin.help/sysadmin/ai-for-it-troubleshooting-2026/
 Section: sysadmin
