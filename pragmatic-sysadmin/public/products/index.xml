@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Products on Pragmatic Tech</title><link>https://pragmaticsysadmin.help/products/</link><description>Practical sysadmin guides, senior tech help for aging parents, and kids' learning games — without the buzzwords. By Jonne, a Finnish sysadmin.</description><generator>Hugo -- gohugo.io</generator><language>en</language><managingEditor>Pragmatic Sysadmin (Pragmatic Sysadmin)</managingEditor><webMaster>Pragmatic Sysadmin (Pragmatic Sysadmin)</webMaster><lastBuildDate>Fri, 20 Nov 2026 18:00:00 +0000</lastBuildDate><atom:link href="https://pragmaticsysadmin.help/products/index.xml" rel="self" type="application/rss+xml"/><item><title>Restore-Drill Checker Toolkit — Coming Soon</title><link>https://pragmaticsysadmin.help/products/restore-drill-checker/</link><pubDate>Fri, 20 Nov 2026 18:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/products/restore-drill-checker/</guid><description>&lt;script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "Product",
+"name": "Restore-Drill Checker Toolkit",
+"description": "Automate weekly backup restore drills. Catch failed backups before they matter.",
+"brand": {
+"@type": "Brand",
+"name": "Pragmatic Sysadmin"
+},
+"offers": {
+"@type": "Offer",
+"price": "19.00",
+"priceCurrency": "USD",
+"availability": "https://schema.org/PreOrder"
+}
+}
+&lt;/script>
+&lt;h1 id="restore-drill-checker-toolkit">Restore-Drill Checker Toolkit&lt;/h1>
+&lt;p>&lt;strong>Coming soon — $19. One-time. You own it forever.&lt;/strong>&lt;/p>
+&lt;p>&lt;img alt="Restore-Drill Checker Toolkit" loading="lazy" src="https://pragmaticsysadmin.help/images/restore-drill-checker-card.png">&lt;/p>
+&lt;blockquote>
+&lt;p>&amp;ldquo;We had backups. We just never tested them.&amp;rdquo; — every sysadmin who got paged at 3 AM&lt;/p></description></item><item><title>The 5-Minute Server Health Check Toolkit — $9</title><link>https://pragmaticsysadmin.help/products/health-check-toolkit/</link><pubDate>Mon, 29 Jun 2026 18:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/products/health-check-toolkit/</guid><description>&lt;script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "Product",
+"name": "The 5-Minute Server Health Check Toolkit",
+"description": "Catch problems before they page you at 3am",
+"brand": {
+"@type": "Brand",
+"name": "Pragmatic Sysadmin"
+},
+"offers": {
+"@type": "Offer",
+"price": "9.00",
+"priceCurrency": "USD",
+"availability": "https://schema.org/InStock"
+}
+}
+&lt;/script>
+&lt;h1 id="the-5-minute-server-health-check-toolkit">The 5-Minute Server Health Check Toolkit&lt;/h1>
+&lt;p>&lt;strong>Catch problems before they page you at 3am. $9, one-time, you own it forever.&lt;/strong>&lt;/p>
+&lt;p>&lt;img alt="The 5-Minute Server Health Check Toolkit" loading="lazy" src="https://pragmaticsysadmin.help/images/health-check-toolkit-card.png">&lt;/p>
+&lt;p>A complete weekly server health check system for Linux sysadmins.
+Three production-ready bash scripts that catch the most common
+server problems before they page you at 3am.&lt;/p></description></item></channel></rss>

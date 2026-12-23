@@ -1,0 +1,36 @@
+# Finnish translations (i18n/fi.toml)
+[related_reads]
+  other = "Aiheeseen liittyviä lukemisia"
+
+[read_more]
+  other = "Lue lisää"
+
+[minutes_read]
+  other = "minuuttia lukuaikaa"
+
+[about]
+  other = "Tietoja"
+
+[search]
+  other = "Haku"
+
+[archive]
+  other = "Arkisto"
+
+[tools]
+  other = "Työkalut"
+
+[shop]
+  other = "Kauppa"
+
+[resources]
+  other = "Resurssit"
+
+[kids]
+  other = "Lapset"
+
+[newsletter]
+  other = "Uutiskirje"
+
+[affiliate_disclosure]
+  other = "Jotkut yllä olevista linkeistä ovat kumppanilinkkejä. Ansaitsen pienen provisiion jos ostat niiden kautta, ilman ylimääräisiä kustannuksia sinulle. Linkkaan vain palveluita, joita itse käytän."

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Linux on Pragmatic Tech</title><link>https://pragmaticsysadmin.help/categories/linux/</link><description>Practical sysadmin guides, senior tech help for aging parents, and kids' learning games — without the buzzwords. By Jonne, a Finnish sysadmin.</description><generator>Hugo -- gohugo.io</generator><language>en</language><managingEditor>Pragmatic Sysadmin (Pragmatic Sysadmin)</managingEditor><webMaster>Pragmatic Sysadmin (Pragmatic Sysadmin)</webMaster><lastBuildDate>Mon, 13 Jul 2026 08:00:00 +0000</lastBuildDate><atom:link href="https://pragmaticsysadmin.help/categories/linux/index.xml" rel="self" type="application/rss+xml"/><item><title>Linux Things That Are Easy to Miss (Until They Bite You)</title><link>https://pragmaticsysadmin.help/sysadmin/2026-07-13-linux-things-easy-to-miss/</link><pubDate>Mon, 13 Jul 2026 08:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/sysadmin/2026-07-13-linux-things-easy-to-miss/</guid><description>&lt;script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "Article",
+"headline": "Linux Things That Are Easy to Miss (Until They Bite You)",
+"description": "A practical list of subtle Linux habits and gotchas that bite you the 10th, 50th, or 1000th time you do them.",
+"author": {"@type": "Person", "name": "Pragmatic Sysadmin"},
+"publisher": {"@type": "Organization", "name": "Pragmatic Tech"},
+"datePublished": "2026-07-13",
+"dateModified": "2026-07-13",
+"mainEntityOfPage": {"@type": "WebPage", "id": "https://pragmaticsysadmin.help/sysadmin/2026-07-13-linux-things-easy-to-miss/"},
+"image": {"@type": "ImageObject", "url": "https://pragmaticsysadmin.help/og/2026-07-13-linux-things-easy-to-miss.png", "width": 1200, "height": 630}
+}
+&lt;/script>
+&lt;h1 id="linux-things-that-are-easy-to-miss-until-they-bite-you">Linux Things That Are Easy to Miss (Until They Bite You)&lt;/h1>
+&lt;p>The other day I spent 20 minutes debugging a cron job that worked perfectly when I ran it from the shell. The fix? &lt;code>PATH&lt;/code> was different in cron. That&amp;rsquo;s not a one-time thing — I trip over the same class of subtle Linux papercuts every few months. So I wrote them all down.&lt;/p></description></item></channel></rss>

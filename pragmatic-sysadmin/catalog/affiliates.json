@@ -1,0 +1,180 @@
+{
+  "taobao": {
+    "name": "Taobao",
+    "url": "https://world.taobao.com",
+    "param": "",
+    "mode": "url",
+    "code": "9bfb/6Q9Df4",
+    "status": "applied",
+    "note": "Rakuten-affiliated via MID 54014, Partnered since October 2025. Offer ID 2095036. Link format: click.linksynergy.com with offerid=2095036.<linkid>. Deep linking through Rakuten is not supported - unregistered IDs fall back to Taobao Global storefront. Taobao's own short links (intl.taobao.com/sk/_b.XXXX) are already attributed.",
+    "claim": "affiliate link — I earn a small commission at no extra cost to you"
+  },
+  "digitalocean": {
+    "name": "DigitalOcean",
+    "url": "https://m.do.co/c/b91f47c9c992",
+    "param": "ref",
+    "code": "b91f47c9c992",
+    "mode": "param",
+    "status": "applied",
+    "note": "DigitalOcean referral: https://m.do.co/c/b91f47c9c992. The aff shortcode appends ?ref=b91f47c9c992 to digitalocean.com URLs, or uses the referral short URL directly when no url is given.",
+    "claim": "affiliate link — I earn a small commission at no extra cost to you"
+  },
+  "siteground": {
+    "name": "SiteGround",
+    "url": "https://www.siteground.com",
+    "param": "afcode",
+    "code": "",
+    "status": "not-applied",
+    "note": "$50 per sale rising to $100+, 60 day cookie, paid weekly with no minimum. The referred account has to stay active for 30 days (multi-month terms) or 90 days (monthly terms) before the sale validates.",
+    "claim": "affiliate link — I earn a commission if you sign up"
+  },
+  "bluehost": {
+    "name": "Bluehost",
+    "url": "https://www.bluehost.com",
+    "param": "aff",
+    "code": "",
+    "status": "not-applied",
+    "note": "$65 per qualified sale, 30 day cookie. A poor audience fit for this site: the readers already run their own servers and are not looking for shared WordPress hosting. Bluehost also refuses applications from sites with thin traffic.",
+    "claim": "affiliate link — I earn a commission if you sign up"
+  },
+  "vultr": {
+    "name": "Vultr",
+    "url": "https://www.vultr.com",
+    "param": "ref",
+    "code": "",
+    "status": "not-applied",
+    "note": "$10 per paid account, 30 day cookie. Direct programme, no affiliate network in between.",
+    "claim": "affiliate link — I earn a commission if you sign up"
+  },
+  "amazon": {
+    "name": "Amazon Associates",
+    "url": "https://www.amazon.com",
+    "param": "tag",
+    "code": "",
+    "status": "not-applied",
+    "note": "Needs a store ID. Three qualifying sales within 180 days of applying trigger a review; below that the account is closed and the tag cannot be reinstated.",
+    "claim": "affiliate link — I earn a small commission at no extra cost to you"
+  },
+  "newegg": {
+    "name": "Newegg",
+    "url": "https://www.newegg.com",
+    "param": "",
+    "mode": "widget",
+    "code": "",
+    "status": "not-applied",
+    "note": "Applied via Rakuten Advertising — REJECTED. The Rakuten Automate widget on the site also logs 'Failure. No merchant.' (err_code=2) for every domain including partnered Taobao, so the widget is broken regardless. Do not rely on Newegg links earning. Consider removing Newegg links from posts or replacing with eBay/Amazon alternatives. The 40 Newegg links across 7 posts currently earn nothing.",
+    "claim": "affiliate link — I earn a small commission at no extra cost to you"
+  },
+  "ebay": {
+    "name": "eBay Partner Network",
+    "url": "https://www.ebay.com",
+    "param": "mkcid",
+    "code": "5339259773",
+    "status": "applied",
+    "toolid": "10001",
+    "rotation_ids": {
+      "ebay.com": "711-53200-19255-0"
+    },
+    "note": "eBay Partner Network campaign ID 5339259773. EPN links require the full six-parameter format: mkevt=1&mkcid=1&mkrid=<rotation>&campid=<campaign>&toolid=10001&customid=<sub>. The simple mkcid append is NOT enough. scripts/ebay-link.py build constructs these; scripts/ebay-link.py ingest stores the real rotation per marketplace.",
+    "claim": "affiliate link — I earn a small commission at no extra cost to you",
+    "mkrid": "711-53200-19255-0"
+  },
+  "lively": {
+    "name": "Lively",
+    "url": "https://www.lively.com",
+    "param": "",
+    "mode": "direct",
+    "code": "",
+    "status": "not-applied",
+    "note": "CJ Affiliate. Lively's own page: payouts start at $25 per device sale and rise with performance, with spiffs on top. 45 day cookie, unlimited referrals. The link format has to be taken from the CJ dashboard.",
+    "claim": "affiliate link — I earn a commission if you sign up"
+  },
+  "consumercellular": {
+    "name": "Consumer Cellular",
+    "url": "https://www.consumercellular.com",
+    "param": "",
+    "mode": "direct",
+    "code": "",
+    "status": "not-applied",
+    "note": "CPA model - a flat fee per activation, varying by partner and network. The link format has to be taken from the network dashboard rather than guessed.",
+    "claim": "affiliate link — I earn a commission if you sign up"
+  },
+  "bayalarm": {
+    "name": "Bay Alarm Medical",
+    "url": "https://www.bayalarmmedical.com",
+    "param": "affiliate_id",
+    "mode": "direct",
+    "code": "",
+    "status": "not-applied",
+    "note": "In-house programme. Their own quote links carry a parameter of the form affiliate_id=rr_<id>, so the code is the part after 'rr_'. Commissions are recurring on the monitoring service.",
+    "claim": "affiliate link — I earn a commission if you sign up"
+  },
+  "backblaze": {
+    "name": "Backblaze",
+    "url": "https://www.backblaze.com",
+    "param": "",
+    "mode": "direct",
+    "code": "",
+    "status": "not-applied",
+    "note": "In-house referral programme, about $5 per customer. No affiliate network in between.",
+    "claim": "affiliate link — I earn a commission if you sign up"
+  },
+  "nordvpn": {
+    "name": "NordVPN",
+    "url": "https://go.nordvpn.net/aff_c?offer_id=15&aff_id=143264&url_id=902",
+    "param": "",
+    "mode": "url",
+    "code": "143264",
+    "status": "applied",
+    "note": "The affiliate code is already baked into the url, so the code is embedded rather than appended. Commissions are paid on renewals as well as the first sale."
+  },
+  "nordpass": {
+    "name": "NordPass",
+    "url": "https://go.nordpass.io/aff_c?offer_id=488&aff_id=143264&url_id=9356",
+    "param": "",
+    "mode": "url",
+    "code": "143264",
+    "status": "applied",
+    "note": "The affiliate code is already baked into the url, so the code is embedded rather than appended."
+  },
+  "1password": {
+    "name": "1Password",
+    "url": "https://1password.com",
+    "param": "",
+    "mode": "direct",
+    "code": "",
+    "status": "not-applied",
+    "note": "Runs through Impact at roughly $5-10 per sale. Impact lets one publisher account apply to many programmes from one tax form.",
+    "claim": "affiliate link — I earn a commission if you sign up"
+  },
+  "audible": {
+    "name": "Audible",
+    "url": "https://www.audible.com",
+    "param": "",
+    "mode": "direct",
+    "code": "",
+    "status": "not-applied",
+    "note": "No separate public affiliate programme. Audible is an Amazon company, so the Amazon Associates tag is the way to monetise these links - but it applies to Amazon domain links, so it needs its own handling.",
+    "claim": "affiliate link — I earn a commission if you sign up"
+  },
+  "hetzner": {
+    "name": "Hetzner",
+    "url": "https://www.hetzner.com/cloud",
+    "param": "",
+    "mode": "direct",
+    "code": "",
+    "status": "not-applied",
+    "note": "No classic affiliate programme. There is a separate Cloud referral programme that pays in credit; it is worth applying for once there is traffic.",
+    "claim": "affiliate link — I earn a commission if you sign up"
+  },
+  "ko-fi": {
+    "name": "Ko-fi",
+    "url": "https://ko-fi.com/sysadmin_dad",
+    "param": "",
+    "mode": "direct",
+    "code": "",
+    "status": "applied",
+    "note": "Direct donations, not a commission programme. This is the only link on the site that currently earns anything, and it is the reason the disclosure can say 'some links' and mean it.",
+    "kind": "donation"
+  }
+}

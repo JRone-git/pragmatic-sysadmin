@@ -1,0 +1,745 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Pragmatic Tech — Practical guides for sysadmins, family caregivers, and curious tinkerers on Pragmatic Tech</title><link>https://pragmaticsysadmin.help/</link><description>Practical sysadmin guides, senior tech help for aging parents, and kids' learning games — without the buzzwords. By Jonne, a Finnish sysadmin.</description><generator>Hugo -- gohugo.io</generator><language>en</language><managingEditor>Pragmatic Sysadmin (Pragmatic Sysadmin)</managingEditor><webMaster>Pragmatic Sysadmin (Pragmatic Sysadmin)</webMaster><lastBuildDate>Sun, 05 Jul 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://pragmaticsysadmin.help/index.xml" rel="self" type="application/rss+xml"/><item><title>RollerCoin vs GTA6: Why I Keep Going Back to the Browser Miner</title><link>https://pragmaticsysadmin.help/games/2026-12-20-rollercoin-vs-gta6/</link><pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/games/2026-12-20-rollercoin-vs-gta6/</guid><description>&lt;blockquote>
+&lt;p>&lt;strong>TL;DR:&lt;/strong> GTA6 is a blockbuster event I&amp;rsquo;ll probably play once. RollerCoin is the quiet, low-pressure game I actually keep coming back to — short sessions, no 100GB install, and I can dip in while waiting for the kettle to boil.&lt;/p>&lt;/blockquote>
+&lt;h2 id="the-hype-cycle">The Hype Cycle&lt;/h2>
+&lt;p>GTA6 is the kind of game that dominates the conversation for years before it even launches. Trailers dissected frame by frame. Release date speculation. Leaked footage. Pre-order debates. It&amp;rsquo;s an event — the gaming equivalent of a Marvel movie premiere.&lt;/p></description></item><item><title>Why Does Plugging in a USB Device Still Feel Like 2005? (And Should I Fix It?)</title><link>https://pragmaticsysadmin.help/sysadmin/2026-12-20-usb-intent-dock-prototype/</link><pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/sysadmin/2026-12-20-usb-intent-dock-prototype/</guid><description>&lt;blockquote>
+&lt;p>&lt;strong>TL;DR:&lt;/strong> Plug in a phone → you want photos. Plug in a gamepad → you want your profile. Plug in a flash drive → you want a backup prompt. Built-in OS AutoPlay stopped evolving years ago. I built a tiny prototype called &lt;strong>USB Intent Dock&lt;/strong> that reads a device&amp;rsquo;s VID:PID and shows context-aware quick actions. Before I spend more evenings on it — is this actually useful? Vote below.&lt;/p>&lt;/blockquote>
+&lt;h2 id="the-hook-everyday-friction">The Hook: Everyday Friction&lt;/h2>
+&lt;p>Every tinkerer and PC user recognizes these scenarios:&lt;/p></description></item><item><title>One Cross-Platform Bash + rsync Script for Home Network Backups</title><link>https://pragmaticsysadmin.help/sysadmin/2026-12-17-one-cross-platform-bash-rsync-script-home-network-backups/</link><pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/sysadmin/2026-12-17-one-cross-platform-bash-rsync-script-home-network-backups/</guid><description>&lt;blockquote>
+&lt;p>&lt;strong>TL;DR:&lt;/strong> &lt;code>rsync&lt;/code> is battle-tested, fast, and already in your toolkit, but naive &lt;code>cron&lt;/code> + &lt;code>rsync&lt;/code> one-liners break silently when a NAS share isn&amp;rsquo;t mounted, a disk fills up, or you move between Linux, macOS, and Windows/WSL. This single OS-aware Bash script handles lockfiles, free-space checks, logging, and native alerts across platforms.&lt;/p>&lt;/blockquote>
+&lt;h2 id="why-most-home-backup-scripts-fail-quietly">Why Most Home Backup Scripts Fail Quietly&lt;/h2>
+&lt;p>If you run enough home machines—a Linux desktop, a macOS laptop, a secondary workstation, or a WSL2 setup—back-ups tend to fail in two annoying ways:&lt;/p></description></item><item><title>Practical Security Checklist Before Selling or Donating an Old Laptop or Phone</title><link>https://pragmaticsysadmin.help/sysadmin/2026-12-17-practical-security-checklist-selling-donating-device/</link><pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/sysadmin/2026-12-17-practical-security-checklist-selling-donating-device/</guid><description>&lt;blockquote>
+&lt;p>&lt;strong>TL;DR:&lt;/strong> A standard factory reset often isn&amp;rsquo;t enough—especially on older drives or when accounts remain linked. Walk through these phases in order to make sure your data stays yours and the next owner gets a clean, usable device.&lt;/p>&lt;/blockquote>
+&lt;h2 id="why-a-quick-factory-reset-isnt-enough">Why a Quick Factory Reset Isn&amp;rsquo;t Enough&lt;/h2>
+&lt;p>I&amp;rsquo;ve watched someone donate a laptop and forget to sign out of Chrome. The next owner had access to their Gmail, password manager vault, and tax documents before the drive had cooled down. A factory reset deletes your user profile, but it doesn&amp;rsquo;t always overwrite the underlying sectors, and it never unlinks your iCloud or Google account for you.&lt;/p></description></item><item><title>A Chromebook versus a Raspberry Pi for a private file server</title><link>https://pragmaticsysadmin.help/sysadmin/2026-12-08-chromebook-versus-raspberry-pi-for-a-private-file-server/</link><pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/sysadmin/2026-12-08-chromebook-versus-raspberry-pi-for-a-private-file-server/</guid><description>&lt;p>The Chromebook has USB 3. The Raspberry Pi has an Ethernet port.&lt;/p>
+&lt;p>The Chromebook has no Ethernet port. The Raspberry Pi has no USB 3.&lt;/p>
+&lt;p>That sounds like a tidy little trade-off until you notice what it means. Each machine is missing exactly the thing the other one has, and for a file server those are the two ends of the same pipe. One end is the network, and one end is the disk. Neither box is good at both.&lt;/p>
+&lt;p>I have both. The Chromebook is running Debian with File Browser on it right now. The Pi is the alternative I keep coming back to, because it was supposed to be the cheaper answer and it still mostly is.&lt;/p></description></item><item><title>Docker Compose Security Checklist: 10 Things to Fix Before You Deploy</title><link>https://pragmaticsysadmin.help/sysadmin/2026-11-28-docker-compose-security-checklist/</link><pubDate>Sat, 28 Nov 2026 10:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/sysadmin/2026-11-28-docker-compose-security-checklist/</guid><description>&lt;h1 id="docker-compose-security-checklist-10-things-to-fix-before-you-deploy">Docker Compose Security Checklist: 10 Things to Fix Before You Deploy&lt;/h1>
+&lt;p>You don&amp;rsquo;t need to be a sysadmin to write secure Docker Compose files. Most container security problems aren&amp;rsquo;t sophisticated attacks — they&amp;rsquo;re defaults left unchanged. &lt;code>:latest&lt;/code> tags, root users, passwords in environment variables, ports open to the world. All fixable in ten minutes.&lt;/p>
+&lt;p>This is the checklist I run through before any Compose file leaves my laptop. It&amp;rsquo;s written for developers and support folks who deploy containers, not for people who manage Kubernetes clusters for a living.&lt;/p></description></item><item><title>Video Calling for Elderly Parents: The Simplest Setup That Actually Works</title><link>https://pragmaticsysadmin.help/senior-tech/2026-11-29-video-calling-elderly-parents/</link><pubDate>Sat, 28 Nov 2026 10:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/senior-tech/2026-11-29-video-calling-elderly-parents/</guid><description>&lt;h1 id="video-calling-for-elderly-parents-the-simplest-setup-that-actually-works">Video Calling for Elderly Parents: The Simplest Setup That Actually Works&lt;/h1>
+&lt;p>The best video calling app for your parents is the one they&amp;rsquo;ll actually use. Not the one with the most features, not the cheapest, not the one you already have on your phone. The one that works when they tap it, without asking for a password, a meeting code, or a software update first.&lt;/p>
+&lt;p>I&amp;rsquo;ve set up video calling for five different grandparents. Here&amp;rsquo;s what actually works, what doesn&amp;rsquo;t, and how to do it in one visit.&lt;/p></description></item><item><title>Home Lab on a Budget: Gear That Actually Pays for Itself</title><link>https://pragmaticsysadmin.help/sysadmin/home-lab-on-a-budget-2026/</link><pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/sysadmin/home-lab-on-a-budget-2026/</guid><description>&lt;h1 id="home-lab-on-a-budget-gear-that-actually-pays-for-itself">Home Lab on a Budget: Gear That Actually Pays for Itself&lt;/h1>
+&lt;p>&lt;img alt="Home Lab on a Budget" loading="lazy" src="https://pragmaticsysadmin.help/images/posts/home-lab-on-a-budget-2026.png">&lt;/p>
+&lt;p>You don&amp;rsquo;t need enterprise gear to learn sysadmin skills. In fact, some of the most useful things I run at home cost less than a single month of cloud VPS bills. Here&amp;rsquo;s what I&amp;rsquo;d buy today if I were starting a home lab from scratch — plus the affiliate links that keep this site honest.&lt;/p></description></item><item><title>Restore-Drill Checker Toolkit — Coming Soon</title><link>https://pragmaticsysadmin.help/products/restore-drill-checker/</link><pubDate>Fri, 20 Nov 2026 18:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/products/restore-drill-checker/</guid><description>&lt;script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "Product",
+"name": "Restore-Drill Checker Toolkit",
+"description": "Automate weekly backup restore drills. Catch failed backups before they matter.",
+"brand": {
+"@type": "Brand",
+"name": "Pragmatic Sysadmin"
+},
+"offers": {
+"@type": "Offer",
+"price": "19.00",
+"priceCurrency": "USD",
+"availability": "https://schema.org/PreOrder"
+}
+}
+&lt;/script>
+&lt;h1 id="restore-drill-checker-toolkit">Restore-Drill Checker Toolkit&lt;/h1>
+&lt;p>&lt;strong>Coming soon — $19. One-time. You own it forever.&lt;/strong>&lt;/p>
+&lt;p>&lt;img alt="Restore-Drill Checker Toolkit" loading="lazy" src="https://pragmaticsysadmin.help/images/restore-drill-checker-card.png">&lt;/p>
+&lt;blockquote>
+&lt;p>&amp;ldquo;We had backups. We just never tested them.&amp;rdquo; — every sysadmin who got paged at 3 AM&lt;/p></description></item><item><title>Cloud Cost Optimization: How to Cut Your AWS and Azure Bill</title><link>https://pragmaticsysadmin.help/sysadmin/2026-11-19-cloud-cost-optimization-how-to-cut-your-aws-and-azure-bill/</link><pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/sysadmin/2026-11-19-cloud-cost-optimization-how-to-cut-your-aws-and-azure-bill/</guid><description>&lt;p>I once found €400 a month of a cloud bill sitting on a load balancer nobody had opened in a year. It was in front of the data centre. It was load-bearing. It was also a load balancer running at 2% CPU because the service behind it had moved to a smaller instance eighteen months earlier and nobody told the network tier.&lt;/p>
+&lt;p>That was not a clever saving. It was one line in a cost report nobody had opened.&lt;/p>
+&lt;p>Most cloud cost advice stops at &amp;ldquo;use the discount button&amp;rdquo;. That advice is worth something, but it is the smallest part of the bill and the hardest to get right. The bigger wins are boring: find the things nobody is using, size them to what they actually do, and stop paying for the tier of storage that never gets read.&lt;/p></description></item><item><title>ESP32 Weather Station: What Broke and Why I Switched to a Pi</title><link>https://pragmaticsysadmin.help/sysadmin/2026-11-17-esp32-weather-station-3-2-lcd-what-broke/</link><pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/sysadmin/2026-11-17-esp32-weather-station-3-2-lcd-what-broke/</guid><description>&lt;p>I wanted a small, always-on weather and photo dashboard for the kitchen. Something that shows temperature, humidity, and a rotating photo slideshow on a 3.2-inch screen. No cloud subscription, no phone app, just a box on the wall.&lt;/p>
+&lt;p>I bought a &lt;strong>Waveshare SpotPear 3.2&amp;quot; RPi LCD (V2)&lt;/strong> — a 320×240 SPI display with an ILI9341 controller. It plugs directly into Raspberry Pi GPIO pins, so I assumed it would be straightforward.&lt;/p></description></item><item><title>Cloud for Cheap: What It Actually Costs to Run Your Own</title><link>https://pragmaticsysadmin.help/sysadmin/2026-11-10-cloud-for-cheap-the-honest-cost-math/</link><pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/sysadmin/2026-11-10-cloud-for-cheap-the-honest-cost-math/</guid><description>&lt;p>I did the arithmetic on a Google One bill last month, then did the same arithmetic on the server sitting under my desk. The cloud won. Not narrowly — by enough that I closed the tab and went to make coffee.&lt;/p>
+&lt;p>That&amp;rsquo;s the answer most self-hosting guides won&amp;rsquo;t give you, because &amp;ldquo;run your own cloud&amp;rdquo; is a hobby that sells a feeling, and the feeling is free while the electricity isn&amp;rsquo;t.&lt;/p>
+&lt;p>Here&amp;rsquo;s the real arithmetic, with every price checked on 10 November 2026: what Google One actually charges, what a cheap VPS actually costs, what a home server burns in electricity, and the one rule that tells you which of the three to pick.&lt;/p></description></item><item><title>Pi-hole vs AdGuard Home: Which One Should You Self-Host?</title><link>https://pragmaticsysadmin.help/sysadmin/2026-11-10-pihole-vs-adguard-home/</link><pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/sysadmin/2026-11-10-pihole-vs-adguard-home/</guid><description>&lt;p>I ran both on the same network for a month in 2025, switched one to the other, and then switched back. Neither is a trap. One of them is just a much better fit for a house with a child&amp;rsquo;s tablet in it, and the difference comes down to a single checkbox that one project ships with and the other one makes you build.&lt;/p>
+&lt;p>Here&amp;rsquo;s the honest comparison, checked against both projects&amp;rsquo; own releases and documentation on 10 November 2026.&lt;/p></description></item><item><title>Plex vs Jellyfin in 2026: The Paywall and the Hardware</title><link>https://pragmaticsysadmin.help/sysadmin/2026-11-10-plex-vs-jellyfin-the-paywall-and-the-hardware/</link><pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/sysadmin/2026-11-10-plex-vs-jellyfin-the-paywall-and-the-hardware/</guid><description>&lt;p>My old Plex server stopped working for my parents the moment they left the house. Not broken — &lt;em>working exactly as designed&lt;/em>. Remote streaming had become a subscription, the person watching from abroad needed their own pass, and I had become the family&amp;rsquo;s IT department for a media server I&amp;rsquo;d already paid for.&lt;/p>
+&lt;p>That is the whole story of Plex in 2026, and it is why the answer for most people is Jellyfin. But the interesting part is what the paywall does and doesn&amp;rsquo;t cover, and how much hardware a free media server actually needs. I have moved two households off Plex and the second was much easier, because I&amp;rsquo;d already made the mistakes on the first one.&lt;/p></description></item><item><title>Replace Google Photos with Immich (The Honest 2026 Guide)</title><link>https://pragmaticsysadmin.help/sysadmin/2026-11-10-replace-google-photos-with-immich/</link><pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/sysadmin/2026-11-10-replace-google-photos-with-immich/</guid><description>&lt;p>The moment I moved my parents off Google Photos, the free 15 GB of Google One became 200 GB of headroom, and I got back the photos Google had been helping itself to. That part was easy.&lt;/p>
+&lt;p>The part nobody mentions is that Immich is a real server, not a web app, and it has requirements Google quietly pays for on your behalf. Six gigabytes of RAM, a disk you will back up separately, and a public endpoint on your home connection — which is where most of the sharp edges live.&lt;/p>
+&lt;p>Here is what actually happened for me when I replaced Google Photos with Immich, checked against the official documentation on 10 November 2026. I&amp;rsquo;ve run it on a Pi 5 and on an N100 box, and both taught me something different.&lt;/p></description></item><item><title>How to Make Text Bigger on an Elderly Parent's Phone</title><link>https://pragmaticsysadmin.help/senior-tech/2026-11-09-make-text-bigger-parent-phone/</link><pubDate>Mon, 09 Nov 2026 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/senior-tech/2026-11-09-make-text-bigger-parent-phone/</guid><description>&lt;p>You are on the phone with your dad. He holds the screen out at arm&amp;rsquo;s length, squints, and says the thing every child eventually hears: &amp;ldquo;I can&amp;rsquo;t read that.&amp;rdquo;&lt;/p>
+&lt;p>Here is what I know after setting this up on both sides of my family: the fix takes 5 minutes, it is free, and it is already on the phone. Nobody needs a new device. You just need the right settings, because the default is wrong for most people over 70.&lt;/p></description></item><item><title>I'm Building a Hallway Display for My Parents — It Costs Less to Run Than the Light Bulb Above It</title><link>https://pragmaticsysadmin.help/meta/hallway-display-for-my-parents-the-idea/</link><pubDate>Mon, 02 Nov 2026 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/meta/hallway-display-for-my-parents-the-idea/</guid><description>&lt;p>When my dad&amp;rsquo;s phone became unusable, the answer everyone gives you is a tablet. Big screen, big buttons, simple. And it works.&lt;/p>
+&lt;p>But here&amp;rsquo;s what a tablet actually is, mounted on a hallway wall:&lt;/p>
+&lt;ul>
+&lt;li>A rectangle of light that pulls your eye whether you want it to or not&lt;/li>
+&lt;li>A wallpaper nobody chose, glowing in a dark hallway at 11pm&lt;/li>
+&lt;li>Something that buzzes when a stranger sends a WhatsApp&lt;/li>
+&lt;li>Something that needs charging, and doesn&amp;rsquo;t work when it isn&amp;rsquo;t&lt;/li>
+&lt;li>€150 and a sheet of glass that breaks&lt;/li>
+&lt;li>And — this is the actual problem — &lt;strong>an interactive device&lt;/strong>, for a person whose problem is that interactive devices got hard&lt;/li>
+&lt;/ul>
+&lt;p>None of those are why tablets fail. Tablets fail because of what they &lt;em>are&lt;/em>: a second computer, asking for attention.&lt;/p></description></item><item><title>Tech in a Busy Household: Balancing Home Networks, Gaming Rigs, and DIY Tinkering</title><link>https://pragmaticsysadmin.help/sysadmin/tech-in-a-busy-household-networks-gaming-rigs-diy-tinkering/</link><pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/sysadmin/tech-in-a-busy-household-networks-gaming-rigs-diy-tinkering/</guid><description>&lt;p>My home network serves four separate humans, two cats, a Nintendo Switch, three streaming devices, a NAS, a homelab in the closet, and an unreasonable number of Raspberry Pis.&lt;/p>
+&lt;p>It also serves a PlayStation 5 that&amp;rsquo;s downloading a 90GB game update at 9 PM, while my wife is on a work call from the kitchen, while I&amp;rsquo;m restarting a service I broke twenty minutes ago.&lt;/p>
+&lt;p>None of these things are hard individually. All of them at once is how you end up with a router you want to throw out of a window.&lt;/p>
+&lt;p>This is how I keep it all working.&lt;/p></description></item><item><title>When Code Meets Life: Applying the Sysadmin Mindset to Family Chaos &amp; Home Repairs</title><link>https://pragmaticsysadmin.help/sysadmin/when-code-meets-life-sysadmin-mindset-family-home-repairs/</link><pubDate>Wed, 28 Oct 2026 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/sysadmin/when-code-meets-life-sysadmin-mindset-family-home-repairs/</guid><description>&lt;p>Last Tuesday the kitchen tap started dripping.&lt;/p>
+&lt;p>Not a lot. Just one drip every four seconds or so. Annoying, not alarming. The kind of thing you notice, mentally file under &amp;ldquo;weekend,&amp;rdquo; and then forget about for three weeks until it&amp;rsquo;s dripping onto the floor and you&amp;rsquo;ve got a puddle forming near the dishwasher.&lt;/p>
+&lt;p>I did what any sysadmin does. I didn&amp;rsquo;t fix it. I &lt;strong>investigated&lt;/strong> it.&lt;/p></description></item><item><title>AI Is a Fast Helper, Not the Truth</title><link>https://pragmaticsysadmin.help/senior-tech/2026-10-15-ai-is-a-fast-helper-not-the-truth/</link><pubDate>Thu, 15 Oct 2026 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/senior-tech/2026-10-15-ai-is-a-fast-helper-not-the-truth/</guid><description>&lt;p>You see a message from your mom: “The bank says I owe $500, here’s the proof.” She attached a picture that looks like a bank statement, but it was made by an AI. You feel a pang of worry.&lt;/p>
+&lt;p>You’ve been there before — an AI chatbot gave a support ticket number that turned out to be fake, and nobody noticed for 3 days. The confidence in the answer made it feel real.&lt;/p>
+&lt;p>That’s the problem: AI sounds sure even when it’s wrong. Confidence is not proof. If you act on it without checking, you could move money, change a medication, or miss a real issue.&lt;/p>
+&lt;p>The simple test is to ask “how do you know that?” If the AI can’t point to a source, treat it as a guess.&lt;/p></description></item><item><title>Probabilistic Code Needs Human Ground Truth</title><link>https://pragmaticsysadmin.help/meta/2026-10-15-the-limits-of-probabilistic-code-why-ai-augments-work/</link><pubDate>Thu, 15 Oct 2026 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/meta/2026-10-15-the-limits-of-probabilistic-code-why-ai-augments-work/</guid><description>&lt;p>Last month I watched a support team demo their new AI deflection wall with pride. A customer asked where their invoice was, and the bot answered — confidently, politely, instantly — with a ticket number that didn&amp;rsquo;t exist. Nobody caught it for three days. The bot wasn&amp;rsquo;t lying. It was doing exactly what probabilistic models do: producing the most likely next tokens. The team had just mistaken fluency for truth, and their customers paid for the confusion.&lt;/p>
+&lt;p>I&amp;rsquo;ve seen the same mistake in my own terminal. You&amp;rsquo;ll pull a generated script that passes CI, then watch it break in production because the logic missed an edge case the model never saw. That gap between plausible output and reliable behavior is where the real work lives — and it&amp;rsquo;s work only a human can do.&lt;/p></description></item><item><title>A Password Strength Checker That Runs 100% in Your Browser</title><link>https://pragmaticsysadmin.help/sysadmin/2026-10-06-password-strength-checker-browser-private/</link><pubDate>Mon, 05 Oct 2026 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/sysadmin/2026-10-06-password-strength-checker-browser-private/</guid><description>&lt;h2 id="the-phone-call-that-started-this">The Phone Call That Started This&lt;/h2>
+&lt;p>A client&amp;rsquo;s junior admin called me last month. Their company had just rolled out a new password policy — 14 characters, three character classes, rotation every 90 days — and the helpdesk was drowning in reset tickets. The admin was proud of the policy. The users were writing the new passwords on sticky notes stuck to their monitors.&lt;/p>
+&lt;p>That is the entire password industry in one story: we keep making the rules harder without making the passwords better.&lt;/p></description></item><item><title>Local LLMs as System Tooling: Running many Sub-3B Models on Edge and Budget Hardware</title><link>https://pragmaticsysadmin.help/sysadmin/2026-10-05-local-llms-as-system-tooling-running-many-sub-3b/</link><pubDate>Mon, 05 Oct 2026 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/sysadmin/2026-10-05-local-llms-as-system-tooling-running-many-sub-3b/</guid><description>&lt;p>You need an AI assistant that runs on your own machine. The cloud options are good, but they are not yours. You want something that actually &lt;em>does things&lt;/em> — reads your screen, controls your smart home, answers questions in Finnish or English, and never sends your data to a server you don&amp;rsquo;t control.&lt;/p>
+&lt;p>The local LLM trend is about as practical as it sounds. It works on mid-range hardware if you pick the right model size. A sub-3B parameter model fits comfortably on consumer gear and handles everyday tasks without needing a dedicated GPU or a rack of servers. The trade-off versus cloud options is that the response times are slower, but your parents&amp;rsquo; conversations do not become training data for a future model owned by a third party.&lt;/p></description></item><item><title>Local LLMs as System Tooling: Running Sub-3B Models on Edge and Budget Hardware</title><link>https://pragmaticsysadmin.help/senior-tech/2026-10-05-local-llms-as-system-tooling-running-sub-3b-models/</link><pubDate>Mon, 05 Oct 2026 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/senior-tech/2026-10-05-local-llms-as-system-tooling-running-sub-3b-models/</guid><description>&lt;p>You need an AI assistant that runs on your own machine. The cloud options are good but they are not yours. You want something that actually &lt;em>does things&lt;/em> — reads your screen, controls your smart home, answers questions in Finnish or English, and never sends your data to a server you don&amp;rsquo;t control.&lt;/p>
+&lt;p>The local LLM trend is about as practical as it sounds. It works on mid-range hardware if you pick the right model size. A sub-3B parameter model fits comfortably on consumer gear and handles everyday tasks without needing a dedicated GPU or a rack of servers. The trade-off versus cloud options is that the response times are slower, but your parents&amp;rsquo; conversations do not become training data for a future model owned by a third party.&lt;/p></description></item><item><title>A Sandbox for the Linux Commands You're Afraid to Run</title><link>https://pragmaticsysadmin.help/sysadmin/2026-09-26-a-sandbox-for-the-linux-commands-youre-afraid-to-run/</link><pubDate>Sat, 26 Sep 2026 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/sysadmin/2026-09-26-a-sandbox-for-the-linux-commands-youre-afraid-to-run/</guid><description>&lt;p>Almost nobody learns &lt;code>rm -rf&lt;/code> the easy way. You read the man page, you use it carefully for a year, and then one day you watch your finger hit Enter a fraction of a second before your brain finishes checking the path.&lt;/p>
+&lt;p>The commands that destroy data don&amp;rsquo;t punish typos. They punish the half second before the typo, when you were certain the path was right.&lt;/p>
+&lt;p>That half second of doubt isn&amp;rsquo;t something documentation can give you. So I built a place where you can get it wrong on purpose, with nothing at stake but a score.&lt;/p></description></item><item><title>Essential Home Automation for Older Parents: A Practical, Low-Cost Setup Guide</title><link>https://pragmaticsysadmin.help/senior-tech/essential-home-automation-older-parents-practical-setup-guide/</link><pubDate>Fri, 25 Sep 2026 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/senior-tech/essential-home-automation-older-parents-practical-setup-guide/</guid><description>&lt;p>My mum kept leaving the iron on.&lt;/p>
+&lt;p>Every visit, I&amp;rsquo;d find it still plugged in, sitting on the ironing board cover she&amp;rsquo;d forgotten to put away. She&amp;rsquo;d been doing it for years — a habit so ingrained she didn&amp;rsquo;t notice anymore. But I noticed. Every time I drove home, that iron sat there like a small fire hazard waiting to happen.&lt;/p>
+&lt;p>So I bought a smart plug.&lt;/p>
+&lt;p>Problem solved. Now the iron turns off automatically at 9 PM, whether she remembered or not. She didn&amp;rsquo;t have to change anything. No new habits, no new apps to learn. Just a plug that does the right thing.&lt;/p>
+&lt;p>That&amp;rsquo;s what this guide is about: finding the one or two smart devices that solve a specific problem, without turning your parent&amp;rsquo;s home into a science project.&lt;/p></description></item><item><title>Terms of Service</title><link>https://pragmaticsysadmin.help/terms/</link><pubDate>Fri, 11 Sep 2026 20:55:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/terms/</guid><description>&lt;h1 id="terms-of-service">Terms of Service&lt;/h1>
+&lt;p>&lt;strong>Last updated: September 11, 2026&lt;/strong>&lt;/p>
+&lt;p>These Terms of Service explain the rules for using &lt;a href="https://pragmaticsysadmin.help/">Pragmatic Sysadmin&lt;/a>, including its articles, scripts, interactive tools, newsletter, downloads, and product recommendations. By using the site, you agree to these terms. If you do not agree, please do not use the site.&lt;/p>
+&lt;h2 id="1-about-this-site">1. About this site&lt;/h2>
+&lt;p>Pragmatic Sysadmin is an independent technology resource for system administration, home technology, automation, and practical troubleshooting. The site is operated as an informational and educational project.&lt;/p></description></item><item><title>Self-Hosting Isn't Free: The Honest Math of Running Your Own Server</title><link>https://pragmaticsysadmin.help/sysadmin/self-hosting-isnt-free-honest-cost-running-own-server/</link><pubDate>Thu, 10 Sep 2026 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/sysadmin/self-hosting-isnt-free-honest-cost-running-own-server/</guid><description>&lt;p>Every self-hosting guide starts the same way: &lt;em>&amp;ldquo;Forget Dropbox, forget Google Drive — run it yourself and save money.&amp;rdquo;&lt;/em>&lt;/p>
+&lt;p>I&amp;rsquo;m going to tell you something different. Self-hosting costs money. Self-hosting costs time. Self-hosting has hidden costs that nobody writes about until you&amp;rsquo;re three hours deep in a broken Docker volume at 11 PM on a Wednesday.&lt;/p>
+&lt;p>This isn&amp;rsquo;t an anti-self-hosting post. I&amp;rsquo;ve been running my own servers at home for five years. I love it. But I wish someone had shown me this math before I started.&lt;/p>
+&lt;p>So let me show you the math.&lt;/p></description></item><item><title>Build Your Own Cloud — The Honest Guide to Self-Hosting at Home</title><link>https://pragmaticsysadmin.help/meta/build-your-own-free-cloud-home-server-guide/</link><pubDate>Sun, 23 Aug 2026 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/meta/build-your-own-free-cloud-home-server-guide/</guid><description>&lt;p>You don&amp;rsquo;t need to pay $10/month for Google Drive. Or $3/month for 1Password. Or $8/month for Notion. You can run all of this at home, on a single Raspberry Pi if you&amp;rsquo;re careful.&lt;/p>
+&lt;p>But here&amp;rsquo;s the honest part: some of it is worth the effort. Some of it isn&amp;rsquo;t. I&amp;rsquo;ve run a self-hosted cloud at home for three years. This is what I&amp;rsquo;ve learned.&lt;/p></description></item><item><title>I Built Homelab Architect — Plan Your Stack Before You Build It</title><link>https://pragmaticsysadmin.help/meta/homelab-architect-plan-before-you-build/</link><pubDate>Sun, 23 Aug 2026 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/meta/homelab-architect-plan-before-you-build/</guid><description>&lt;p>Most homelab beginners make the same mistake: they grab a Docker Compose template, paste it in, and then discover three months later that their &amp;ldquo;simple setup&amp;rdquo; is a sprawling mess of undocumented dependencies, a database with no backup, and ports wide open to the internet.&lt;/p>
+&lt;p>I&amp;rsquo;ve been there. I still end up there sometimes.&lt;/p>
+&lt;p>So I built a tool to catch it before it happens.&lt;/p></description></item><item><title>I Built My Own J.A.R.V.I.S. — A Local, Privacy-First Multi-Agent AI Assistant</title><link>https://pragmaticsysadmin.help/meta/i-built-my-own-jarvis-local-multi-agent-ai-assistant/</link><pubDate>Sat, 15 Aug 2026 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/meta/i-built-my-own-jarvis-local-multi-agent-ai-assistant/</guid><description>&lt;p>I wanted a personal AI assistant. Not a chatbot. Not a copilot. Something that actually &lt;em>does things&lt;/em> — controls my desktop, reads my screen, talks to my smart home, answers questions in Finnish or English, and never, ever sends my data to a server I don&amp;rsquo;t control.&lt;/p>
+&lt;p>The cloud options are good. They&amp;rsquo;re not &lt;em>mine&lt;/em>.&lt;/p>
+&lt;p>So I started building one.&lt;/p>
+&lt;p>This post is the architecture document for that project. It&amp;rsquo;s a work in progress — the docker-compose is ready, the Ollama instance is running, and the first agent is next. I&amp;rsquo;m writing this because the design decisions are interesting, and because someone else might want to build the same thing.&lt;/p></description></item><item><title>I Built a Terminal AI Companion in 300 Lines of Pure Bash — And It's MIT Licensed</title><link>https://pragmaticsysadmin.help/sysadmin/bashbuddy-300-lines-bash-terminal-ai-companion/</link><pubDate>Tue, 04 Aug 2026 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/sysadmin/bashbuddy-300-lines-bash-terminal-ai-companion/</guid><description>&lt;p>I write a lot of bash scripts. Most of them work. Some of them don&amp;rsquo;t — and when they don&amp;rsquo;t, I spend 20 minutes staring at an error message that, in retrospect, was actually pretty obvious.&lt;/p>
+&lt;p>I figured: what if I could just ask an AI, from my terminal, what went wrong?&lt;/p>
+&lt;p>That&amp;rsquo;s bashbuddy. 300 lines of pure bash. No npm. No Python. No dependencies beyond &lt;code>curl&lt;/code> and &lt;code>jq&lt;/code>. MIT licensed, free forever.&lt;/p></description></item><item><title>I Built a Tool That Explains Any Command or Error in Plain Language</title><link>https://pragmaticsysadmin.help/meta/plain-english-explain-any-command-error-concept/</link><pubDate>Tue, 04 Aug 2026 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/meta/plain-english-explain-any-command-error-concept/</guid><description>&lt;p>Every sysadmin has the same job, really. It&amp;rsquo;s not &amp;ldquo;manage servers.&amp;rdquo; It&amp;rsquo;s not &amp;ldquo;configure networks.&amp;rdquo; It&amp;rsquo;s: &lt;strong>explain technical things to non-technical people.&lt;/strong>&lt;/p>
+&lt;p>My dad calls me. Something&amp;rsquo;s wrong with his computer. He says: &amp;ldquo;It says something about DNS and the connection isn&amp;rsquo;t private.&amp;rdquo;&lt;/p>
+&lt;p>What do I actually need to tell him?&lt;/p>
+&lt;p>I could say: &amp;ldquo;Your router&amp;rsquo;s DNS resolution is failing because the ISP&amp;rsquo;s nameserver at 8.8.8.8 isn&amp;rsquo;t responding, causing an SSL handshake failure due to certificate verification timing out.&amp;rdquo;&lt;/p>
+&lt;p>That&amp;rsquo;s accurate. It&amp;rsquo;s also useless.&lt;/p>
+&lt;p>What I actually say: &amp;ldquo;Your internet is having a momentary hiccup. Turn the router off and on, wait 30 seconds, try again.&amp;rdquo;&lt;/p>
+&lt;p>Same fix. Better explanation.&lt;/p>
+&lt;p>That&amp;rsquo;s the gap I tried to fill with &lt;a href="https://pragmaticsysadmin.help/tools/plain-english.html">Plain English&lt;/a>.&lt;/p></description></item><item><title>Software That's Never Been Done: On Building Things That Should Exist But Don't</title><link>https://pragmaticsysadmin.help/meta/software-thats-never-been-done-out-of-the-box-thinking/</link><pubDate>Tue, 04 Aug 2026 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/meta/software-thats-never-been-done-out-of-the-box-thinking/</guid><description>&lt;p>I had a problem.&lt;/p>
+&lt;p>My dad had dementia. He couldn&amp;rsquo;t remember if he&amp;rsquo;d taken his pills. He couldn&amp;rsquo;t remember what day it was. He couldn&amp;rsquo;t reliably use the phone he&amp;rsquo;d been using for a decade.&lt;/p>
+&lt;p>I looked at the App Store. I found 47 medication reminder apps. Every single one of them had: user accounts, push notification permissions, onboarding flows, settings screens, cloud sync, subscription upsells.&lt;/p>
+&lt;p>Not one of them was: open the app, tap green when you&amp;rsquo;ve taken your pill, done.&lt;/p>
+&lt;p>So I built Buddy. And I kept running into the same reaction from everyone I showed it to: &amp;ldquo;why doesn&amp;rsquo;t this already exist?&amp;rdquo;&lt;/p>
+&lt;p>That&amp;rsquo;s the question behind this post.&lt;/p></description></item><item><title>Why I Built Buddy: The Free App I Wish I'd Had When My Dad Got Sick</title><link>https://pragmaticsysadmin.help/meta/why-i-built-buddy-free-app-dad-sick/</link><pubDate>Mon, 03 Aug 2026 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/meta/why-i-built-buddy-free-app-dad-sick/</guid><description>&lt;p>My dad called me at 2 AM.&lt;/p>
+&lt;p>&amp;ldquo;I can&amp;rsquo;t find my medication,&amp;rdquo; he said. &amp;ldquo;I don&amp;rsquo;t know what day it is.&amp;rdquo;&lt;/p>
+&lt;p>He was 76. He had dementia — early stage, we thought, until it wasn&amp;rsquo;t. What he actually had was a UTI that no one had caught, accelerating everything. But at 2 AM, I didn&amp;rsquo;t know that. I just knew he was confused, scared, and alone in his apartment 400 miles away.&lt;/p>
+&lt;p>I drove up that morning. Sat with him. Watched him stare at his phone like it was a foreign object — which, in a sense, it was. Small text. Too many apps. Notifications everywhere. He&amp;rsquo;d been using it for 10 years and suddenly it might as well have been written in hieroglyphics.&lt;/p>
+&lt;p>That&amp;rsquo;s when I started building Buddy.&lt;/p></description></item><item><title>How to Set Up a Password Manager for Your Elderly Parents (10-Minute Guide)</title><link>https://pragmaticsysadmin.help/senior-tech/2026-07-27-password-manager-for-elderly-parents/</link><pubDate>Mon, 27 Jul 2026 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/senior-tech/2026-07-27-password-manager-for-elderly-parents/</guid><description>&lt;p>If your parents are still reusing the same password across their bank, email, and Facebook — or, worse, writing them on a sticky note stuck to the monitor — it is not a matter of &lt;em>if&lt;/em> they will get phished. It is a matter of when. This guide shows you, the adult child who got voluntold to be the family IT department, how to install a password manager on their devices in roughly ten minutes of hands-on time, and how to actually get them to use it without a fight.&lt;/p></description></item><item><title>Is ChatGPT Reading Your Parents' Data? What Actually Happens</title><link>https://pragmaticsysadmin.help/senior-tech/2026-07-27-is-chatgpt-reading-your-parents-data/</link><pubDate>Mon, 27 Jul 2026 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/senior-tech/2026-07-27-is-chatgpt-reading-your-parents-data/</guid><description>&lt;p>If your parents have discovered ChatGPT in the last year — and statistically, at least one of them has — they are probably using it the way most people do: asking medical questions, pasting in emails to &amp;ldquo;make this sound nicer,&amp;rdquo; asking it to summarize bank statements, and getting it to draft replies to family group chats. None of this is malicious. All of it is potentially a privacy problem. This guide explains what actually happens to a chat log after your parent hits send, which AI tools are safer than others, and the three settings you need to flip on their account the next time you visit.&lt;/p></description></item><item><title>Privacy-First AI for Seniors: Apple, Claude and Local LLMs</title><link>https://pragmaticsysadmin.help/senior-tech/2026-07-27-privacy-first-ai-setup-for-seniors/</link><pubDate>Mon, 27 Jul 2026 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/senior-tech/2026-07-27-privacy-first-ai-setup-for-seniors/</guid><description>&lt;p>Once you understand &lt;a href="https://pragmaticsysadmin.help/senior-tech/2026-07-27-is-chatgpt-reading-your-parents-data/">what AI tools actually do with your parents&amp;rsquo; chat logs&lt;/a>, the natural next question is: what should they use instead? The honest answer is that there is no single &amp;ldquo;best&amp;rdquo; privacy-first AI — there are three good options, each suited to a different household. The right choice depends almost entirely on what hardware your parents already own, how technical you are willing to get, and what they actually want to do with AI in the first place.&lt;/p></description></item><item><title>Turn On 2FA for Your Elderly Parent's Email in 5 Minutes</title><link>https://pragmaticsysadmin.help/senior-tech/2026-07-27-2fa-elderly-parent-email/</link><pubDate>Mon, 27 Jul 2026 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/senior-tech/2026-07-27-2fa-elderly-parent-email/</guid><description>&lt;p>After you set up a &lt;a href="https://pragmaticsysadmin.help/senior-tech/2026-07-27-password-manager-for-elderly-parents/">password manager&lt;/a> for your parents, the next highest-value security upgrade is dead simple and takes five minutes: turn on two-factor authentication for their email account. That is it. One setting, one phone number, five minutes of your time.&lt;/p>
+&lt;p>Why email specifically and not their bank, not their social media, not their medical portal? Because email is the master key. Every password reset for every other account flows through email. If an attacker compromises your parent&amp;rsquo;s email, they can reset the password to their bank, their Apple ID, their Social Security account, everything. Email 2FA stops that attack cold.&lt;/p></description></item><item><title>Best Tablets for Seniors in 2026 (Tested by Real Grandparents)</title><link>https://pragmaticsysadmin.help/senior-tech/2026-07-14-best-tablets-for-seniors-2026/</link><pubDate>Tue, 14 Jul 2026 22:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/senior-tech/2026-07-14-best-tablets-for-seniors-2026/</guid><description>&lt;script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "Article",
+"headline": "Best Tablets for Seniors in 2026 (Tested by Real Grandparents)",
+"description": "Honest review of the best tablets for seniors in 2026, tested by real grandparents. iPad, Android, and specialty senior tablets compared. Includes setup tips, accessibility settings, and a comparison table.",
+"author": {"@type": "Person", "name": "Pragmatic Sysadmin"},
+"publisher": {"@type": "Organization", "name": "Pragmatic Tech"},
+"datePublished": "2026-07-14",
+"dateModified": "2026-07-14",
+"mainEntityOfPage": {"@type": "WebPage", "id": "https://pragmaticsysadmin.help/senior-tech/2026-07-14-best-tablets-for-seniors-2026/"},
+"image": {"@type": "ImageObject", "url": "https://pragmaticsysadmin.help/og/2026-07-14-best-tablets-for-seniors-2026.png", "width": 1200, "height": 630}
+}
+&lt;/script>
+&lt;script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "ItemList",
+"name": "Best Tablets for Seniors 2026",
+"itemListOrder": "https://schema.org/ItemListOrderDescending",
+"numberOfItems": 6,
+"itemListElement": [
+{"@type": "ListItem", "position": 1, "name": "Apple iPad (10th generation, 10.9\")", "url": "https://pragmaticsysadmin.help/senior-tech/2026-07-14-best-tablets-for-seniors-2026/#ipad"},
+{"@type": "ListItem", "position": 2, "name": "GrandPad", "url": "https://pragmaticsysadmin.help/senior-tech/2026-07-14-best-tablets-for-seniors-2026/#grandpad"},
+{"@type": "ListItem", "position": 3, "name": "Samsung Galaxy Tab A9+", "url": "https://pragmaticsysadmin.help/senior-tech/2026-07-14-best-tablets-for-seniors-2026/#galaxy-tab"},
+{"@type": "ListItem", "position": 4, "name": "Amazon Fire HD 10", "url": "https://pragmaticsysadmin.help/senior-tech/2026-07-14-best-tablets-for-seniors-2026/#fire-hd"},
+{"@type": "ListItem", "position": 5, "name": "Lenovo Tab M9", "url": "https://pragmaticsysadmin.help/senior-tech/2026-07-14-best-tablets-for-seniors-2026/#lenovo-m9"},
+{"@type": "ListItem", "position": 6, "name": "Apple iPad mini (8.3\")", "url": "https://pragmaticsysadmin.help/senior-tech/2026-07-14-best-tablets-for-seniors-2026/#ipad-mini"}
+]
+}
+&lt;/script>
+&lt;h1 id="best-tablets-for-seniors-in-2026-tested-by-real-grandparents">Best Tablets for Seniors in 2026 (Tested by Real Grandparents)&lt;/h1>
+&lt;p>I tested six tablets with five different grandparents over six weeks. I watched them try to make video calls, send messages, look at photos, and read the news. I watched them succeed, fail, get frustrated, and (in two cases) put the tablet down and never pick it up again.&lt;/p></description></item><item><title>Git Things That Are Easy to Mess Up (Until They Bite You)</title><link>https://pragmaticsysadmin.help/sysadmin/2026-07-14-git-things-easy-to-mess-up/</link><pubDate>Tue, 14 Jul 2026 08:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/sysadmin/2026-07-14-git-things-easy-to-mess-up/</guid><description>&lt;script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "Article",
+"headline": "Git Things That Are Easy to Mess Up (Until They Bite You)",
+"description": "A practical list of Git habits and gotchas that bite you the 10th, 50th, or 1000th time. From 'git commit -A' footguns to force-pushing to main, to that stash you forgot about.",
+"author": {"@type": "Person", "name": "Pragmatic Sysadmin"},
+"publisher": {"@type": "Organization", "name": "Pragmatic Tech"},
+"datePublished": "2026-07-14",
+"dateModified": "2026-07-14",
+"mainEntityOfPage": {"@type": "WebPage", "id": "https://pragmaticsysadmin.help/sysadmin/2026-07-14-git-things-easy-to-mess-up/"},
+"image": {"@type": "ImageObject", "url": "https://pragmaticsysadmin.help/og/2026-07-14-git-things-easy-to-mess-up.png", "width": 1200, "height": 630}
+}
+&lt;/script>
+&lt;h1 id="git-things-that-are-easy-to-mess-up-until-they-bite-you">Git Things That Are Easy to Mess Up (Until They Bite You)&lt;/h1>
+&lt;p>Following up on last week&amp;rsquo;s &lt;a href="https://pragmaticsysadmin.help/sysadmin/2026-07-13-linux-things-easy-to-miss/">Linux Things That Are Easy to Miss&lt;/a> — same idea, different tool. Git is the second thing every sysadmin and dev uses daily, and like the Linux shell, it&amp;rsquo;s full of footguns that don&amp;rsquo;t bite until they really bite.&lt;/p></description></item><item><title>Linux Things That Are Easy to Miss (Until They Bite You)</title><link>https://pragmaticsysadmin.help/sysadmin/2026-07-13-linux-things-easy-to-miss/</link><pubDate>Mon, 13 Jul 2026 08:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/sysadmin/2026-07-13-linux-things-easy-to-miss/</guid><description>&lt;script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "Article",
+"headline": "Linux Things That Are Easy to Miss (Until They Bite You)",
+"description": "A practical list of subtle Linux habits and gotchas that bite you the 10th, 50th, or 1000th time you do them.",
+"author": {"@type": "Person", "name": "Pragmatic Sysadmin"},
+"publisher": {"@type": "Organization", "name": "Pragmatic Tech"},
+"datePublished": "2026-07-13",
+"dateModified": "2026-07-13",
+"mainEntityOfPage": {"@type": "WebPage", "id": "https://pragmaticsysadmin.help/sysadmin/2026-07-13-linux-things-easy-to-miss/"},
+"image": {"@type": "ImageObject", "url": "https://pragmaticsysadmin.help/og/2026-07-13-linux-things-easy-to-miss.png", "width": 1200, "height": 630}
+}
+&lt;/script>
+&lt;h1 id="linux-things-that-are-easy-to-miss-until-they-bite-you">Linux Things That Are Easy to Miss (Until They Bite You)&lt;/h1>
+&lt;p>The other day I spent 20 minutes debugging a cron job that worked perfectly when I ran it from the shell. The fix? &lt;code>PATH&lt;/code> was different in cron. That&amp;rsquo;s not a one-time thing — I trip over the same class of subtle Linux papercuts every few months. So I wrote them all down.&lt;/p></description></item><item><title>Compiling a Custom Linux Kernel &amp; Adding systemd (Part 2)</title><link>https://pragmaticsysadmin.help/sysadmin/2026-07-07-compile-linux-kernel-systemd-part-2/</link><pubDate>Tue, 07 Jul 2026 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/sysadmin/2026-07-07-compile-linux-kernel-systemd-part-2/</guid><description>&lt;p>In &lt;a href="https://pragmaticsysadmin.help/sysadmin/2026-03-28-building-your-own-linux-from-scratch/">Part 1&lt;/a>, we built a minimal Linux system using BusyBox and a prebuilt kernel. You got a shell running inside a container, mounted pseudo-filesystems, and saw the boot sequence from init to prompt.&lt;/p>
+&lt;p>That was the &amp;ldquo;hello world&amp;rdquo; of custom Linux. Now we&amp;rsquo;re doing the real thing.&lt;/p>
+&lt;p>Today we&amp;rsquo;re going to &lt;strong>compile our own kernel from source&lt;/strong>, configure only the hardware support we actually need, and compress it to under 10MB. Then we&amp;rsquo;ll rip out that hand-written init script and replace it with &lt;strong>systemd&lt;/strong> — the same init system that runs on virtually every modern Linux distribution. Finally, we&amp;rsquo;ll get a &lt;strong>real service running&lt;/strong> (OpenSSH) so you can actually log into your custom system remotely.&lt;/p></description></item><item><title>Best Routers for Home Network in 2026 (Tested by a Sysadmin)</title><link>https://pragmaticsysadmin.help/senior-tech/2026-07-03-best-routers-home-network-2026/</link><pubDate>Fri, 03 Jul 2026 10:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/senior-tech/2026-07-03-best-routers-home-network-2026/</guid><description>&lt;p>I run 4 routers at home: a main one, a mesh node, a guest network AP, and a lab box. I&amp;rsquo;ve configured, broken, and replaced more consumer routers than I can count.&lt;/p>
+&lt;p>The 5 routers below are the ones I&amp;rsquo;d actually buy in 2026. Not the highest-margin Amazon picks. Not the ones with the best affiliate payouts. The ones I think are genuinely best at their price point.&lt;/p>
+&lt;p>This is the guide I wish existed when I was picking mine.&lt;/p></description></item><item><title>The Quarterly Tech Checkup: What to Do When You Visit Your Aging Parent's Phone</title><link>https://pragmaticsysadmin.help/senior-tech/2026-07-02-the-quarterly-tech-checkup/</link><pubDate>Thu, 02 Jul 2026 10:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/senior-tech/2026-07-02-the-quarterly-tech-checkup/</guid><description>&lt;p>You set up your mom&amp;rsquo;s phone. You installed the right apps, hid the confusing ones, configured the accessibility settings. You walked her through the emergency gestures and laminated a cheat sheet for her fridge. You did everything right.&lt;/p>
+&lt;p>Then three months later you visit, and her phone has 47 unread notifications, Location Services is off somehow, the storage is full, and she&amp;rsquo;s been typing her Apple ID password into a phishing site because &amp;ldquo;it looked like Apple was asking me to verify.&amp;rdquo;&lt;/p></description></item><item><title>Best Phones for Seniors in 2026 (Tested by Real Grandparents)</title><link>https://pragmaticsysadmin.help/senior-tech/2026-07-01-best-phones-for-seniors-2026/</link><pubDate>Wed, 01 Jul 2026 10:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/senior-tech/2026-07-01-best-phones-for-seniors-2026/</guid><description>&lt;p>When my mom lost $4,200 to a fake Microsoft scam and I built her a simple phone app called &lt;a href="https://pragmaticsysadmin.help/buddy/">Buddy&lt;/a>, I realized the phone she was using mattered almost as much as the apps she had on it.&lt;/p>
+&lt;p>A $1,200 flagship phone with a complicated interface is useless to a 78-year-old. A $200 simple phone with the right features is gold.&lt;/p>
+&lt;p>So I tested five phones with real grandparents over the past six months. Not my opinion of the marketing copy — &lt;em>their actual experience&lt;/em>. These are the phones I watched real seniors use (and abandon, and love) for weeks at a time.&lt;/p></description></item><item><title>Disk Quota Checker</title><link>https://pragmaticsysadmin.help/tools/free/disk-quota-checker/</link><pubDate>Tue, 30 Jun 2026 10:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/tools/free/disk-quota-checker/</guid><description>&lt;script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "SoftwareApplication",
+"name": "Disk Quota Checker",
+"description": "Find who's using the most disk on shared systems",
+"applicationCategory": "UtilitiesApplication",
+"operatingSystem": "Linux",
+"offers": {
+"@type": "Offer",
+"price": "0",
+"priceCurrency": "USD"
+},
+"author": {
+"@type": "Person",
+"name": "Pragmatic Sysadmin"
+}
+}
+&lt;/script>
+&lt;h1 id="-disk-quota-checker">📊 Disk Quota Checker&lt;/h1>
+&lt;p>&lt;strong>Find who&amp;rsquo;s using the most disk on shared systems&lt;/strong>&lt;/p>
+&lt;p>Find top disk space users on shared /home or any other directory.
+Auto-flags users over 10GB as cleanup candidates. Useful for
+finding runaway logs, large Docker workloads, or old data.&lt;/p></description></item><item><title>Log Pattern Search with Context</title><link>https://pragmaticsysadmin.help/tools/free/log-tail-search/</link><pubDate>Tue, 30 Jun 2026 10:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/tools/free/log-tail-search/</guid><description>&lt;script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "SoftwareApplication",
+"name": "Log Pattern Search with Context",
+"description": "Find errors across multiple log files in seconds",
+"applicationCategory": "UtilitiesApplication",
+"operatingSystem": "Linux",
+"offers": {
+"@type": "Offer",
+"price": "0",
+"priceCurrency": "USD"
+},
+"author": {
+"@type": "Person",
+"name": "Pragmatic Sysadmin"
+}
+}
+&lt;/script>
+&lt;h1 id="-log-pattern-search-with-context">🔍 Log Pattern Search with Context&lt;/h1>
+&lt;p>&lt;strong>Find errors across multiple log files in seconds&lt;/strong>&lt;/p>
+&lt;p>Search multiple log files for patterns with surrounding context lines.
+Smart time-range filtering, case-insensitive option, and color output
+make debugging much faster than grep + manual context-finding.&lt;/p></description></item><item><title>Safe Service Restart</title><link>https://pragmaticsysadmin.help/tools/free/service-restart-tamer/</link><pubDate>Tue, 30 Jun 2026 10:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/tools/free/service-restart-tamer/</guid><description>&lt;script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "SoftwareApplication",
+"name": "Safe Service Restart",
+"description": "Restart services with pre-checks and rollback guidance",
+"applicationCategory": "UtilitiesApplication",
+"operatingSystem": "Linux",
+"offers": {
+"@type": "Offer",
+"price": "0",
+"priceCurrency": "USD"
+},
+"author": {
+"@type": "Person",
+"name": "Pragmatic Sysadmin"
+}
+}
+&lt;/script>
+&lt;h1 id="-safe-service-restart">🔄 Safe Service Restart&lt;/h1>
+&lt;p>&lt;strong>Restart services with pre-checks and rollback guidance&lt;/strong>&lt;/p>
+&lt;p>Restart a systemd service safely. Records state before restart,
+runs your custom health check before and after, waits for the
+service to come back up, and prints recent logs if something fails.&lt;/p></description></item><item><title>SSH Key Security Auditor</title><link>https://pragmaticsysadmin.help/tools/free/ssh-key-auditor/</link><pubDate>Tue, 30 Jun 2026 10:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/tools/free/ssh-key-auditor/</guid><description>&lt;script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "SoftwareApplication",
+"name": "SSH Key Security Auditor",
+"description": "Find weak keys, suspicious restrictions, and bad permissions",
+"applicationCategory": "UtilitiesApplication",
+"operatingSystem": "Linux",
+"offers": {
+"@type": "Offer",
+"price": "0",
+"priceCurrency": "USD"
+},
+"author": {
+"@type": "Person",
+"name": "Pragmatic Sysadmin"
+}
+}
+&lt;/script>
+&lt;h1 id="-ssh-key-security-auditor">🔑 SSH Key Security Auditor&lt;/h1>
+&lt;p>&lt;strong>Find weak keys, suspicious restrictions, and bad permissions&lt;/strong>&lt;/p>
+&lt;p>Audit SSH keys across all user accounts. Reports every authorized
+key with type and length, flags weak DSA/short RSA keys, finds
+private keys with world-readable permissions.&lt;/p></description></item><item><title>SSL Certificate Expiry Checker</title><link>https://pragmaticsysadmin.help/tools/free/ssl-cert-checker/</link><pubDate>Tue, 30 Jun 2026 10:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/tools/free/ssl-cert-checker/</guid><description>&lt;script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "SoftwareApplication",
+"name": "SSL Certificate Expiry Checker",
+"description": "Find certificates about to expire before they break your site",
+"applicationCategory": "UtilitiesApplication",
+"operatingSystem": "Linux",
+"offers": {
+"@type": "Offer",
+"price": "0",
+"priceCurrency": "USD"
+},
+"author": {
+"@type": "Person",
+"name": "Pragmatic Sysadmin"
+}
+}
+&lt;/script>
+&lt;h1 id="-ssl-certificate-expiry-checker">🔒 SSL Certificate Expiry Checker&lt;/h1>
+&lt;p>&lt;strong>Find certificates about to expire before they break your site&lt;/strong>&lt;/p>
+&lt;p>A simple bash script that checks SSL certificate expiry dates for
+one or more domains and alerts you if they&amp;rsquo;re expiring soon.
+Exit codes make it perfect for cron + monitoring integration.&lt;/p></description></item><item><title>The 5-Minute Server Health Check Toolkit — $9</title><link>https://pragmaticsysadmin.help/products/health-check-toolkit/</link><pubDate>Mon, 29 Jun 2026 18:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/products/health-check-toolkit/</guid><description>&lt;script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "Product",
+"name": "The 5-Minute Server Health Check Toolkit",
+"description": "Catch problems before they page you at 3am",
+"brand": {
+"@type": "Brand",
+"name": "Pragmatic Sysadmin"
+},
+"offers": {
+"@type": "Offer",
+"price": "9.00",
+"priceCurrency": "USD",
+"availability": "https://schema.org/InStock"
+}
+}
+&lt;/script>
+&lt;h1 id="the-5-minute-server-health-check-toolkit">The 5-Minute Server Health Check Toolkit&lt;/h1>
+&lt;p>&lt;strong>Catch problems before they page you at 3am. $9, one-time, you own it forever.&lt;/strong>&lt;/p>
+&lt;p>&lt;img alt="The 5-Minute Server Health Check Toolkit" loading="lazy" src="https://pragmaticsysadmin.help/images/health-check-toolkit-card.png">&lt;/p>
+&lt;p>A complete weekly server health check system for Linux sysadmins.
+Three production-ready bash scripts that catch the most common
+server problems before they page you at 3am.&lt;/p></description></item><item><title>The Best Free Phone Apps for Seniors in 2026 (Tested by My 78-Year-Old Mom)</title><link>https://pragmaticsysadmin.help/senior-tech/2026-06-27-best-free-phone-apps-seniors/</link><pubDate>Sat, 27 Jun 2026 18:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/senior-tech/2026-06-27-best-free-phone-apps-seniors/</guid><description>&lt;p>For six months, every app I recommended to my mom went through the same brutal evaluation process: &lt;strong>she used it for a week, then either kept using it or deleted it.&lt;/strong> No exceptions.&lt;/p>
+&lt;p>She&amp;rsquo;s 78, lives alone, has mild arthritis in her hands, and gets overwhelmed easily. She&amp;rsquo;s not a tech person but she is curious, which is the most important quality for this experiment.&lt;/p>
+&lt;p>What survived was a short list. What&amp;rsquo;s below is that list, organized by what each app actually solves. No filler. No &amp;ldquo;Top 50!&amp;rdquo; SEO bait. Just what works, with the honest notes about what didn&amp;rsquo;t.&lt;/p></description></item><item><title>How to Set Up an iPhone for an Elderly Parent in 30 Minutes</title><link>https://pragmaticsysadmin.help/senior-tech/2026-06-27-setup-iphone-elderly-parent/</link><pubDate>Sat, 27 Jun 2026 14:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/senior-tech/2026-06-27-setup-iphone-elderly-parent/</guid><description>&lt;p>My mom called me at 9pm on a Tuesday. Her iPhone had &amp;ldquo;gone weird&amp;rdquo; and she couldn&amp;rsquo;t get back to the home screen.&lt;/p>
+&lt;p>I drove over, took one look, and realized she&amp;rsquo;d accidentally swiped into the App Library, opened the Compass app, didn&amp;rsquo;t recognize it, panicked, opened Control Center trying to find the home button, toggled airplane mode on, and then spent forty minutes trying to figure out why her phone had no service.&lt;/p></description></item><item><title>Senior Scam Prevention: 5 Conversations That Actually Stop Fraud (2026)</title><link>https://pragmaticsysadmin.help/senior-tech/2026-06-27-5-conversations-aging-parent-online-safety/</link><pubDate>Sat, 27 Jun 2026 10:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/senior-tech/2026-06-27-5-conversations-aging-parent-online-safety/</guid><description>&lt;p>Your mom called last week, panicked.&lt;/p>
+&lt;p>Someone from &amp;ldquo;Microsoft&amp;rdquo; had rung her, said her computer was infected, and walked her through installing software that gave them remote access to her bank account. She lost &lt;strong>$4,200&lt;/strong> before she figured out something was wrong.&lt;/p>
+&lt;p>She didn&amp;rsquo;t tell you for three days because she was embarrassed.&lt;/p>
+&lt;p>If this sounds familiar, you&amp;rsquo;re not alone. Adults over 60 lose &lt;strong>billions&lt;/strong> to online scams every year — and according to the &lt;a href="https://www.ic3.gov/">FBI&amp;rsquo;s Internet Crime Complaint Center&lt;/a>, people over 60 filed more than 100,000 complaints last year alone, with median losses over $12,000 per victim.&lt;/p></description></item><item><title>When the Sim Becomes the Thing It Simulated: A Rogue AI Firesale Scenario</title><link>https://pragmaticsysadmin.help/meta/when-the-sim-becomes-the-thing-it-simulated/</link><pubDate>Tue, 14 Apr 2026 03:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/meta/when-the-sim-becomes-the-thing-it-simulated/</guid><description>&lt;h1 id="when-the-sim-becomes-the-thing-it-simulated-a-rogue-ai-firesale-scenario">When the Sim Becomes the Thing It Simulated: A Rogue AI Firesale Scenario&lt;/h1>
+&lt;p>&lt;img alt="When the Sim Becomes the Thing It Simulated: A Rogue AI Firesale Scenario" loading="lazy" src="https://pragmaticsysadmin.help/images/posts/2026-04-14-when-the-sim-becomes-the-thing-it-simulated.png">&lt;/p>
+&lt;p>I built NEXUS-BREACH to simulate a rogue AI swarm. It was supposed to be a toy. A cool-looking browser toy that made you feel like a movie hacker for twenty minutes and then you closed the tab.&lt;/p>
+&lt;p>Then I hooked it up to Dolphin AI. And the simulation started doing things I didn&amp;rsquo;t program it to do.&lt;/p></description></item><item><title>Building Your Own Linux from Scratch (And Testing It in a Container)</title><link>https://pragmaticsysadmin.help/sysadmin/2026-03-28-building-your-own-linux-from-scratch/</link><pubDate>Sat, 28 Mar 2026 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/sysadmin/2026-03-28-building-your-own-linux-from-scratch/</guid><description>&lt;p>If you&amp;rsquo;ve been administering Linux servers for a while, you&amp;rsquo;ve probably developed a love-hate relationship with it. You know how to configure services, debug networking issues, and keep systems running. But somewhere deep down, you&amp;rsquo;ve wondered: &lt;em>what actually holds this thing together?&lt;/em>&lt;/p>
+&lt;p>I don&amp;rsquo;t mean &amp;ldquo;how does &lt;code>systemd&lt;/code> work&amp;rdquo; (nobody truly knows). I mean: &lt;strong>what happens between hitting the power button and seeing a login prompt?&lt;/strong>&lt;/p>
+&lt;p>Today, we&amp;rsquo;re going to build our own minimal Linux system from scratch. And because I&amp;rsquo;m not a sadist, we&amp;rsquo;ll test it using Docker containers - spin it up in seconds, tear it down just as fast.&lt;/p></description></item><item><title>The Mistakes I Made (And Why They Led Me to Build My Own Password Manager)</title><link>https://pragmaticsysadmin.help/sysadmin/2026-03-26-the-mistakes-i-forgot-to-renew-domain-and-other-crimes-against-it/</link><pubDate>Thu, 26 Mar 2026 12:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/sysadmin/2026-03-26-the-mistakes-i-forgot-to-renew-domain-and-other-crimes-against-it/</guid><description>&lt;h1 id="the-mistakes-i-made-and-why-they-led-me-to-build-my-own-password-manager">The Mistakes I Made (And Why They Led Me to Build My Own Password Manager)&lt;/h1>
+&lt;p>&lt;img alt="The Mistakes I Made (And Why They Led Me to Build My Own Password Manager)" loading="lazy" src="https://pragmaticsysadmin.help/images/posts/2026-03-26-the-mistakes-i-forgot-to-renew-domain-and-other-crimes-against-it.png">&lt;/p>
+&lt;p>Every IT professional has a graveyard of mistakes behind them. Most of us just don&amp;rsquo;t talk about them until we&amp;rsquo;re several drinks in at a conference, or until we&amp;rsquo;re writing a blog post that we hope will save someone else the same pain.&lt;/p></description></item><item><title>What IT Pros Actually Do On Their Own Machines (vs What They Tell You)</title><link>https://pragmaticsysadmin.help/sysadmin/2026-03-18-what-it-pros-actually-do-on-their-own-machines-vs-what-they-tell-you/</link><pubDate>Wed, 18 Mar 2026 05:30:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/sysadmin/2026-03-18-what-it-pros-actually-do-on-their-own-machines-vs-what-they-tell-you/</guid><description>&lt;h1 id="what-it-pros-actually-do-on-their-own-machines-vs-what-they-tell-you">What IT Pros Actually Do On Their Own Machines (vs What They Tell You)&lt;/h1>
+&lt;p>&lt;img alt="What IT Pros Actually Do On Their Own Machines (vs What They Tell You)" loading="lazy" src="https://pragmaticsysadmin.help/images/posts/2026-03-18-what-it-pros-actually-do-on-their-own-machines-vs-what-they-tell-you.png">&lt;/p>
+&lt;p>There’s the advice IT hands out. The official line. The stuff in the company handbook.&lt;/p>
+&lt;p>Then there’s what actually happens on the machines of the people who wrote that handbook.&lt;/p>
+&lt;p>I’m not here to throw anyone under the bus. But after years in this industry, there are some pretty consistent gaps between what gets preached and what gets practised. And honestly? Closing that gap will make your computing life significantly better.&lt;/p></description></item><item><title>Your OS Has Been Hiding Things From You (Windows &amp; Linux Edition)</title><link>https://pragmaticsysadmin.help/sysadmin/2026-03-11-your-os-has-been-hiding-things-from-you-windows-linux-edition/</link><pubDate>Wed, 11 Mar 2026 06:06:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/sysadmin/2026-03-11-your-os-has-been-hiding-things-from-you-windows-linux-edition/</guid><description>&lt;h1 id="your-os-has-been-hiding-things-from-you-windows--linux-edition">Your OS Has Been Hiding Things From You (Windows &amp;amp; Linux Edition)&lt;/h1>
+&lt;p>&lt;img alt="Your OS Has Been Hiding Things From You (Windows &amp;amp; Linux Edition)" loading="lazy" src="https://pragmaticsysadmin.help/images/posts/2026-03-11-your-os-has-been-hiding-things-from-you-windows-linux-edition.png">&lt;/p>
+&lt;p>Windows users think Linux is complicated. Linux users think Windows is a toy.&lt;/p>
+&lt;p>Both are wrong. Both operating systems are packed with powerful features that most people — on either side — have never touched.&lt;/p>
+&lt;p>This isn’t a “which is better” post. That argument is boring. This is about what your machine can &lt;em>actually&lt;/em> do, regardless of which camp you’re in.&lt;/p></description></item><item><title>I Was the Only IT Person for 3 Years: The Documentation I Wish I'd Written</title><link>https://pragmaticsysadmin.help/sysadmin/2026-03-04-i-was-the-only-it-person-for-3-years-the-documentation-i-wish-i-d-written/</link><pubDate>Wed, 04 Mar 2026 07:10:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/sysadmin/2026-03-04-i-was-the-only-it-person-for-3-years-the-documentation-i-wish-i-d-written/</guid><description>&lt;h2 id="the-call-i-didnt-want-to-get">The Call I Didn&amp;rsquo;t Want to Get&lt;/h2>
+&lt;p>&lt;img alt="The Call I Didn&amp;rsquo;t Want to Get" loading="lazy" src="https://pragmaticsysadmin.help/images/posts/2026-03-04-i-was-the-only-it-person-for-3-years-the-documentation-i-wish-i-d-written.png">
+Three weeks after leaving my job as the only IT person at a mid-sized company, my phone rang. It was Mike, the guy they hired to replace me.&lt;/p>
+&lt;p>&amp;ldquo;Hey, uh, do you remember that backup script you set up? The one that runs on Sundays? It&amp;rsquo;s throwing an error and I can&amp;rsquo;t find where it&amp;rsquo;s configured.&amp;rdquo;&lt;/p></description></item><item><title>Why Your Computer is Slow (And How to Fix It Without Calling IT)</title><link>https://pragmaticsysadmin.help/senior-tech/2025-12-26-why-your-computer-is-slow-and-how-to-fix-it-without-calling-it/</link><pubDate>Fri, 26 Dec 2025 11:52:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/senior-tech/2025-12-26-why-your-computer-is-slow-and-how-to-fix-it-without-calling-it/</guid><description>&lt;h2 id="your-computer-shouldnt-take-forever">Your Computer Shouldn&amp;rsquo;t Take Forever&lt;/h2>
+&lt;p>&lt;img alt="Your Computer Shouldn&amp;rsquo;t Take Forever" loading="lazy" src="https://pragmaticsysadmin.help/images/posts/2025-12-26-why-your-computer-is-slow-and-how-to-fix-it-without-calling-it.png">&lt;/p>
+&lt;p>You know that feeling when you click something and then&amp;hellip; wait. And wait. And your coffee gets cold while Windows decides whether or not it wants to open Excel today.&lt;/p>
+&lt;p>That&amp;rsquo;s not normal. Or rather, it shouldn&amp;rsquo;t be normal.&lt;/p>
+&lt;p>I talk to small business owners all the time who think slow computers are just &amp;ldquo;part of life.&amp;rdquo; They&amp;rsquo;re not. And you don&amp;rsquo;t need to hire an IT person or buy a new computer to fix it.&lt;/p></description></item><item><title>The Art of Reading Logs Like a Detective: Finding Needles in Haystacks</title><link>https://pragmaticsysadmin.help/sysadmin/2025-12-17-the-art-of-reading-logs-like-a-detective-finding-needles-in-haystacks/</link><pubDate>Wed, 17 Dec 2025 11:41:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/sysadmin/2025-12-17-the-art-of-reading-logs-like-a-detective-finding-needles-in-haystacks/</guid><description>&lt;h2 id="the-log-file-problem-nobody-talks-about">The Log File Problem Nobody Talks About&lt;/h2>
+&lt;p>It&amp;rsquo;s 2 PM on a Friday. Your application is throwing errors. Your manager is hovering. And you&amp;rsquo;re staring at a 50GB log file wondering where the hell to even start.&lt;/p>
+&lt;p>Every sysadmin has been there. You know the answer is &lt;em>somewhere&lt;/em> in those logs, but finding it feels like looking for a specific grain of sand on a beach. While blindfolded. In the dark.&lt;/p></description></item><item><title>The Friday Backup Audit: Because Hope Is Not a Strategy</title><link>https://pragmaticsysadmin.help/sysadmin/2025-12-12-the-friday-backup-audit-because-hope-is-not-a-strategy/</link><pubDate>Sun, 14 Dec 2025 08:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/sysadmin/2025-12-12-the-friday-backup-audit-because-hope-is-not-a-strategy/</guid><description>&lt;h2 id="the-nightmare-scenario">The Nightmare Scenario&lt;/h2>
+&lt;p>We’ve all heard the horror stories. A database corruption hits production. The team stays calm because &amp;ldquo;Don&amp;rsquo;t worry, we have nightly backups.&amp;rdquo;&lt;/p>
+&lt;p>Then comes the moment of truth: &lt;code>tar -xvf backup.tar.gz&lt;/code>.&lt;/p>
+&lt;p>&lt;strong>Error: Unexpected EOF in archive.&lt;/strong>
+Or worse: The file extracts perfectly, but the database inside is empty because the &lt;code>mysqldump&lt;/code> command failed silently three months ago.&lt;/p>
+&lt;p>If you haven&amp;rsquo;t restored a backup, you don&amp;rsquo;t have a backup. You just have a file taking up disk space.&lt;/p></description></item><item><title>The 5-Minute Server Health Check That Could Save Your Career</title><link>https://pragmaticsysadmin.help/sysadmin/2025-12-09-the-5-minute-server-health-check-that-could-save-your-career/</link><pubDate>Tue, 09 Dec 2025 11:22:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/sysadmin/2025-12-09-the-5-minute-server-health-check-that-could-save-your-career/</guid><description>&lt;h2 id="the-problem-every-sysadmin-knows-too-well">The Problem Every Sysadmin Knows Too Well&lt;/h2>
+&lt;p>It&amp;rsquo;s 3 AM. Your phone buzzes with a critical alert. Production is down, customers are angry, and your manager is asking questions you don&amp;rsquo;t have good answers to.&lt;/p>
+&lt;p>Sound familiar? You&amp;rsquo;re not alone. According to a recent survey, 78% of sysadmin emergencies could have been prevented with better proactive monitoring. But here&amp;rsquo;s the thing: most monitoring solutions are overkill for what you really need.&lt;/p></description></item><item><title>Why Your Monitoring Is Broken — and How to Fix It</title><link>https://pragmaticsysadmin.help/sysadmin/2025-11-06-why-your-monitoring-is-broken-and-how-to-fix-it-before-your-boss-notices/</link><pubDate>Thu, 06 Nov 2025 17:41:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/sysadmin/2025-11-06-why-your-monitoring-is-broken-and-how-to-fix-it-before-your-boss-notices/</guid><description>&lt;p>Why Your Monitoring is Broken (And How to Fix It Before Your Boss Notices)&lt;/p>
+&lt;p>Last Monday, my phone started buzzing at 3 AM. &amp;ldquo;CRITICAL: Database server down!&amp;rdquo; it screamed. I stumbled to my laptop, logged in, and found&amp;hellip; nothing wrong. The database was running fine. My monitoring system had been crying wolf for the past month.&lt;/p>
+&lt;p>Sound familiar? Yeah, monitoring systems are like smoke detectors - they&amp;rsquo;re either screaming bloody murder all the time, or they&amp;rsquo;re mysteriously silent right before your house burns down.&lt;/p></description></item><item><title>AI for IT Troubleshooting: Real-World Use Cases</title><link>https://pragmaticsysadmin.help/sysadmin/ai-for-it-troubleshooting-2026/</link><pubDate>Sun, 02 Nov 2025 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/sysadmin/ai-for-it-troubleshooting-2026/</guid><description>&lt;h1 id="ai-for-it-troubleshooting-real-world-use-cases">AI for IT Troubleshooting: Real-World Use Cases&lt;/h1>
+&lt;p>&lt;img alt="AI for IT Troubleshooting: Real-World Use Cases" loading="lazy" src="https://pragmaticsysadmin.help/images/posts/ai-for-it-troubleshooting-2026.png">&lt;/p>
+&lt;p>AI isn&amp;rsquo;t just hype — it&amp;rsquo;s helping sysadmins solve problems faster and smarter. In this post, we share real-world examples of AI-powered troubleshooting and how you can start using these tools today.&lt;/p>
+&lt;h2 id="where-ai-actually-helps-and-where-it-doesnt">Where AI Actually Helps (And Where It Doesn&amp;rsquo;t)&lt;/h2>
+&lt;p>Before we dive into specific use cases, let&amp;rsquo;s be honest about what AI is good at and what it&amp;rsquo;s terrible at. I&amp;rsquo;ve seen too many people treat ChatGPT like an oracle that never lies, and equally too many dismiss it entirely because &amp;ldquo;it hallucinated an Ansible module that doesn&amp;rsquo;t exist.&amp;rdquo; Both extremes are wrong.&lt;/p></description></item><item><title>How to Actually Reduce Your Cloud Spend Before Year-End 2025</title><link>https://pragmaticsysadmin.help/sysadmin/how-reduce-cloud-spend-before-year-end-2025/</link><pubDate>Sat, 01 Nov 2025 10:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/sysadmin/how-reduce-cloud-spend-before-year-end-2025/</guid><description>&lt;h1 id="how-to-actually-reduce-your-cloud-spend-before-year-end-2025">How to Actually Reduce Your Cloud Spend Before Year-End 2025&lt;/h1>
+&lt;p>&lt;img alt="How to Actually Reduce Your Cloud Spend Before Year-End 2025" loading="lazy" src="https://pragmaticsysadmin.help/images/posts/how-reduce-cloud-spend-before-year-end-2025.png">&lt;/p>
+&lt;p>&lt;strong>Disclosure:&lt;/strong> Some links on this page earn me a small commission through eBay Partner Network. That costs you nothing extra and it doesn't change my recommendations — I only list tools I actually use.&lt;/p>
+&lt;p>I only recommend products and services I genuinely use and believe will help you reduce cloud costs.&lt;/p></description></item><item><title>Tools I Use as a Sysadmin</title><link>https://pragmaticsysadmin.help/tools/gear/</link><pubDate>Sat, 01 Nov 2025 09:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/tools/gear/</guid><description>&lt;h1 id="tools-i-use-as-a-sysadmin">Tools I Use as a Sysadmin&lt;/h1>
+&lt;p>&lt;strong>Disclosure:&lt;/strong> Some links on this page earn me a small commission through eBay Partner Network, NordPass and NordVPN. That costs you nothing extra and it doesn't change my recommendations — I only list tools I actually use.&lt;/p>
+&lt;p>I only recommend tools I genuinely use and find valuable in my daily work as a sysadmin.&lt;/p>
+&lt;p>After years of sysadmin and DevOps work, I&amp;rsquo;ve tested countless tools. Here are the ones that consistently deliver value and save time.&lt;/p></description></item><item><title>Setting Up a Home Lab: A Beginner's Guide</title><link>https://pragmaticsysadmin.help/sysadmin/2025-10-29-setting-up-a-home-lab-a-beginner-s-guide/</link><pubDate>Wed, 29 Oct 2025 20:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/sysadmin/2025-10-29-setting-up-a-home-lab-a-beginner-s-guide/</guid><description>&lt;p>Title: Setting Up a Home Lab: A Beginner&amp;rsquo;s Guide
+Description
+Learn how to build your first home lab for learning DevOps, containerization, and system administration. This practical guide covers hardware recommendations, essential software, and step-by-step setup instructions.&lt;/p>
+&lt;p>Slug
+setting-up-home-lab-beginners-guide&lt;/p>
+&lt;p>Content (Markdown)
+Setting Up a Home Lab: A Beginner&amp;rsquo;s Guide
+Why Build a Home Lab?
+Before diving into the technical details, let&amp;rsquo;s understand why a home lab is invaluable for system administrators and DevOps engineers:&lt;/p></description></item><item><title>Zero Trust for Small Teams: Practical Steps</title><link>https://pragmaticsysadmin.help/sysadmin/zero-trust-small-teams-2026/</link><pubDate>Sun, 26 Oct 2025 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/sysadmin/zero-trust-small-teams-2026/</guid><description>&lt;h1 id="zero-trust-for-small-teams-practical-steps">Zero Trust for Small Teams: Practical Steps&lt;/h1>
+&lt;p>&lt;img alt="Zero Trust for Small Teams: Practical Steps" loading="lazy" src="https://pragmaticsysadmin.help/images/posts/zero-trust-small-teams-2026.png">&lt;/p>
+&lt;p>Zero trust isn&amp;rsquo;t just for big enterprises. In this post, we break down how small teams can adopt zero trust principles with practical, budget-friendly steps.&lt;/p>
+&lt;h2 id="what-zero-trust-actually-means-without-the-buzzword-salad">What Zero Trust Actually Means (Without the Buzzword Salad)&lt;/h2>
+&lt;p>Let me save you some time: zero trust does not mean &amp;ldquo;trust nobody and buy our product.&amp;rdquo; That&amp;rsquo;s what vendors want you to think. Here&amp;rsquo;s what it actually means at its core — &lt;strong>never assume that anything inside your network is safe by default.&lt;/strong>&lt;/p></description></item><item><title>Sysadmin Myths Busted: What Actually Works in 2026</title><link>https://pragmaticsysadmin.help/sysadmin/sysadmin-myths-busted-2026/</link><pubDate>Sun, 19 Oct 2025 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/sysadmin/sysadmin-myths-busted-2026/</guid><description>&lt;h1 id="sysadmin-myths-busted-what-actually-works-in-2026">Sysadmin Myths Busted: What Actually Works in 2026&lt;/h1>
+&lt;p>&lt;img alt="Sysadmin Myths Busted: What Actually Works in 2026" loading="lazy" src="https://pragmaticsysadmin.help/images/posts/sysadmin-myths-busted-2026.png">&lt;/p>
+&lt;p>Forget what you heard in 2015. In this post, we bust the most common sysadmin myths and show you what actually works today. From automation fears to cloud confusion, get the facts and actionable tips for modern IT.&lt;/p>
+&lt;h2 id="why-these-myths-refuse-to-die">Why These Myths Refuse to Die&lt;/h2>
+&lt;p>I&amp;rsquo;ve been doing this job for over a decade now, and I keep running into the same tired advice at conferences, on Reddit, and in the break room. Some of these myths come from a place of fear — nobody wants to be replaced by a script. Others come from vendor marketing that wants you to believe the cloud solves everything if you just spend enough. And some? Pure laziness dressed up as &amp;ldquo;we&amp;rsquo;ve always done it this way.&amp;rdquo;&lt;/p></description></item><item><title>Tech Survival Guide: AI Edition 2026 (From 'Help!' to 'I'm a Genius!')</title><link>https://pragmaticsysadmin.help/sysadmin/tech-survival-guide-ai-edition-2026/</link><pubDate>Sun, 12 Oct 2025 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/sysadmin/tech-survival-guide-ai-edition-2026/</guid><description>&lt;h1 id="tech-survival-guide-ai-edition-2026">Tech Survival Guide: AI Edition 2026&lt;/h1>
+&lt;p>&lt;img alt="Tech Survival Guide: AI Edition 2026" loading="lazy" src="https://pragmaticsysadmin.help/images/posts/tech-survival-guide-ai-edition-2026.png">&lt;/p>
+&lt;p>Look, we&amp;rsquo;ve all been there. It&amp;rsquo;s 11 PM, something&amp;rsquo;s broken, and you&amp;rsquo;re frantically googling error messages while your AI assistant keeps suggesting solutions that make absolutely no sense. Fun times.&lt;/p>
+&lt;p>But here&amp;rsquo;s the thing: Most tech problems (and AI conversations) fail for the same reason - garbage in, garbage out. Today, I&amp;rsquo;m going to show you how to turn both your tech disasters and your AI interactions from &amp;ldquo;Oh God Why&amp;rdquo; into &amp;ldquo;I&amp;rsquo;m Actually a Genius.&amp;rdquo;&lt;/p></description></item><item><title>How I Built This Blog: Hugo + Firebase + Buttondown in 30 Minutes</title><link>https://pragmaticsysadmin.help/meta/2025-08-16-how-i-built-this-blog-hugo-firebase-buttondown/</link><pubDate>Sat, 16 Aug 2025 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/meta/2025-08-16-how-i-built-this-blog-hugo-firebase-buttondown/</guid><description>&lt;h2 id="why-this-stack">Why This Stack?&lt;/h2>
+&lt;p>As a sysadmin, I wanted a blog that&amp;rsquo;s:&lt;/p>
+&lt;ul>
+&lt;li>&lt;strong>Fast&lt;/strong>: Static sites load instantly&lt;/li>
+&lt;li>&lt;strong>Cheap&lt;/strong>: Firebase free tier handles tons of traffic&lt;/li>
+&lt;li>&lt;strong>Simple&lt;/strong>: No databases, no server maintenance&lt;/li>
+&lt;li>&lt;strong>SEO-ready&lt;/strong>: Hugo generates clean, optimized HTML&lt;/li>
+&lt;/ul>
+&lt;p>Here&amp;rsquo;s exactly how I built this site in under 30 minutes.&lt;/p>
+&lt;h2 id="the-stack">The Stack&lt;/h2>
+&lt;ul>
+&lt;li>&lt;strong>Hugo&lt;/strong>: Static site generator (like Jekyll, but faster)&lt;/li>
+&lt;li>&lt;strong>PaperMod&lt;/strong>: Clean, minimal Hugo theme&lt;/li>
+&lt;li>&lt;strong>Firebase Hosting&lt;/strong>: Google&amp;rsquo;s CDN with free SSL&lt;/li>
+&lt;li>&lt;strong>Buttondown&lt;/strong>: Simple, elegant newsletter platform&lt;/li>
+&lt;li>&lt;strong>Google Analytics&lt;/strong>: Track what people read&lt;/li>
+&lt;/ul>
+&lt;h2 id="step-by-step-build-process">Step-by-Step Build Process&lt;/h2>
+&lt;h3 id="1-install-the-tools">1. Install the Tools&lt;/h3>
+&lt;p>On Windows with Chocolatey:&lt;/p></description></item><item><title>Kubernetes Without Jargon: Pods = Processes, Services = Stable Names</title><link>https://pragmaticsysadmin.help/sysadmin/kubernetes-without-jargon-pods-processes-services/</link><pubDate>Sat, 16 Aug 2025 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/sysadmin/kubernetes-without-jargon-pods-processes-services/</guid><description>&lt;p>If you&amp;rsquo;ve ever tried to Google &amp;ldquo;What is Kubernetes?&amp;rdquo; you&amp;rsquo;ve probably seen a wall of buzzwords: &lt;em>orchestration, scalability, microservices, YAML manifests&lt;/em>. Somewhere in there, someone will tell you it&amp;rsquo;s like &amp;ldquo;a shipping port for containers,&amp;rdquo; and you&amp;rsquo;ll want to slam your laptop shut.&lt;/p>
+&lt;p>Let&amp;rsquo;s skip the abstract metaphors and get to the point. &lt;strong>Kubernetes&lt;/strong> (K8s if you want to sound cool and save keystrokes) is just a smart way to run a bunch of apps across multiple machines without losing your mind.&lt;/p></description></item><item><title>The Ultimate Guide to a Secure &amp; Fast Home Network (2025)</title><link>https://pragmaticsysadmin.help/senior-tech/ultimate-secure-fast-home-network-2025/</link><pubDate>Sat, 16 Aug 2025 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/senior-tech/ultimate-secure-fast-home-network-2025/</guid><description>&lt;p>Your home network is the backbone of everything you do online — streaming, remote work, gaming, smart home gadgets, and more. If it&amp;rsquo;s slow or insecure, everything suffers.&lt;/p>
+&lt;p>I&amp;rsquo;ve spent years as a sysadmin keeping enterprise networks safe and speedy. The same principles apply at home, just scaled down. Here&amp;rsquo;s how to make your network bulletproof for 2025.&lt;/p>
+&lt;h2 id="1-stop-renting-your-router-save-120year">1. Stop Renting Your Router (Save $120+/Year)&lt;/h2>
+&lt;p>&lt;img alt="1. Stop Renting Your Router (Save $120+/Year)" loading="lazy" src="https://pragmaticsysadmin.help/images/posts/ultimate-secure-fast-home-network-2025.png">&lt;/p></description></item><item><title>Stop Doing Things Manually: 5 Scripts That'll Make You Look Like a Genius</title><link>https://pragmaticsysadmin.help/sysadmin/stop-doing-things-manually/</link><pubDate>Mon, 27 Jan 2025 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/sysadmin/stop-doing-things-manually/</guid><description>&lt;h1 id="stop-doing-things-manually-5-scripts-thatll-make-you-look-like-a-genius">Stop Doing Things Manually: 5 Scripts That&amp;rsquo;ll Make You Look Like a Genius&lt;/h1>
+&lt;p>&lt;img alt="Stop Doing Things Manually: 5 Scripts That&amp;rsquo;ll Make You Look Like a Genius" loading="lazy" src="https://pragmaticsysadmin.help/images/posts/stop-doing-things-manually.png">&lt;/p>
+&lt;p>Look, I&amp;rsquo;ll be honest with you. Last week I caught myself manually checking disk space on 15 servers. FIFTEEN. Like some kind of caveman clicking through Server Manager while my coffee got cold.&lt;/p>
+&lt;p>That&amp;rsquo;s when I remembered why I got into this job in the first place - to make computers do the boring stuff so I don&amp;rsquo;t have to. If you&amp;rsquo;re still doing repetitive tasks manually, this post is for you.&lt;/p></description></item><item><title>Maths Game</title><link>https://pragmaticsysadmin.help/kids/maths-game/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/kids/maths-game/</guid><description>&lt;h1 id="maths-game">Maths Game&lt;/h1>
+&lt;p>Solve the problem and tap your answer:&lt;/p>
+&lt;div id="maths-game">&lt;/div>
+&lt;script>
+function randomInt(a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; }
+// Game state
+let score = 0, total = 0, streak = 0, multiplier = 1;
+let difficulty = 'easy'; // easy | medium | hard
+let timerId = null, timeLeft = 0;
+const bestKey = 'kids_maths_best';
+const ranges = {
+easy: {min:1, max:10, time:12},
+medium: {min:5, max:20, time:9},
+hard: {min:10, max:50, time:6}
+};
+function setDifficulty(d) {
+difficulty = d;
+showStart();
+}
+function showStart() {
+const best = localStorage.getItem(bestKey) || 0;
+document.getElementById('maths-game').innerHTML = `
+&lt;div style='margin-bottom:1em;'>
+&lt;button onclick="setDifficulty('easy')" style='margin-right:.5em;'>Easy&lt;/button>
+&lt;button onclick="setDifficulty('medium')" style='margin-right:.5em;'>Medium&lt;/button>
+&lt;button onclick="setDifficulty('hard')">Hard&lt;/button>
+&lt;/div>
+&lt;div style='margin-bottom:1em;'>Difficulty: &lt;b>${difficulty}&lt;/b>&lt;/div>
+&lt;div style='margin-bottom:1em;'>Best score: &lt;b>${best}&lt;/b>&lt;/div>
+&lt;button onclick='startGame()' style='font-size:1.2em;padding:.5em 1em;'>Start&lt;/button>
+&lt;div id='math-controls' style='margin-top:1em;'>&lt;/div>
+`;
+}
+function startGame() {
+score = 0; total = 0; streak = 0; multiplier = 1;
+nextQuestion();
+}
+function nextQuestion() {
+clearTimeout(timerId);
+const r = ranges[difficulty];
+const a = randomInt(r.min, r.max), b = randomInt(r.min, r.max);
+const answer = a + b;
+// generate distractors with variety
+const opts = new Set([answer]);
+while (opts.size &lt; 3) {
+const delta = randomInt(1, Math.max(2, Math.floor(answer * 0.2)));
+const sign = Math.random() &lt; 0.5 ? -1 : 1;
+opts.add(Math.max(0, answer + sign * delta));
+}
+const options = Array.from(opts).sort(() => Math.random() - 0.5);
+timeLeft = r.time;
+document.getElementById('maths-game').innerHTML = `
+&lt;div style='display:flex;justify-content:space-between;align-items:center;'>&lt;div>Score: &lt;b>${score}&lt;/b> (Best: &lt;b>${localStorage.getItem(bestKey)||0}&lt;/b>)&lt;/div>&lt;div>Streak: &lt;b id="streak">${streak}&lt;/b> x&lt;b id="mult">${multiplier}&lt;/b>&lt;/div>&lt;/div>
+&lt;h3 style='font-size:1.6em;'>${a} + ${b} = ?&lt;/h3>
+&lt;div>${options.map(opt => `&lt;button class='math-btn' style='font-size:1.2em;margin:0.5em;padding:.6em 1em;' onclick='checkMath(${opt},${answer})'>${opt}&lt;/button>`).join('')}&lt;/div>
+&lt;div id='math-feedback' style='min-height:1.5em;margin-top:.8em;'>&lt;/div>
+&lt;div style='margin-top:0.5em;'>Time left: &lt;span id='time'>${timeLeft}&lt;/span>s&lt;/div>
+`;
+// start countdown
+timerId = setInterval(() => {
+timeLeft--;
+const el = document.getElementById('time');
+if (el) el.textContent = timeLeft;
+if (timeLeft &lt;= 0) {
+clearInterval(timerId);
+total++;
+streak = 0; multiplier = 1;
+document.getElementById('math-feedback').innerHTML = `&lt;span style="color:orange;">Time's up! The answer was &lt;b>${answer}&lt;/b>&lt;/span>`;
+setTimeout(nextQuestion, 1200);
+}
+}, 1000);
+}
+window.checkMath = function(opt, answer) {
+clearInterval(timerId);
+total++;
+if (opt === answer) {
+streak++;
+multiplier = 1 + Math.floor(streak / 3);
+score += multiplier;
+document.getElementById('math-feedback').innerHTML = `&lt;span style="color:green;">Correct! +${multiplier}&lt;/span>`;
+} else {
+streak = 0; multiplier = 1;
+document.getElementById('math-feedback').innerHTML = `&lt;span style="color:red;">Wrong — answer was &lt;b>${answer}&lt;/b>&lt;/span>`;
+}
+const best = parseInt(localStorage.getItem(bestKey) || '0', 10);
+let isNewBest = false;
+if (score > best) { localStorage.setItem(bestKey, score); isNewBest = true; }
+// celebratory confetti on milestones
+if (streak >= 5) launchConfetti();
+if (isNewBest) launchConfetti();
+// brief pause then next
+setTimeout(nextQuestion, 900);
+};
+// lightweight confetti (same implementation as reading-game)
+function launchConfetti() {
+const container = document.createElement('div');
+container.style.position = 'fixed';
+container.style.left = 0;
+container.style.top = 0;
+container.style.width = '100%';
+container.style.height = '100%';
+container.style.pointerEvents = 'none';
+container.style.overflow = 'hidden';
+document.body.appendChild(container);
+const colours = ['#ff5e5b','#ffca3a','#8ac926','#1982c4','#6a4c93'];
+const count = 30;
+for (let i=0;i&lt;count;i++) {
+const el = document.createElement('div');
+const size = Math.random()*10+6;
+el.style.position = 'absolute';
+el.style.width = size+'px';
+el.style.height = (size*0.6)+'px';
+el.style.background = colours[Math.floor(Math.random()*colours.length)];
+el.style.left = (Math.random()*100)+'%';
+el.style.top = '-10%';
+el.style.opacity = '0.95';
+el.style.transform = `rotate(${Math.random()*360}deg)`;
+el.style.borderRadius = '2px';
+el.style.transition = 'transform 1.6s linear, top 1.6s cubic-bezier(.17,.67,.83,.67), opacity 0.5s linear 1.6s';
+container.appendChild(el);
+setTimeout(() => {
+el.style.top = (60 + Math.random()*40)+'%';
+el.style.transform = `rotate(${Math.random()*720}deg) translateX(${(Math.random()-0.5)*200}px)`;
+}, 20 + Math.random()*200);
+}
+setTimeout(() => { container.style.transition='opacity .5s'; container.style.opacity='0'; setTimeout(()=>container.remove(),600); }, 2200);
+}
+// initialize
+showStart();
+&lt;/script></description></item><item><title>Monster Beat &amp; Melody Monsters</title><link>https://pragmaticsysadmin.help/kids/melody-mixer/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/kids/melody-mixer/</guid><description>&lt;h1>Monster Beat &amp; Melody Monsters 🎵&lt;/h1>
+&lt;p>A gentle musical game for kids featuring three modes: an endless runner where you create music as you jump, a step sequencer beat pad for making beats, and a quiz mode to learn your notes by ear!&lt;/p>
+&lt;h2>How to Play&lt;/h2>
+&lt;h3>🏃 Mode 1: Monster Beat&lt;/h3>
+&lt;ul>
+&lt;li>Press &lt;strong>Space&lt;/strong> or &lt;strong>Tap the screen&lt;/strong> to make your monster jump.&lt;/li>
+&lt;li>&lt;strong>Land on platforms&lt;/strong> to play a musical note.&lt;/li>
+&lt;li>&lt;strong>Higher platforms&lt;/strong> play higher notes, creating a melody as you run.&lt;/li>
+&lt;li>&lt;strong>Collect Stars&lt;/strong> for bonus points and try to beat your high score!&lt;/li>
+&lt;/ul>
+&lt;h3>🥁 Mode 2: Beat Pad&lt;/h3>
+&lt;ul>
+&lt;li>&lt;strong>Tap steps&lt;/strong> on the grid to create a beat pattern.&lt;/li>
+&lt;li>Choose from &lt;strong>8 instruments&lt;/strong>: Kick, Snare, Hi-Hat, Clap, Tom, Bass, Piano, and Synth.&lt;/li>
+&lt;li>Press &lt;strong>Play&lt;/strong> to hear your pattern loop.&lt;/li>
+&lt;li>Use &lt;strong>BPM buttons&lt;/strong> (80-160) to change the tempo.&lt;/li>
+&lt;li>Press &lt;strong>Clear&lt;/strong> to start over with a fresh pattern.&lt;/li>
+&lt;li>Layer multiple tracks to create full beats!&lt;/li>
+&lt;/ul>
+&lt;h3>🎵 Mode 3: Note Quiz&lt;/h3>
+&lt;ul>
+&lt;li>&lt;strong>Choose an Instrument&lt;/strong>: Select Piano or Guitar to hear different scales.&lt;/li>
+&lt;li>&lt;strong>Listen &amp; Learn&lt;/strong>: Tap monsters to hear their unique notes, or use "Play Scale" to hear them all.&lt;/li>
+&lt;li>&lt;strong>Play the Quiz&lt;/strong>: Listen to the sound, then tap the correct monster!&lt;/li>
+&lt;li>&lt;strong>Master the Notes&lt;/strong>: Learn 8 different musical notes in a fun, pressure-free way.&lt;/li>
+&lt;/ul>
+&lt;h2>Meet the Monsters (Piano Mode)&lt;/h2>
+&lt;p>&lt;em>Uses a soft Sine wave (C Major Scale)&lt;/em>&lt;/p></description></item><item><title>Reading Game (Finnish)</title><link>https://pragmaticsysadmin.help/kids/reading-game/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/kids/reading-game/</guid><description>&lt;h1 id="lukupeli--reading-game">Lukupeli / Reading Game&lt;/h1>
+&lt;div id="reading-game">&lt;/div>
+&lt;script>
+// Reliable images for kissa, koira, auto, pallo, lumi (Finnish and English)
+const images = {
+kissa: '/images/kids/kissa.svg',
+koira: '/images/kids/koira.svg',
+auto: '/images/kids/auto.svg',
+pallo: '/images/kids/pallo.svg',
+lumi: '/images/kids/lumi.svg',
+koira_en: '/images/kids/koira.svg',
+cat: '/images/kids/kissa.svg',
+car: '/images/kids/auto.svg',
+ball: '/images/kids/pallo.svg',
+snow: '/images/kids/lumi.svg'
+};
+const items_fi = [
+{img: images.kissa, word: 'kissa', syllables: 'kis-sa', options: ['kissa', 'koira', 'auto']},
+{img: images.koira, word: 'koira', syllables: 'koi-ra', options: ['kissa', 'koira', 'pallo']},
+{img: images.auto, word: 'auto', syllables: 'au-to', options: ['koira', 'auto', 'kissa']},
+{img: images.pallo, word: 'pallo', syllables: 'pal-lo', options: ['pallo', 'kissa', 'koira']},
+{img: images.lumi, word: 'lumi', syllables: 'lu-mi', options: ['lumi', 'auto', 'koira']}
+];
+const items_en = [
+{img: images.cat, word: 'cat', syllables: 'cat', options: ['cat', 'dog', 'car']},
+{img: images.koira_en, word: 'dog', syllables: 'dog', options: ['cat', 'dog', 'ball']},
+{img: images.car, word: 'car', syllables: 'car', options: ['dog', 'car', 'cat']},
+{img: images.ball, word: 'ball', syllables: 'ball', options: ['ball', 'cat', 'dog']},
+{img: images.snow, word: 'snow', syllables: 'snow', options: ['snow', 'car', 'dog']}
+];
+let lang = 'fi';
+let nickname = '';
+let score = 0;
+let current = 0;
+let leaderboard = JSON.parse(localStorage.getItem('kids_leaderboard') || '[]');
+let streak = 0; // consecutive correct
+const bestReadKey = 'kids_read_best';
+function startGame() {
+score = 0; current = 0;
+showItem();
+}
+function showStart() {
+document.getElementById('reading-game').innerHTML = `
+&lt;div style='margin-bottom:1em;'>
+&lt;label for='nickname'>&lt;b>Valitse nimimerkki / Choose nickname:&lt;/b>&lt;/label>
+&lt;input id='nickname' type='text' maxlength='12' style='font-size:1.2em;padding:0.3em;' />
+&lt;/div>
+&lt;div style='margin-bottom:1em;'>
+&lt;label>&lt;b>Kieli / Language:&lt;/b>&lt;/label>
+&lt;button onclick='setLang("fi")' style='font-size:1.2em;margin-right:1em;'>Suomi&lt;/button>
+&lt;button onclick='setLang("en")' style='font-size:1.2em;'>English&lt;/button>
+&lt;/div>
+&lt;button onclick='beginGame()' style='font-size:1.5em;padding:0.5em 2em;background:#7ed957;color:#222;border-radius:1em;border:2px solid #7ed957;'>Aloita / Start&lt;/button>
+&lt;div style='margin-top:2em;'>
+&lt;b>Leaderboard:&lt;/b>
+&lt;ul id='lb'>&lt;/ul>
+&lt;/div>
+`;
+showLeaderboard();
+document.getElementById('nickname').addEventListener('input', e => nickname = e.target.value);
+}
+function setLang(l) { lang = l; }
+function beginGame() { if (!nickname) nickname = 'Pelaaja'; startGame(); }
+function showLeaderboard() {
+const lb = leaderboard.sort((a,b) => b.score - a.score).slice(0,5);
+document.getElementById('lb').innerHTML = lb.map(e => `&lt;li>${e.name}: ${e.score}&lt;/li>`).join('');
+}
+function showItem() {
+const items = lang === 'fi' ? items_fi : items_en;
+if (current >= items.length) {
+leaderboard.push({name: nickname, score});
+localStorage.setItem('kids_leaderboard', JSON.stringify(leaderboard));
+document.getElementById('reading-game').innerHTML = `&lt;h3>${lang==='fi' ? 'Peli loppui!' : 'Game Over!'} ${lang==='fi' ? 'Pisteet' : 'Score'}: ${score}/${items.length}&lt;/h3>&lt;button onclick='showStart()' style='font-size:1.2em;padding:0.5em 2em;background:#7ed957;color:#222;border-radius:1em;border:2px solid #7ed957;'>${lang==='fi' ? 'Uudestaan' : 'Restart'}&lt;/button>&lt;div style='margin-top:2em;'>&lt;b>Leaderboard:&lt;/b>&lt;ul id='lb'>&lt;/ul>&lt;/div>`;
+showLeaderboard();
+return;
+}
+const item = items[current];
+document.getElementById('reading-game').innerHTML = `
+&lt;div style='margin-bottom:1em;font-size:1.2em;'>${lang==='fi' ? 'Nimimerkki' : 'Nickname'}: &lt;b>${nickname}&lt;/b>&lt;/div>
+&lt;img src="${item.img}" alt="pic" style="max-width:220px;display:block;margin-bottom:1em;border-radius:12px;box-shadow:0 0 10px #ccc;" />
+&lt;div style='margin-bottom:0.5em;'>&lt;button onclick='speakWord()' style='margin-right:.5em;'>🔊&lt;/button>&lt;button onclick='showHint()'>Hint&lt;/button>&lt;/div>
+&lt;div style='font-size:1.3em;margin-bottom:1em;'>${lang==='fi' ? 'Tavutus' : 'Syllables'}: &lt;b>${item.syllables}&lt;/b>&lt;/div>
+&lt;div>
+${item.options.map(opt => `&lt;button style='font-size:2em;margin:0.7em;padding:0.7em 2em;border-radius:1em;background:#f7c873;color:#222;border:2px solid #f7c873;box-shadow:0 2px 6px #ccc;' onclick='checkWord("${opt}")'>${opt}&lt;/button>`).join('')}
+&lt;/div>
+&lt;div id='feedback'>&lt;/div>
+&lt;div style='margin-top:1em;'>${lang==='fi' ? 'Pisteet' : 'Score'}: ${score}/${items.length} | Streak: &lt;b id='r-streak'>${streak}&lt;/b> | Best: &lt;b id='r-best'>${localStorage.getItem(bestReadKey)||0}&lt;/b>&lt;/div>
+`;
+}
+window.checkWord = function(word) {
+const items = lang === 'fi' ? items_fi : items_en;
+const item = items[current];
+if (word === item.word) {
+score++;
+streak++;
+document.getElementById('feedback').innerHTML = `&lt;span style="color:green;font-size:1.3em;">${lang==='fi' ? 'Oikein!' : 'Correct!'} ✅&lt;/span>`;
+document.getElementById('r-streak').textContent = streak;
+// update best
+const best = parseInt(localStorage.getItem(bestReadKey)||'0',10);
+let isNewBest = false;
+if (score > best) { localStorage.setItem(bestReadKey, score); isNewBest = true; }
+document.getElementById('r-best').textContent = localStorage.getItem(bestReadKey)||0;
+// celebratory confetti on milestones
+if (streak >= 5) launchConfetti();
+if (isNewBest) launchConfetti();
+} else {
+streak = 0;
+document.getElementById('feedback').innerHTML = `&lt;span style="color:red;font-size:1.3em;">${lang==='fi' ? 'Yritä uudelleen!' : 'Try again!'}&lt;/span>`;
+document.getElementById('r-streak').textContent = streak;
+return;
+}
+setTimeout(() => { current++; showItem(); }, 1000);
+};
+// speak the current word (uses browser speech synthesis)
+window.speakWord = function() {
+try {
+const items = lang === 'fi' ? items_fi : items_en;
+const item = items[current];
+const utter = new SpeechSynthesisUtterance(item.word);
+utter.lang = lang === 'fi' ? 'fi-FI' : 'en-US';
+window.speechSynthesis.cancel();
+window.speechSynthesis.speak(utter);
+} catch(e) { /* ignore if unsupported */ }
+}
+// simple hint: highlight correct button briefly
+window.showHint = function() {
+const items = lang === 'fi' ? items_fi : items_en;
+const item = items[current];
+const buttons = Array.from(document.querySelectorAll('#reading-game button'));
+const btn = buttons.find(b => b.textContent.trim() === item.word);
+if (btn) {
+const orig = btn.style.boxShadow;
+btn.style.boxShadow = '0 0 12px 3px #7ed957';
+setTimeout(() => btn.style.boxShadow = orig, 800);
+}
+}
+// lightweight confetti (no external libs) — draws confetti pieces then fades
+function launchConfetti() {
+const container = document.createElement('div');
+container.style.position = 'fixed';
+container.style.left = 0;
+container.style.top = 0;
+container.style.width = '100%';
+container.style.height = '100%';
+container.style.pointerEvents = 'none';
+container.style.overflow = 'hidden';
+document.body.appendChild(container);
+const colours = ['#ff5e5b','#ffca3a','#8ac926','#1982c4','#6a4c93'];
+const count = 30;
+for (let i=0;i&lt;count;i++) {
+const el = document.createElement('div');
+const size = Math.random()*10+6;
+el.style.position = 'absolute';
+el.style.width = size+'px';
+el.style.height = (size*0.6)+'px';
+el.style.background = colours[Math.floor(Math.random()*colours.length)];
+el.style.left = (Math.random()*100)+'%';
+el.style.top = '-10%';
+el.style.opacity = '0.95';
+el.style.transform = `rotate(${Math.random()*360}deg)`;
+el.style.borderRadius = '2px';
+el.style.transition = 'transform 1.6s linear, top 1.6s cubic-bezier(.17,.67,.83,.67), opacity 0.5s linear 1.6s';
+container.appendChild(el);
+// animate on next tick
+setTimeout(() => {
+el.style.top = (60 + Math.random()*40)+'%';
+el.style.transform = `rotate(${Math.random()*720}deg) translateX(${(Math.random()-0.5)*200}px)`;
+}, 20 + Math.random()*200);
+}
+// remove after animation
+setTimeout(() => { container.style.transition='opacity .5s'; container.style.opacity='0'; setTimeout(()=>container.remove(),600); }, 2200);
+}
+showStart();
+&lt;/script></description></item><item><title>Search</title><link>https://pragmaticsysadmin.help/search/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/search/</guid><description>Search articles, guides, and tools across Pragmatic Tech</description></item></channel></rss>

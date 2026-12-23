@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Memory Match Adventure — Brain Training Game</title>
+  <link rel="stylesheet" href="/games/shared/shell.css">
+  <style>
+    .game-board {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 1.5rem 0;
+      justify-items: center;
+    }
+    .card {
+      width: 90px;
+      height: 90px;
+      background: #3498db;
+      border: 4px solid #2c3e50;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .card.flipped {
+      background: #ecf0f1;
+      border-color: #27ae60;
+    }
+    .card.matched {
+      background: #2ecc71;
+      border-color: #27ae60;
+      opacity: 0.6;
+      cursor: default;
+    }
+    .card .back {
+      display: block;
+    }
+    .card .front {
+      display: none;
+    }
+    .card.flipped .back {
+      display: none;
+    }
+    .card.flipped .front {
+      display: block;
+    }
+    .stats-bar {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+    .stat {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.5rem 0.75rem;
+      flex: 1;
+      text-align: center;
+    }
+    .stat-value {
+      display: block;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .celebration {
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+    .celebration h2 {
+      font-size: 2rem;
+      color: var(--accent);
+      margin: 0 0 1rem;
+    }
+    .celebration p {
+      font-size: 1.2rem;
+      margin: 0.5rem 0;
+    }
+    .new-game-btn {
+      min-height: 56px;
+      font-size: 1.1rem;
+    }
+    @media (max-width: 480px) {
+      .game-board {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+      }
+      .card {
+        width: 70px;
+        height: 70px;
+        font-size: 32px;
+      }
+    }
+  </style>
+</head>
+<body class="psa">
+<main class="psa-card">
+
+  <div class="larger-text-toggle">
+    <button id="size-toggle">Larger text</button>
+  </div>
+
+  <h1>🧠 Memory Match Adventure</h1>
+  <p>Find all matching pairs. Flip two cards at a time — if they match, they stay face up. If not, they flip back. Clear the board to win!</p>
+
+  <div class="stats-bar">
+    <div class="stat">
+      <span class="stat-value" id="moves">0</span>
+      <span class="stat-label">Moves</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value" id="score">0</span>
+      <span class="stat-label">Score</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value" id="timer">00:00</span>
+      <span class="stat-label">Time</span>
+    </div>
+  </div>
+
+  <div class="game-board" id="board">
+    <!-- Cards will be generated here by JavaScript -->
+  </div>
+
+  <button id="new-game" class="psa-btn new-game-btn">🚀 New Game</button>
+
+  <div id="celebration" class="celebration" hidden>
+    <h2 id="celebration-title">🎉 You Won! 🎉</h2>
+    <p id="celebration-stats"></p>
+    <p>Amazing memory skills! 🌟</p>
+  </div>
+
+</main>
+<script src="/games/shared/shell.js"></script>
+<script src="/games/memory-match/game.js"></script>
+</body>
+</html>

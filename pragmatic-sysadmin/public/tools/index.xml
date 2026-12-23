@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Sysadmin Tools — Interactive Helpers &amp; Free Bash Scripts on Pragmatic Tech</title><link>https://pragmaticsysadmin.help/tools/</link><description>Practical sysadmin guides, senior tech help for aging parents, and kids' learning games — without the buzzwords. By Jonne, a Finnish sysadmin.</description><generator>Hugo -- gohugo.io</generator><language>en</language><managingEditor>Pragmatic Sysadmin (Pragmatic Sysadmin)</managingEditor><webMaster>Pragmatic Sysadmin (Pragmatic Sysadmin)</webMaster><lastBuildDate>Thu, 09 Jul 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://pragmaticsysadmin.help/tools/index.xml" rel="self" type="application/rss+xml"/><item><title>Disk Quota Checker</title><link>https://pragmaticsysadmin.help/tools/free/disk-quota-checker/</link><pubDate>Tue, 30 Jun 2026 10:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/tools/free/disk-quota-checker/</guid><description>&lt;script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "SoftwareApplication",
+"name": "Disk Quota Checker",
+"description": "Find who's using the most disk on shared systems",
+"applicationCategory": "UtilitiesApplication",
+"operatingSystem": "Linux",
+"offers": {
+"@type": "Offer",
+"price": "0",
+"priceCurrency": "USD"
+},
+"author": {
+"@type": "Person",
+"name": "Pragmatic Sysadmin"
+}
+}
+&lt;/script>
+&lt;h1 id="-disk-quota-checker">📊 Disk Quota Checker&lt;/h1>
+&lt;p>&lt;strong>Find who&amp;rsquo;s using the most disk on shared systems&lt;/strong>&lt;/p>
+&lt;p>Find top disk space users on shared /home or any other directory.
+Auto-flags users over 10GB as cleanup candidates. Useful for
+finding runaway logs, large Docker workloads, or old data.&lt;/p></description></item><item><title>Log Pattern Search with Context</title><link>https://pragmaticsysadmin.help/tools/free/log-tail-search/</link><pubDate>Tue, 30 Jun 2026 10:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/tools/free/log-tail-search/</guid><description>&lt;script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "SoftwareApplication",
+"name": "Log Pattern Search with Context",
+"description": "Find errors across multiple log files in seconds",
+"applicationCategory": "UtilitiesApplication",
+"operatingSystem": "Linux",
+"offers": {
+"@type": "Offer",
+"price": "0",
+"priceCurrency": "USD"
+},
+"author": {
+"@type": "Person",
+"name": "Pragmatic Sysadmin"
+}
+}
+&lt;/script>
+&lt;h1 id="-log-pattern-search-with-context">🔍 Log Pattern Search with Context&lt;/h1>
+&lt;p>&lt;strong>Find errors across multiple log files in seconds&lt;/strong>&lt;/p>
+&lt;p>Search multiple log files for patterns with surrounding context lines.
+Smart time-range filtering, case-insensitive option, and color output
+make debugging much faster than grep + manual context-finding.&lt;/p></description></item><item><title>Safe Service Restart</title><link>https://pragmaticsysadmin.help/tools/free/service-restart-tamer/</link><pubDate>Tue, 30 Jun 2026 10:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/tools/free/service-restart-tamer/</guid><description>&lt;script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "SoftwareApplication",
+"name": "Safe Service Restart",
+"description": "Restart services with pre-checks and rollback guidance",
+"applicationCategory": "UtilitiesApplication",
+"operatingSystem": "Linux",
+"offers": {
+"@type": "Offer",
+"price": "0",
+"priceCurrency": "USD"
+},
+"author": {
+"@type": "Person",
+"name": "Pragmatic Sysadmin"
+}
+}
+&lt;/script>
+&lt;h1 id="-safe-service-restart">🔄 Safe Service Restart&lt;/h1>
+&lt;p>&lt;strong>Restart services with pre-checks and rollback guidance&lt;/strong>&lt;/p>
+&lt;p>Restart a systemd service safely. Records state before restart,
+runs your custom health check before and after, waits for the
+service to come back up, and prints recent logs if something fails.&lt;/p></description></item><item><title>SSH Key Security Auditor</title><link>https://pragmaticsysadmin.help/tools/free/ssh-key-auditor/</link><pubDate>Tue, 30 Jun 2026 10:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/tools/free/ssh-key-auditor/</guid><description>&lt;script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "SoftwareApplication",
+"name": "SSH Key Security Auditor",
+"description": "Find weak keys, suspicious restrictions, and bad permissions",
+"applicationCategory": "UtilitiesApplication",
+"operatingSystem": "Linux",
+"offers": {
+"@type": "Offer",
+"price": "0",
+"priceCurrency": "USD"
+},
+"author": {
+"@type": "Person",
+"name": "Pragmatic Sysadmin"
+}
+}
+&lt;/script>
+&lt;h1 id="-ssh-key-security-auditor">🔑 SSH Key Security Auditor&lt;/h1>
+&lt;p>&lt;strong>Find weak keys, suspicious restrictions, and bad permissions&lt;/strong>&lt;/p>
+&lt;p>Audit SSH keys across all user accounts. Reports every authorized
+key with type and length, flags weak DSA/short RSA keys, finds
+private keys with world-readable permissions.&lt;/p></description></item><item><title>SSL Certificate Expiry Checker</title><link>https://pragmaticsysadmin.help/tools/free/ssl-cert-checker/</link><pubDate>Tue, 30 Jun 2026 10:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/tools/free/ssl-cert-checker/</guid><description>&lt;script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "SoftwareApplication",
+"name": "SSL Certificate Expiry Checker",
+"description": "Find certificates about to expire before they break your site",
+"applicationCategory": "UtilitiesApplication",
+"operatingSystem": "Linux",
+"offers": {
+"@type": "Offer",
+"price": "0",
+"priceCurrency": "USD"
+},
+"author": {
+"@type": "Person",
+"name": "Pragmatic Sysadmin"
+}
+}
+&lt;/script>
+&lt;h1 id="-ssl-certificate-expiry-checker">🔒 SSL Certificate Expiry Checker&lt;/h1>
+&lt;p>&lt;strong>Find certificates about to expire before they break your site&lt;/strong>&lt;/p>
+&lt;p>A simple bash script that checks SSL certificate expiry dates for
+one or more domains and alerts you if they&amp;rsquo;re expiring soon.
+Exit codes make it perfect for cron + monitoring integration.&lt;/p></description></item><item><title>Tools I Use as a Sysadmin</title><link>https://pragmaticsysadmin.help/tools/gear/</link><pubDate>Sat, 01 Nov 2025 09:00:00 +0000</pubDate><author>Pragmatic Sysadmin</author><guid>https://pragmaticsysadmin.help/tools/gear/</guid><description>&lt;h1 id="tools-i-use-as-a-sysadmin">Tools I Use as a Sysadmin&lt;/h1>
+&lt;p>&lt;strong>Disclosure:&lt;/strong> Some links on this page earn me a small commission through eBay Partner Network, NordPass and NordVPN. That costs you nothing extra and it doesn't change my recommendations — I only list tools I actually use.&lt;/p>
+&lt;p>I only recommend tools I genuinely use and find valuable in my daily work as a sysadmin.&lt;/p>
+&lt;p>After years of sysadmin and DevOps work, I&amp;rsquo;ve tested countless tools. Here are the ones that consistently deliver value and save time.&lt;/p></description></item></channel></rss>

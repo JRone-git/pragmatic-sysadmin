@@ -1,0 +1,5 @@
+A prototype for a context-aware USB action menu that reads VID:PID and device class, then offers 2–3 quick actions tailored to the device you just plugged in…
+
+https://pragmaticsysadmin.help/sysadmin/2026-12-20-usb-intent-dock-prototype/
+
+#usb #prototype #automation
