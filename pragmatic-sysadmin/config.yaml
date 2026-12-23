@@ -1,0 +1,31 @@
+baseURL: 'https://pragmatic-sysadmin.netlify.app/'
+title: 'Pragmatic Sysadmin Blog'
+theme: ['PaperMod']
+enableRobotsTXT: true
+copyright: 'Copyright © Pragmatic Sysadmin'
+privacy:
+  googleAnalytics: false
+  cloudflareWebAnalytics: false
+
+params:
+  disableThemeOption: true
+  description: 'Pragmatic Sysadmin blog and resources'
+  defaultImage: '/og-default.png'
+  comments:
+    active: true
+    disqus:
+      shortname: ''
+    giscus:
+      repo: 'pragmatic-sysadmin/pragmatic-sysadmin'
+      repoId: 'R_cK4xJ8Z0w9j3mN5pQ7sT1uV2'
+      category: 'General Comments'
+      categoryId: 'DIC_cK4xJ8Z0w9j3mN5pQ7sT1uV2'
+    facebook: false
+    disqusjs:
+      shortname: ''
+      apiUrl: ''
+      lang: ''
+  author: 'Pragmatic Sysadmin'
+  images:
+    - '/og-default.png'
+  socialiconURL: ''
