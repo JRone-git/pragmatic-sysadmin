@@ -8,7 +8,7 @@
      renders its results client-side from index.json. */}}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  {{- range .Data.Pages -}}
+  {{- range site.RegularPages -}}
   {{- if and (ne .Section "tags") (ne .Section "categories") (ne .Layout "search") -}}
   <url>
     <loc>{{ .Permalink }}</loc>
