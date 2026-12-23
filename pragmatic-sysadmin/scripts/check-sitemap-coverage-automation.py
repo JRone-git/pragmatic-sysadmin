@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import re
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -55,8 +56,46 @@ def site_root_path(url: str) -> str:
 def read_sitemap_urls() -> set[str]:
     if not SITEMAP.exists():
         return set()
-    text = SITEMAP.read_text(encoding="utf-8")
-    return set(re.findall(r"<loc>([^<]+)</loc>", text))
+
+    urls: set[str] = set()
+    pending = [SITEMAP]
+    visited: set[Path] = set()
+
+    while pending:
+        sitemap = pending.pop()
+        if sitemap in visited:
+            continue
+        visited.add(sitemap)
+
+        root = ET.parse(sitemap).getroot()
+        kind = root.tag.rsplit("}", 1)[-1]
+        locs = [
+            node.text.strip()
+            for node in root.iter()
+            if node.tag.rsplit("}", 1)[-1] == "loc" and node.text
+        ]
+
+        if kind == "sitemapindex":
+            for loc in locs:
+                if loc.startswith(BASE):
+                    child = PUBLIC / loc[len(BASE):]
+                    try:
+                        child.resolve().relative_to(PUBLIC.resolve())
+                    except ValueError:
+                        child = None
+                else:
+                    child = None
+
+                if child and child.is_file():
+                    pending.append(child)
+                else:
+                    urls.add(loc)
+        elif kind == "urlset":
+            urls.update(locs)
+        else:
+            raise ValueError(f"Unexpected sitemap root element: {root.tag}")
+
+    return urls
 
 
 def find_indexable_pages() -> list[tuple[str, Path]]:

@@ -19,7 +19,7 @@
   {{- end -}}
   {{- end -}}
   {{/* The 12 interactive tools in static/tools/*.html are copied verbatim by
-       Hugo, so they are not Hugo pages and never appear via .Data.Pages —
+       Hugo, so they are not Hugo pages and never appear in site.RegularPages —
        which left every tool page out of the sitemap entirely. They are listed
        here from catalog/tools.yaml (the single source of truth shared with
        layouts/partials/related-tools.html and scripts/inject-tool-cta.py).
@@ -32,9 +32,9 @@
   </url>
   {{- end }}
   {{/* Pages that Hugo's page collection cannot see. Some carry
-       "build: list: false" -- rendered, but kept out of .Data.Pages, which
-       is what this template ranges over. Others are static files that are
-       not Hugo pages at all: /buddy/ among them. The homepage was in here
+       "build: list: false" -- rendered, but kept out of site.RegularPages,
+       which is what this template ranges over. Others are static files that
+       are not Hugo pages at all: /buddy/ among them. The homepage was in here
        too, and had never been in the sitemap.
 
        The list lives in catalog/sitemap-extra.yaml, so there is exactly

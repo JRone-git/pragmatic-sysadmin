@@ -18,12 +18,13 @@ rendered and indexable, and not one of them was in sitemap.xml. Two
 different things hid them at the same time:
 
   * "build: list: false" in the front matter keeps a page out of Hugo's
-    .Data.Pages, and the sitemap template ranges over .Data.Pages.
+    .Data.Pages collection.
   * A static file (static/buddy/) is not a Hugo page at all, so it never
     enters any page collection.
 
 Nothing errored, nothing looked broken, and a browser showed every page
-perfectly. Google just never heard of them.
+perfectly. Google just never heard of them. The sitemap is multilingual,
+so sitemap.xml is an index; coverage checks must also read its child sitemaps.
 
 Exit code 0 means the sitemap covers the site. 1 means it does not.
 """
@@ -32,6 +33,7 @@ from __future__ import annotations
 
 import re
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 BASE = "https://pragmaticsysadmin.help/"
@@ -97,15 +99,59 @@ def file_for(url: str) -> str | None:
     return rest
 
 
+def read_sitemap_urls(sitemap_path: Path) -> set[str]:
+    """Read page URLs from a sitemap or recursively from its sitemap index."""
+    listed: set[str] = set()
+    pending = [sitemap_path]
+    visited: set[Path] = set()
+
+    while pending:
+        path = pending.pop()
+        if path in visited:
+            continue
+        visited.add(path)
+
+        root = ET.parse(path).getroot()
+        kind = root.tag.rsplit("}", 1)[-1]
+        locs = [
+            node.text.strip()
+            for node in root.iter()
+            if node.tag.rsplit("}", 1)[-1] == "loc" and node.text
+        ]
+
+        if kind == "sitemapindex":
+            for loc in locs:
+                if loc.startswith(BASE):
+                    child = PUBLIC / loc[len(BASE):]
+                    try:
+                        child.resolve().relative_to(PUBLIC.resolve())
+                    except ValueError:
+                        child = None
+                else:
+                    child = None
+
+                if child and child.is_file():
+                    pending.append(child)
+                else:
+                    # Keep unresolved child sitemap URLs visible to the
+                    # dangling-URL check below.
+                    listed.add(loc)
+        elif kind == "urlset":
+            listed.update(locs)
+        else:
+            raise ValueError(f"Unexpected sitemap root element: {root.tag}")
+
+    return listed
+
+
 def main() -> int:
     sitemap_path = PUBLIC / "sitemap.xml"
     if not sitemap_path.exists():
         print("FAIL: public/sitemap.xml not found -- build the site first.")
         return 1
 
-    sitemap = sitemap_path.read_text(encoding="utf-8")
-    locs = re.findall(r"<loc>([^<]+)</loc>", sitemap)
-    listed = set(locs)
+    listed = read_sitemap_urls(sitemap_path)
+    locs = sorted(listed)
 
     pages = sorted(PUBLIC.rglob("*.html"))
     if not pages:

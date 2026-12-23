@@ -55,6 +55,7 @@ jobs:
           python3 scripts/test_blogforge_publish.py
           python3 scripts/test_promote.py
           python3 scripts/test_fetch_gsc_performance.py
+          python3 scripts/test_sitemap_coverage.py
 
       - name: Check the sitemap covers the site
         # A page that renders, says "index, follow" and points its
