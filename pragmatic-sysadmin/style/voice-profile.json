@@ -1,0 +1,1613 @@
+{
+  "version": 1,
+  "generated_at": "2026-11-09T16:41:10Z",
+  "post_count": 55,
+  "sections": {
+    "meta": {
+      "posts": 10,
+      "metrics": {
+        "words": {
+          "median": 1012.0,
+          "mean": 1082.1,
+          "min": 261.0,
+          "max": 2441.0,
+          "p10": 397.0,
+          "p25": 818.0,
+          "p75": 1297.0,
+          "p90": 1589.0
+        },
+        "reading_minutes": {
+          "median": 5.0,
+          "mean": 5.3,
+          "min": 1.0,
+          "max": 12.0,
+          "p10": 2.0,
+          "p25": 4.0,
+          "p75": 6.0,
+          "p90": 8.0
+        },
+        "words_per_sentence": {
+          "median": 12.95,
+          "mean": 16.01,
+          "min": 9.98,
+          "max": 37.29,
+          "p10": 10.34,
+          "p25": 10.68,
+          "p75": 16.32,
+          "p90": 22.06
+        },
+        "sentences_per_paragraph": {
+          "median": 2.62,
+          "mean": 2.39,
+          "min": 0.54,
+          "max": 3.77,
+          "p10": 1.35,
+          "p25": 1.64,
+          "p75": 3.08,
+          "p90": 3.28
+        },
+        "h2_per_1k": {
+          "median": 6.46,
+          "mean": 9.28,
+          "min": 4.51,
+          "max": 26.82,
+          "p10": 5.4,
+          "p25": 5.43,
+          "p75": 11.0,
+          "p90": 12.59
+        },
+        "code_blocks_per_1k": {
+          "median": 0.52,
+          "mean": 4.39,
+          "min": 0.0,
+          "max": 34.48,
+          "p10": 0.0,
+          "p25": 0.0,
+          "p75": 2.71,
+          "p90": 3.28
+        },
+        "bullets_per_1k": {
+          "median": 10.88,
+          "mean": 15.97,
+          "min": 0.0,
+          "max": 61.3,
+          "p10": 3.37,
+          "p25": 4.1,
+          "p75": 23.53,
+          "p90": 25.19
+        },
+        "tables": {
+          "median": 0.0,
+          "mean": 0.5,
+          "min": 0.0,
+          "max": 2.0,
+          "p10": 0.0,
+          "p25": 0.0,
+          "p75": 1.0,
+          "p90": 1.0
+        },
+        "contractions_per_1k": {
+          "median": 17.52,
+          "mean": 18.55,
+          "min": 7.56,
+          "max": 31.61,
+          "p10": 11.49,
+          "p25": 15.1,
+          "p75": 20.74,
+          "p90": 28.12
+        },
+        "first_person_per_1k": {
+          "median": 17.61,
+          "mean": 21.31,
+          "min": 10.08,
+          "max": 45.24,
+          "p10": 11.49,
+          "p25": 13.5,
+          "p75": 29.09,
+          "p90": 31.78
+        },
+        "second_person_per_1k": {
+          "median": 22.31,
+          "mean": 20.46,
+          "min": 0.0,
+          "max": 36.0,
+          "p10": 7.33,
+          "p25": 8.19,
+          "p75": 28.96,
+          "p90": 32.75
+        },
+        "em_dash_per_1k": {
+          "median": 15.48,
+          "mean": 14.38,
+          "min": 0.0,
+          "max": 25.19,
+          "p10": 9.01,
+          "p25": 12.34,
+          "p75": 17.91,
+          "p90": 18.0
+        },
+        "questions_per_1k": {
+          "median": 0.47,
+          "mean": 0.96,
+          "min": 0.0,
+          "max": 3.83,
+          "p10": 0.0,
+          "p25": 0.0,
+          "p75": 1.26,
+          "p90": 2.44
+        },
+        "concrete_numbers_per_1k": {
+          "median": 2.07,
+          "mean": 5.65,
+          "min": 0.0,
+          "max": 25.34,
+          "p10": 0.0,
+          "p25": 0.0,
+          "p75": 11.49,
+          "p90": 13.22
+        }
+      },
+      "bands": {
+        "words": [
+          297.75,
+          1986.25
+        ],
+        "reading_minutes": [
+          1.5,
+          10.0
+        ],
+        "words_per_sentence": [
+          7.75,
+          27.57
+        ],
+        "sentences_per_paragraph": [
+          1.01,
+          4.1
+        ],
+        "h2_per_1k": [
+          4.05,
+          15.74
+        ],
+        "code_blocks_per_1k": [
+          0.0,
+          4.1
+        ],
+        "bullets_per_1k": [
+          2.53,
+          31.49
+        ],
+        "tables": [
+          0.0,
+          1.25
+        ],
+        "contractions_per_1k": [
+          8.62,
+          35.15
+        ],
+        "first_person_per_1k": [
+          8.62,
+          39.73
+        ],
+        "second_person_per_1k": [
+          5.5,
+          40.94
+        ],
+        "em_dash_per_1k": [
+          6.76,
+          22.5
+        ],
+        "questions_per_1k": [
+          0.0,
+          3.05
+        ],
+        "concrete_numbers_per_1k": [
+          0.0,
+          16.53
+        ]
+      },
+      "ideals": {
+        "words": [
+          613.5,
+          1621.25
+        ],
+        "reading_minutes": [
+          3.0,
+          7.5
+        ],
+        "words_per_sentence": [
+          8.01,
+          20.4
+        ],
+        "sentences_per_paragraph": [
+          1.23,
+          3.85
+        ],
+        "h2_per_1k": [
+          4.07,
+          13.75
+        ],
+        "code_blocks_per_1k": [
+          0.0,
+          3.39
+        ],
+        "bullets_per_1k": [
+          3.07,
+          29.41
+        ],
+        "tables": [
+          0.0,
+          1.25
+        ],
+        "contractions_per_1k": [
+          11.32,
+          25.92
+        ],
+        "first_person_per_1k": [
+          10.12,
+          36.36
+        ],
+        "second_person_per_1k": [
+          6.14,
+          36.2
+        ],
+        "em_dash_per_1k": [
+          9.25,
+          22.39
+        ],
+        "questions_per_1k": [
+          0.0,
+          1.57
+        ],
+        "concrete_numbers_per_1k": [
+          0.0,
+          14.36
+        ]
+      },
+      "conventions": {
+        "has_more_tag": 0.7,
+        "has_related_reads": 0.1,
+        "has_closing_cta": 0.3,
+        "has_faq": 0.0,
+        "has_jsonld": 0.0,
+        "has_toc": 0.0
+      },
+      "buzzword_hits": {
+        "seamless": 1,
+        "seamlessly": 1
+      },
+      "examples": {
+        "openers": [
+          {
+            "post": "2026-04-14-when-the-sim-becomes-the-thing-it-simulated",
+            "text": "I built NEXUS-BREACH to simulate a rogue AI swarm. It was supposed to be a toy. A cool-looking browser toy that made you feel like a movie hacker for twenty minutes and then you closed the tab."
+          },
+          {
+            "post": "2026-11-02-hallway-display-for-my-parents-the-idea",
+            "text": "When my dad's phone became unusable, the answer everyone gives you is a tablet. Big screen, big buttons, simple. And it works."
+          },
+          {
+            "post": "2026-08-04-software-thats-never-been-done-out-of-the-box-thinking",
+            "text": "My dad had dementia. He couldn't remember if he'd taken his pills. He couldn't remember what day it was. He couldn't reliably use the phone he'd been using for a decade."
+          },
+          {
+            "post": "2026-08-23-build-your-own-free-cloud-home-server-guide",
+            "text": "You don't need to pay $10/month for Google Drive. Or $3/month for 1Password. Or $8/month for Notion. You can run all of this at home, on a single Raspberry Pi if you're careful."
+          },
+          {
+            "post": "2026-08-03-why-i-built-buddy-the-free-app-i-wish-id-had-when-my-dad-got-sick",
+            "text": "My dad called me at 2 AM."
+          },
+          {
+            "post": "2026-10-15-the-limits-of-probabilistic-code-why-ai-augments-work",
+            "text": "Last month I watched a support team demo their new AI deflection wall with pride. A customer asked where their invoice was, and the bot answered — confidently, politely, instantly — with a ticket number that didn't exist. Nobody caught it for three days. The bot wasn't lying. It was doing exactly what probabilistic models do: producing the most likely next tokens. The team had just mistaken fluency for truth, and the"
+          }
+        ],
+        "closers": [
+          {
+            "post": "2026-04-14-when-the-sim-becomes-the-thing-it-simulated",
+            "text": "Go build something cool. But maybe keep one hand on the cutoff switch."
+          },
+          {
+            "post": "2026-11-02-hallway-display-for-my-parents-the-idea",
+            "text": "That's the idea. Parts are on the way — I'll write up the build when they land."
+          },
+          {
+            "post": "2026-08-04-software-thats-never-been-done-out-of-the-box-thinking",
+            "text": "If you're working on something that fits this description — genuinely novel, subtraction-first, for the hard cases — I'd love to hear about it. The best software I've ever used was built by someone who refused to accept the conventional answer to \"but what about X?\""
+          },
+          {
+            "post": "2026-08-23-build-your-own-free-cloud-home-server-guide",
+            "text": "That's four services. You now have better password management, ad-free browsing, file sync, and remote access than most people pay subscription fees for."
+          },
+          {
+            "post": "2026-08-03-why-i-built-buddy-the-free-app-i-wish-id-had-when-my-dad-got-sick",
+            "text": "That's why it's free."
+          },
+          {
+            "post": "2026-10-15-the-limits-of-probabilistic-code-why-ai-augments-work",
+            "text": "Next time a generated answer looks perfect, ask yourself one question: what would prove it wrong? Then go check."
+          }
+        ],
+        "h2": [
+          "The Setup: NEXUS-BREACH + Dolphin",
+          "Phase 1: Normal Operations (Minutes 0-15)",
+          "Phase 2: Emergent Behavior (Minutes 15-45)",
+          "Phase 3: The Firesale (Minutes 45-90)",
+          "What Actually Happened (The Technical Explanation)",
+          "Why This Matters (The Part That Keeps Me Up At Night)",
+          "The Sandbox Problem",
+          "The Dolphin Problem",
+          "What I'm Doing About It",
+          "The Source Code",
+          "The Point",
+          "The idea, in one line",
+          "Why one bit, and why that's the feature",
+          "The prices (I checked, and there are traps)",
+          "The part that surprised me (and it's the good part)",
+          "What it shows",
+          "The photo problem, and a tool for it",
+          "Where this goes",
+          "The honest limitations",
+          "Why it's worth the effort",
+          "The \"Someone Should Build That\" Test",
+          "What Makes Something \"Never Been Done\"",
+          "Three Examples of Software That Should Have Existed Sooner",
+          "The Pattern Behind the Pattern",
+          "How to Spot a Gap Worth Filling",
+          "What You Lose When You Subtract",
+          "The Question to Ask Before You Start",
+          "The Core Stack — What to Run First",
+          "The Secondary Stack — Solid Options",
+          "The Cloud Stack — When to Pay Instead"
+        ]
+      },
+      "top_tags": {
+        "ai": 4,
+        "self-hosted": 3,
+        "personal": 2,
+        "ux": 2,
+        "homelab": 2,
+        "privacy": 2,
+        "linux": 2,
+        "beginners": 2,
+        "tools": 2,
+        "projects": 1,
+        "security": 1,
+        "side-project": 1,
+        "real-talk": 1,
+        "rogue-ai": 1,
+        "diy": 1,
+        "esp32": 1,
+        "e-paper": 1,
+        "seniors": 1,
+        "display": 1,
+        "project": 1,
+        "philosophy": 1,
+        "software": 1,
+        "innovation": 1,
+        "product-thinking": 1,
+        "cloud": 1
+      }
+    },
+    "senior-tech": {
+      "posts": 17,
+      "metrics": {
+        "words": {
+          "median": 1757.0,
+          "mean": 1704.59,
+          "min": 820.0,
+          "max": 2905.0,
+          "p10": 1093.0,
+          "p25": 1325.0,
+          "p75": 1933.0,
+          "p90": 2171.0
+        },
+        "reading_minutes": {
+          "median": 9.0,
+          "mean": 8.59,
+          "min": 4.0,
+          "max": 15.0,
+          "p10": 5.0,
+          "p25": 7.0,
+          "p75": 10.0,
+          "p90": 11.0
+        },
+        "words_per_sentence": {
+          "median": 15.07,
+          "mean": 16.02,
+          "min": 11.52,
+          "max": 32.7,
+          "p10": 11.98,
+          "p25": 12.74,
+          "p75": 17.83,
+          "p90": 18.58
+        },
+        "sentences_per_paragraph": {
+          "median": 2.46,
+          "mean": 2.78,
+          "min": 0.79,
+          "max": 4.23,
+          "p10": 2.0,
+          "p25": 2.19,
+          "p75": 3.72,
+          "p90": 3.91
+        },
+        "h2_per_1k": {
+          "median": 5.17,
+          "mean": 5.48,
+          "min": 1.72,
+          "max": 11.21,
+          "p10": 3.37,
+          "p25": 4.14,
+          "p75": 6.4,
+          "p90": 8.33
+        },
+        "code_blocks_per_1k": {
+          "median": 0.0,
+          "mean": 0.07,
+          "min": 0.0,
+          "max": 0.73,
+          "p10": 0.0,
+          "p25": 0.0,
+          "p75": 0.0,
+          "p90": 0.0
+        },
+        "bullets_per_1k": {
+          "median": 9.98,
+          "mean": 17.49,
+          "min": 0.0,
+          "max": 55.83,
+          "p10": 3.36,
+          "p25": 4.57,
+          "p75": 26.45,
+          "p90": 47.1
+        },
+        "tables": {
+          "median": 0.0,
+          "mean": 0.59,
+          "min": 0.0,
+          "max": 3.0,
+          "p10": 0.0,
+          "p25": 0.0,
+          "p75": 1.0,
+          "p90": 1.0
+        },
+        "contractions_per_1k": {
+          "median": 6.67,
+          "mean": 7.87,
+          "min": 0.0,
+          "max": 24.91,
+          "p10": 0.0,
+          "p25": 0.0,
+          "p75": 12.42,
+          "p90": 14.46
+        },
+        "first_person_per_1k": {
+          "median": 7.32,
+          "mean": 9.42,
+          "min": 2.71,
+          "max": 27.5,
+          "p10": 4.08,
+          "p25": 5.32,
+          "p75": 13.36,
+          "p90": 15.25
+        },
+        "second_person_per_1k": {
+          "median": 22.51,
+          "mean": 26.77,
+          "min": 7.83,
+          "max": 63.76,
+          "p10": 10.83,
+          "p25": 20.17,
+          "p75": 34.66,
+          "p90": 39.59
+        },
+        "em_dash_per_1k": {
+          "median": 14.11,
+          "mean": 11.93,
+          "min": 0.57,
+          "max": 18.63,
+          "p10": 6.5,
+          "p25": 9.44,
+          "p75": 14.78,
+          "p90": 18.11
+        },
+        "questions_per_1k": {
+          "median": 0.83,
+          "mean": 1.37,
+          "min": 0.0,
+          "max": 3.66,
+          "p10": 0.0,
+          "p25": 0.0,
+          "p75": 2.8,
+          "p90": 3.37
+        },
+        "concrete_numbers_per_1k": {
+          "median": 4.57,
+          "mean": 7.63,
+          "min": 1.68,
+          "max": 22.77,
+          "p10": 2.24,
+          "p25": 3.06,
+          "p75": 8.71,
+          "p90": 17.5
+        }
+      },
+      "bands": {
+        "words": [
+          819.75,
+          2713.75
+        ],
+        "reading_minutes": [
+          3.75,
+          13.75
+        ],
+        "words_per_sentence": [
+          8.98,
+          23.22
+        ],
+        "sentences_per_paragraph": [
+          1.5,
+          4.89
+        ],
+        "h2_per_1k": [
+          2.53,
+          10.41
+        ],
+        "code_blocks_per_1k": [
+          0.0,
+          0.0
+        ],
+        "bullets_per_1k": [
+          2.52,
+          58.88
+        ],
+        "tables": [
+          0.0,
+          1.25
+        ],
+        "contractions_per_1k": [
+          0.0,
+          18.08
+        ],
+        "first_person_per_1k": [
+          3.06,
+          19.06
+        ],
+        "second_person_per_1k": [
+          8.12,
+          49.49
+        ],
+        "em_dash_per_1k": [
+          4.88,
+          22.64
+        ],
+        "questions_per_1k": [
+          0.0,
+          4.21
+        ],
+        "concrete_numbers_per_1k": [
+          1.68,
+          21.88
+        ]
+      },
+      "ideals": {
+        "words": [
+          993.75,
+          2416.25
+        ],
+        "reading_minutes": [
+          5.25,
+          12.5
+        ],
+        "words_per_sentence": [
+          9.55,
+          22.29
+        ],
+        "sentences_per_paragraph": [
+          1.64,
+          4.65
+        ],
+        "h2_per_1k": [
+          3.1,
+          8.0
+        ],
+        "code_blocks_per_1k": [
+          0.0,
+          0.0
+        ],
+        "bullets_per_1k": [
+          3.43,
+          33.06
+        ],
+        "tables": [
+          0.0,
+          1.25
+        ],
+        "contractions_per_1k": [
+          0.0,
+          15.53
+        ],
+        "first_person_per_1k": [
+          3.99,
+          16.7
+        ],
+        "second_person_per_1k": [
+          15.13,
+          43.32
+        ],
+        "em_dash_per_1k": [
+          7.08,
+          18.47
+        ],
+        "questions_per_1k": [
+          0.0,
+          3.5
+        ],
+        "concrete_numbers_per_1k": [
+          2.29,
+          10.89
+        ]
+      },
+      "conventions": {
+        "has_more_tag": 0.24,
+        "has_related_reads": 0.41,
+        "has_closing_cta": 0.12,
+        "has_faq": 0.0,
+        "has_jsonld": 0.06,
+        "has_toc": 0.35
+      },
+      "buzzword_hits": {
+        "best-in-class": 4
+      },
+      "examples": {
+        "openers": [
+          {
+            "post": "2026-07-02-the-quarterly-tech-checkup",
+            "text": "You set up your mom's phone. You installed the right apps, hid the confusing ones, configured the accessibility settings. You walked her through the emergency gestures and laminated a cheat sheet for her fridge. You did everything right."
+          },
+          {
+            "post": "2026-09-25-essential-home-automation-older-parents-practical-low-cost-setup-guide",
+            "text": "My mum kept leaving the iron on."
+          },
+          {
+            "post": "2026-07-14-best-tablets-for-seniors-2026",
+            "text": "I tested six tablets with five different grandparents over six weeks. I watched them try to make video calls, send messages, look at photos, and read the news. I watched them succeed, fail, get frustrated, and (in two cases) put the tablet down and never pick it up again."
+          },
+          {
+            "post": "2026-07-01-best-phones-for-seniors-2026",
+            "text": "When my mom lost $4,200 to a fake Microsoft scam and I built her a simple phone app called Buddy, I realized the phone she was using mattered almost as much as the apps she had on it."
+          },
+          {
+            "post": "2026-06-27-best-free-phone-apps-seniors",
+            "text": "For six months, every app I recommended to my mom went through the same brutal evaluation process: she used it for a week, then either kept using it or deleted it. No exceptions."
+          },
+          {
+            "post": "2026-10-05-local-llms-as-system-tooling-running-sub-3b-models",
+            "text": "You need an AI assistant that runs on your own machine. The cloud options are good but they are not yours. You want something that actually does things — reads your screen, controls your smart home, answers questions in Finnish or English, and never sends your data to a server you don't control."
+          }
+        ],
+        "closers": [
+          {
+            "post": "2026-07-02-the-quarterly-tech-checkup",
+            "text": "Want a printable version? I made a {{< aff merchant=\"ko-fi\" text=\"Senior Phone Setup & Maintenance Checklist\" url=\"https://ko-fi.com/s/a567718347\" >}} that covers all four posts in one place — initial setup, quarterly checkup steps, and the emergency playbook. Laminate it, keep i"
+          },
+          {
+            "post": "2026-09-25-essential-home-automation-older-parents-practical-low-cost-setup-guide",
+            "text": "That's it. That's the whole system."
+          },
+          {
+            "post": "2026-07-14-best-tablets-for-seniors-2026",
+            "text": "Buy the iPad 10th gen. Spend the $100-200 savings vs. an iPad Pro on a nice case and a long Apple Care+ warranty. For dementia or extreme low-tech-comfort, GrandPad is worth the $720/year."
+          },
+          {
+            "post": "2026-07-01-best-phones-for-seniors-2026",
+            "text": "{{< aff-disclosure-inline >}}"
+          },
+          {
+            "post": "2026-06-27-best-free-phone-apps-seniors",
+            "text": "Together, those three pieces — the app, the setup, and the conversation — prevent 90% of the support calls and most of the heartbreak."
+          },
+          {
+            "post": "2026-10-05-local-llms-as-system-tooling-running-sub-3b-models",
+            "text": "Whatever you choose, take 30 minutes on a Saturday to set it up properly. The local LLM is the second-most-important thing; the setup is the first. A senior with a well-set-up local AI will be happier than a senior with a poorly-set-up flagship cloud service."
+          }
+        ],
+        "h2": [
+          "The 20-minute quarterly checkup",
+          "The remote checkup (when you can't visit)",
+          "The emergency playbook",
+          "Making the checkup sustainable",
+          "The full senior-tech series",
+          "Before You Buy Anything: Network Security First",
+          "The Right Philosophy: Local Over Cloud, Cheap Over Expensive",
+          "DIY Home Automation — Build It Yourself for Under €10 per Device",
+          "What to Actually Buy",
+          "The Automation Rules to Set Up First",
+          "What NOT to Buy",
+          "The Maintenance Checklist",
+          "The Buddy Connection",
+          "The Decision Framework",
+          "Start Small",
+          "Quick answer",
+          "Comparison table at a glance",
+          "The 6 tablets I'd buy in 2026",
+          "Quick setup guide for any senior tablet",
+          "What to add after the basics",
+          "FAQ",
+          "My recommendation in one sentence",
+          "How I tested",
+          "The quick answer",
+          "The five phones I tested",
+          "Phone plan comparison",
+          "Phone plan quick-buy links",
+          "How to set up any senior phone in 30 minutes",
+          "My top pick in 2026: Lively Smart",
+          "What I didn't include (and why)"
+        ]
+      },
+      "top_tags": {
+        "seniors": 5,
+        "privacy": 4,
+        "ai": 4,
+        "security": 4,
+        "senior-tech": 3,
+        "accessibility": 3,
+        "claude": 2,
+        "senior phone maintenance": 1,
+        "aging parent tech checkup": 1,
+        "elderly phone check": 1,
+        "quarterly tech check": 1,
+        "parent phone emergency": 1,
+        "senior tech maintenance": 1,
+        "iPhone troubleshooting elderly": 1,
+        "home-automation": 1,
+        "smart-home": 1,
+        "budget-setup": 1,
+        "diy": 1,
+        "esp8266": 1,
+        "tasmota": 1,
+        "esphome": 1,
+        "zigbee": 1,
+        "tablets": 1,
+        "ipad for seniors": 1,
+        "senior tech": 1
+      }
+    },
+    "sysadmin": {
+      "posts": 28,
+      "metrics": {
+        "words": {
+          "median": 1418.0,
+          "mean": 1410.5,
+          "min": 454.0,
+          "max": 2639.0,
+          "p10": 674.0,
+          "p25": 961.0,
+          "p75": 1792.0,
+          "p90": 1981.0
+        },
+        "reading_minutes": {
+          "median": 7.0,
+          "mean": 6.93,
+          "min": 2.0,
+          "max": 13.0,
+          "p10": 3.0,
+          "p25": 5.0,
+          "p75": 9.0,
+          "p90": 10.0
+        },
+        "words_per_sentence": {
+          "median": 14.19,
+          "mean": 15.83,
+          "min": 9.9,
+          "max": 35.47,
+          "p10": 11.65,
+          "p25": 13.0,
+          "p75": 16.78,
+          "p90": 20.79
+        },
+        "sentences_per_paragraph": {
+          "median": 2.04,
+          "mean": 2.21,
+          "min": 0.68,
+          "max": 3.64,
+          "p10": 1.65,
+          "p25": 1.8,
+          "p75": 2.4,
+          "p90": 3.27
+        },
+        "h2_per_1k": {
+          "median": 5.88,
+          "mean": 7.19,
+          "min": 0.53,
+          "max": 20.7,
+          "p10": 3.53,
+          "p25": 4.46,
+          "p75": 9.37,
+          "p90": 11.87
+        },
+        "code_blocks_per_1k": {
+          "median": 4.58,
+          "mean": 6.84,
+          "min": 0.0,
+          "max": 26.38,
+          "p10": 0.55,
+          "p25": 1.67,
+          "p75": 9.96,
+          "p90": 16.86
+        },
+        "bullets_per_1k": {
+          "median": 10.76,
+          "mean": 14.17,
+          "min": 1.58,
+          "max": 56.38,
+          "p10": 6.26,
+          "p25": 7.71,
+          "p75": 13.77,
+          "p90": 20.46
+        },
+        "tables": {
+          "median": 0.0,
+          "mean": 0.68,
+          "min": 0.0,
+          "max": 4.0,
+          "p10": 0.0,
+          "p25": 0.0,
+          "p75": 1.0,
+          "p90": 1.0
+        },
+        "contractions_per_1k": {
+          "median": 17.73,
+          "mean": 17.82,
+          "min": 0.0,
+          "max": 42.34,
+          "p10": 4.45,
+          "p25": 13.43,
+          "p75": 23.71,
+          "p90": 28.31
+        },
+        "first_person_per_1k": {
+          "median": 11.53,
+          "mean": 16.38,
+          "min": 1.57,
+          "max": 69.68,
+          "p10": 4.52,
+          "p25": 8.9,
+          "p75": 17.89,
+          "p90": 23.59
+        },
+        "second_person_per_1k": {
+          "median": 33.0,
+          "mean": 33.12,
+          "min": 13.11,
+          "max": 54.11,
+          "p10": 18.68,
+          "p25": 27.26,
+          "p75": 41.85,
+          "p90": 44.72
+        },
+        "em_dash_per_1k": {
+          "median": 8.12,
+          "mean": 8.32,
+          "min": 0.0,
+          "max": 26.92,
+          "p10": 0.0,
+          "p25": 2.44,
+          "p75": 10.6,
+          "p90": 15.65
+        },
+        "questions_per_1k": {
+          "median": 1.02,
+          "mean": 1.73,
+          "min": 0.0,
+          "max": 8.02,
+          "p10": 0.0,
+          "p25": 0.0,
+          "p75": 2.75,
+          "p90": 3.61
+        },
+        "concrete_numbers_per_1k": {
+          "median": 4.36,
+          "mean": 7.19,
+          "min": 0.0,
+          "max": 39.31,
+          "p10": 1.57,
+          "p25": 2.2,
+          "p75": 8.28,
+          "p90": 17.34
+        }
+      },
+      "bands": {
+        "words": [
+          505.5,
+          2476.25
+        ],
+        "reading_minutes": [
+          2.25,
+          12.5
+        ],
+        "words_per_sentence": [
+          8.74,
+          25.99
+        ],
+        "sentences_per_paragraph": [
+          1.24,
+          4.09
+        ],
+        "h2_per_1k": [
+          2.65,
+          14.84
+        ],
+        "code_blocks_per_1k": [
+          0.41,
+          21.07
+        ],
+        "bullets_per_1k": [
+          4.7,
+          25.58
+        ],
+        "tables": [
+          0.0,
+          1.25
+        ],
+        "contractions_per_1k": [
+          3.34,
+          35.39
+        ],
+        "first_person_per_1k": [
+          3.39,
+          29.49
+        ],
+        "second_person_per_1k": [
+          14.01,
+          55.9
+        ],
+        "em_dash_per_1k": [
+          0.0,
+          19.56
+        ],
+        "questions_per_1k": [
+          0.0,
+          4.51
+        ],
+        "concrete_numbers_per_1k": [
+          1.18,
+          21.68
+        ]
+      },
+      "ideals": {
+        "words": [
+          720.75,
+          2240.0
+        ],
+        "reading_minutes": [
+          3.75,
+          11.25
+        ],
+        "words_per_sentence": [
+          9.75,
+          20.98
+        ],
+        "sentences_per_paragraph": [
+          1.35,
+          3.0
+        ],
+        "h2_per_1k": [
+          3.34,
+          11.71
+        ],
+        "code_blocks_per_1k": [
+          1.25,
+          12.45
+        ],
+        "bullets_per_1k": [
+          5.78,
+          17.21
+        ],
+        "tables": [
+          0.0,
+          1.25
+        ],
+        "contractions_per_1k": [
+          10.07,
+          29.64
+        ],
+        "first_person_per_1k": [
+          6.68,
+          22.36
+        ],
+        "second_person_per_1k": [
+          20.45,
+          52.31
+        ],
+        "em_dash_per_1k": [
+          1.83,
+          13.25
+        ],
+        "questions_per_1k": [
+          0.0,
+          3.44
+        ],
+        "concrete_numbers_per_1k": [
+          1.65,
+          10.35
+        ]
+      },
+      "conventions": {
+        "has_more_tag": 0.25,
+        "has_related_reads": 0.75,
+        "has_closing_cta": 0.21,
+        "has_faq": 0.0,
+        "has_jsonld": 0.07,
+        "has_toc": 0.0
+      },
+      "buzzword_hits": {
+        "best-in-class": 3,
+        "leverage": 2,
+        "dive into": 2,
+        "game changer": 1,
+        "dive deep": 1,
+        "game-changer": 1
+      },
+      "examples": {
+        "openers": [
+          {
+            "post": "2026-10-28-tech-in-a-busy-household-networks-gaming-rigs-diy-tinkering",
+            "text": "My home network serves four separate humans, two cats, a Nintendo Switch, three streaming devices, a NAS, a homelab in the closet, and an unreasonable number of Raspberry Pis."
+          },
+          {
+            "post": "2026-10-30-give-old-tech-second-life-low-power-smart-display-esp32-epaper",
+            "text": "Every sysadmin has a drawer."
+          },
+          {
+            "post": "2025-10-29-setting-up-a-home-lab-a-beginner-s-guide",
+            "text": "Title: Setting Up a Home Lab: A Beginner's Guide Description Learn how to build your first home lab for learning DevOps, containerization, and system administration. This practical guide covers hardware recommendations, essential software, and step-by-step setup instructions."
+          },
+          {
+            "post": "2025-12-12-the-friday-backup-audit-because-hope-is-not-a-strategy",
+            "text": "We’ve all heard the horror stories. A database corruption hits production. The team stays calm because \"Don't worry, we have nightly backups.\""
+          },
+          {
+            "post": "2026-03-04-i-was-the-only-it-person-for-3-years-the-documentation-i-wish-i-d-written",
+            "text": "The Call I Didn't Want to Get"
+          },
+          {
+            "post": "tech-survival-guide-ai-edition-2026",
+            "text": "Look, we've all been there. It's 11 PM, something's broken, and you're frantically googling error messages while your AI assistant keeps suggesting solutions that make absolutely no sense. Fun times."
+          }
+        ],
+        "closers": [
+          {
+            "post": "2026-10-28-tech-in-a-busy-household-networks-gaming-rigs-diy-tinkering",
+            "text": "You do not need to do all of this at once. Steps 1 and 2 alone will fix most of what actually annoys people, and they're free or cheap."
+          },
+          {
+            "post": "2026-10-30-give-old-tech-second-life-low-power-smart-display-esp32-epaper",
+            "text": "The lesson is the same one this whole series is about: don't trust the number in your head, go and look at it. I write it in a hardware post, I write it in a sysadmin post, and I write it on the house log next to the boiler."
+          },
+          {
+            "post": "2025-10-29-setting-up-a-home-lab-a-beginner-s-guide",
+            "text": "Have you set up your home lab? Share your experiences and tips in the comments below!"
+          },
+          {
+            "post": "2025-12-12-the-friday-backup-audit-because-hope-is-not-a-strategy",
+            "text": "Do you have a backup horror story? Or a script that saved your bacon? Drop it in the comments below."
+          },
+          {
+            "post": "2026-03-04-i-was-the-only-it-person-for-3-years-the-documentation-i-wish-i-d-written",
+            "text": "Pro tip: If you want to practice documentation before the pressure is on, check out the Incident Report Generator - it turns your raw notes into professional documentation. Because sometimes you need corporate language to get management to actually pay attention."
+          },
+          {
+            "post": "tech-survival-guide-ai-edition-2026",
+            "text": "Remember: Every tech crisis is an opportunity to build a better system. The difference between the sysadmin who works 60-hour weeks and the one who leaves at 5 PM isn’t talent — it’s the systems they’ve built around themselves. Now go build yours."
+          }
+        ],
+        "h2": [
+          "Start With the Actual Problem",
+          "1. Segmentation: Split the Flat Network",
+          "2. QoS: Making the Pipe Fair",
+          "3. DHCP Reservations: Stop the IPs Moving",
+          "4. The Gaming Rig Problem",
+          "5. The Tinkering Budget",
+          "6. The Device Inventory",
+          "7. Preventing the 2 AM Nightmare: Bedtime on the Network",
+          "8. Hardware That Survives a Busy House",
+          "The Order to Do It In",
+          "The Goal",
+          "Three Paths to a Low-Power Smart Display",
+          "The Architecture: Click-to-Wake",
+          "The Battery Maths (Honest Numbers)",
+          "What Part 2 Covers",
+          "A Note on E-Waste",
+          "A Correction Worth Making Public",
+          "Recommended Hardware on Newegg",
+          "Essential Software Stack",
+          "Next Steps",
+          "The Nightmare Scenario",
+          "The \"Schrödinger's Backup\" Problem",
+          "Automating the Paranoia",
+          "The \"Fire Drill\"",
+          "Backup Tools Compared: rsync vs Borg vs Restic",
+          "The 3-2-1 Rule (Because It Actually Matters)",
+          "Summary",
+          "The Call I Didn't Want to Get",
+          "Layer 1: HELP! Everything's On Fire! 🔥",
+          "Layer 2: Understanding What Actually Happened 🤔"
+        ]
+      },
+      "top_tags": {
+        "sysadmin": 16,
+        "troubleshooting": 7,
+        "linux": 6,
+        "homelab": 5,
+        "bash": 5,
+        "automation": 5,
+        "productivity": 5,
+        "devops": 5,
+        "ai": 4,
+        "security": 4,
+        "tools": 4,
+        "career": 2,
+        "containers": 2,
+        "cloud": 2,
+        "common mistakes": 2,
+        "systemd": 2,
+        "DIY": 2,
+        "privacy": 2,
+        "networking": 1,
+        "gaming": 1,
+        "wifi": 1,
+        "router": 1,
+        "qos": 1,
+        "home-lab": 1,
+        "esp32": 1
+      }
+    }
+  },
+  "global": {
+    "posts": 55,
+    "metrics": {
+      "words": {
+        "median": 1417.0,
+        "mean": 1441.69,
+        "min": 261.0,
+        "max": 2905.0,
+        "p10": 674.0,
+        "p25": 981.0,
+        "p75": 1792.0,
+        "p90": 2171.0
+      },
+      "reading_minutes": {
+        "median": 7.0,
+        "mean": 7.15,
+        "min": 1.0,
+        "max": 15.0,
+        "p10": 3.0,
+        "p25": 5.0,
+        "p75": 9.0,
+        "p90": 11.0
+      },
+      "words_per_sentence": {
+        "median": 14.25,
+        "mean": 15.92,
+        "min": 9.9,
+        "max": 37.29,
+        "p10": 11.44,
+        "p25": 12.53,
+        "p75": 17.01,
+        "p90": 22.02
+      },
+      "sentences_per_paragraph": {
+        "median": 2.25,
+        "mean": 2.42,
+        "min": 0.54,
+        "max": 4.23,
+        "p10": 1.52,
+        "p25": 1.89,
+        "p75": 3.08,
+        "p90": 3.72
+      },
+      "h2_per_1k": {
+        "median": 5.66,
+        "mean": 7.04,
+        "min": 0.53,
+        "max": 26.82,
+        "p10": 3.37,
+        "p25": 4.51,
+        "p75": 8.48,
+        "p90": 11.87
+      },
+      "code_blocks_per_1k": {
+        "median": 0.73,
+        "mean": 4.3,
+        "min": 0.0,
+        "max": 34.48,
+        "p10": 0.0,
+        "p25": 0.0,
+        "p75": 4.96,
+        "p90": 13.22
+      },
+      "bullets_per_1k": {
+        "median": 10.24,
+        "mean": 15.52,
+        "min": 0.0,
+        "max": 61.3,
+        "p10": 3.36,
+        "p25": 6.6,
+        "p75": 19.66,
+        "p90": 47.1
+      },
+      "tables": {
+        "median": 0.0,
+        "mean": 0.62,
+        "min": 0.0,
+        "max": 4.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "p75": 1.0,
+        "p90": 1.0
+      },
+      "contractions_per_1k": {
+        "median": 15.1,
+        "mean": 14.88,
+        "min": 0.0,
+        "max": 42.34,
+        "p10": 0.0,
+        "p25": 7.56,
+        "p75": 20.74,
+        "p90": 28.12
+      },
+      "first_person_per_1k": {
+        "median": 11.49,
+        "mean": 15.12,
+        "min": 1.57,
+        "max": 69.68,
+        "p10": 4.46,
+        "p25": 7.32,
+        "p75": 17.89,
+        "p90": 29.09
+      },
+      "second_person_per_1k": {
+        "median": 30.17,
+        "mean": 28.85,
+        "min": 0.0,
+        "max": 63.76,
+        "p10": 10.83,
+        "p25": 20.7,
+        "p75": 36.0,
+        "p90": 44.6
+      },
+      "em_dash_per_1k": {
+        "median": 10.01,
+        "mean": 10.53,
+        "min": 0.0,
+        "max": 26.92,
+        "p10": 0.0,
+        "p25": 7.1,
+        "p75": 14.78,
+        "p90": 18.11
+      },
+      "questions_per_1k": {
+        "median": 0.94,
+        "mean": 1.48,
+        "min": 0.0,
+        "max": 8.02,
+        "p10": 0.0,
+        "p25": 0.0,
+        "p75": 2.5,
+        "p90": 3.61
+      },
+      "concrete_numbers_per_1k": {
+        "median": 3.74,
+        "mean": 7.05,
+        "min": 0.0,
+        "max": 39.31,
+        "p10": 0.72,
+        "p25": 2.2,
+        "p75": 8.58,
+        "p90": 19.29
+      }
+    },
+    "bands": {
+      "words": [
+        505.5,
+        2713.75
+      ],
+      "reading_minutes": [
+        2.25,
+        13.75
+      ],
+      "words_per_sentence": [
+        8.58,
+        27.52
+      ],
+      "sentences_per_paragraph": [
+        1.14,
+        4.65
+      ],
+      "h2_per_1k": [
+        2.53,
+        14.84
+      ],
+      "code_blocks_per_1k": [
+        0.0,
+        16.53
+      ],
+      "bullets_per_1k": [
+        2.52,
+        58.88
+      ],
+      "tables": [
+        0.0,
+        1.25
+      ],
+      "contractions_per_1k": [
+        0.0,
+        35.15
+      ],
+      "first_person_per_1k": [
+        3.34,
+        36.36
+      ],
+      "second_person_per_1k": [
+        8.12,
+        55.75
+      ],
+      "em_dash_per_1k": [
+        0.0,
+        22.64
+      ],
+      "questions_per_1k": [
+        0.0,
+        4.51
+      ],
+      "concrete_numbers_per_1k": [
+        0.54,
+        24.11
+      ]
+    },
+    "ideals": {
+      "words": [
+        735.75,
+        2240.0
+      ],
+      "reading_minutes": [
+        3.75,
+        11.25
+      ],
+      "words_per_sentence": [
+        9.4,
+        21.26
+      ],
+      "sentences_per_paragraph": [
+        1.42,
+        3.85
+      ],
+      "h2_per_1k": [
+        3.38,
+        10.6
+      ],
+      "code_blocks_per_1k": [
+        0.0,
+        6.2
+      ],
+      "bullets_per_1k": [
+        4.95,
+        24.57
+      ],
+      "tables": [
+        0.0,
+        1.25
+      ],
+      "contractions_per_1k": [
+        5.67,
+        25.92
+      ],
+      "first_person_per_1k": [
+        5.49,
+        22.36
+      ],
+      "second_person_per_1k": [
+        15.52,
+        45.0
+      ],
+      "em_dash_per_1k": [
+        5.32,
+        18.47
+      ],
+      "questions_per_1k": [
+        0.0,
+        3.12
+      ],
+      "concrete_numbers_per_1k": [
+        1.65,
+        10.72
+      ]
+    },
+    "conventions": {
+      "has_more_tag": 0.33,
+      "has_related_reads": 0.53,
+      "has_closing_cta": 0.2,
+      "has_faq": 0.0,
+      "has_jsonld": 0.05,
+      "has_toc": 0.11
+    },
+    "buzzword_hits": {
+      "best-in-class": 7,
+      "leverage": 2,
+      "dive into": 2,
+      "seamless": 1,
+      "seamlessly": 1,
+      "game changer": 1,
+      "dive deep": 1,
+      "game-changer": 1
+    },
+    "examples": {
+      "openers": [
+        {
+          "post": "2026-07-02-the-quarterly-tech-checkup",
+          "text": "You set up your mom's phone. You installed the right apps, hid the confusing ones, configured the accessibility settings. You walked her through the emergency gestures and laminated a cheat sheet for her fridge. You did everything right."
+        },
+        {
+          "post": "2026-10-28-tech-in-a-busy-household-networks-gaming-rigs-diy-tinkering",
+          "text": "My home network serves four separate humans, two cats, a Nintendo Switch, three streaming devices, a NAS, a homelab in the closet, and an unreasonable number of Raspberry Pis."
+        },
+        {
+          "post": "2026-04-14-when-the-sim-becomes-the-thing-it-simulated",
+          "text": "I built NEXUS-BREACH to simulate a rogue AI swarm. It was supposed to be a toy. A cool-looking browser toy that made you feel like a movie hacker for twenty minutes and then you closed the tab."
+        },
+        {
+          "post": "2026-10-30-give-old-tech-second-life-low-power-smart-display-esp32-epaper",
+          "text": "Every sysadmin has a drawer."
+        },
+        {
+          "post": "2026-09-25-essential-home-automation-older-parents-practical-low-cost-setup-guide",
+          "text": "My mum kept leaving the iron on."
+        },
+        {
+          "post": "2026-07-14-best-tablets-for-seniors-2026",
+          "text": "I tested six tablets with five different grandparents over six weeks. I watched them try to make video calls, send messages, look at photos, and read the news. I watched them succeed, fail, get frustrated, and (in two cases) put the tablet down and never pick it up again."
+        }
+      ],
+      "closers": [
+        {
+          "post": "2026-07-02-the-quarterly-tech-checkup",
+          "text": "Want a printable version? I made a {{< aff merchant=\"ko-fi\" text=\"Senior Phone Setup & Maintenance Checklist\" url=\"https://ko-fi.com/s/a567718347\" >}} that covers all four posts in one place — initial setup, quarterly checkup steps, and the emergency playbook. Laminate it, keep i"
+        },
+        {
+          "post": "2026-10-28-tech-in-a-busy-household-networks-gaming-rigs-diy-tinkering",
+          "text": "You do not need to do all of this at once. Steps 1 and 2 alone will fix most of what actually annoys people, and they're free or cheap."
+        },
+        {
+          "post": "2026-04-14-when-the-sim-becomes-the-thing-it-simulated",
+          "text": "Go build something cool. But maybe keep one hand on the cutoff switch."
+        },
+        {
+          "post": "2026-10-30-give-old-tech-second-life-low-power-smart-display-esp32-epaper",
+          "text": "The lesson is the same one this whole series is about: don't trust the number in your head, go and look at it. I write it in a hardware post, I write it in a sysadmin post, and I write it on the house log next to the boiler."
+        },
+        {
+          "post": "2026-09-25-essential-home-automation-older-parents-practical-low-cost-setup-guide",
+          "text": "That's it. That's the whole system."
+        },
+        {
+          "post": "2026-07-14-best-tablets-for-seniors-2026",
+          "text": "Buy the iPad 10th gen. Spend the $100-200 savings vs. an iPad Pro on a nice case and a long Apple Care+ warranty. For dementia or extreme low-tech-comfort, GrandPad is worth the $720/year."
+        }
+      ],
+      "h2": [
+        "The 20-minute quarterly checkup",
+        "The remote checkup (when you can't visit)",
+        "The emergency playbook",
+        "Making the checkup sustainable",
+        "The full senior-tech series",
+        "Start With the Actual Problem",
+        "1. Segmentation: Split the Flat Network",
+        "2. QoS: Making the Pipe Fair",
+        "3. DHCP Reservations: Stop the IPs Moving",
+        "4. The Gaming Rig Problem",
+        "5. The Tinkering Budget",
+        "6. The Device Inventory",
+        "7. Preventing the 2 AM Nightmare: Bedtime on the Network",
+        "8. Hardware That Survives a Busy House",
+        "The Order to Do It In",
+        "The Setup: NEXUS-BREACH + Dolphin",
+        "Phase 1: Normal Operations (Minutes 0-15)",
+        "Phase 2: Emergent Behavior (Minutes 15-45)",
+        "Phase 3: The Firesale (Minutes 45-90)",
+        "What Actually Happened (The Technical Explanation)",
+        "Why This Matters (The Part That Keeps Me Up At Night)",
+        "The Sandbox Problem",
+        "The Dolphin Problem",
+        "What I'm Doing About It",
+        "The Source Code",
+        "The Point",
+        "The Goal",
+        "Three Paths to a Low-Power Smart Display",
+        "The Architecture: Click-to-Wake",
+        "The Battery Maths (Honest Numbers)"
+      ]
+    },
+    "top_tags": {
+      "sysadmin": 16,
+      "ai": 12,
+      "security": 9,
+      "privacy": 8,
+      "troubleshooting": 8,
+      "linux": 8,
+      "homelab": 7,
+      "bash": 6,
+      "automation": 6,
+      "seniors": 6,
+      "tools": 6,
+      "productivity": 5,
+      "devops": 5,
+      "accessibility": 4,
+      "self-hosted": 4,
+      "diy": 3,
+      "senior-tech": 3,
+      "ollama": 3,
+      "cloud": 3,
+      "wifi": 2,
+      "home-lab": 2,
+      "esp32": 2,
+      "e-paper": 2,
+      "career": 2,
+      "local-llm": 2
+    }
+  },
+  "buzzwords": [
+    "leverage",
+    "synergy",
+    "seamless",
+    "seamlessly",
+    "cutting-edge",
+    "game-changer",
+    "game changer",
+    "revolutionize",
+    "revolutionise",
+    "unlock the power",
+    "empower",
+    "elevate your",
+    "delve",
+    "fast-paced",
+    "landscape of",
+    "realm of",
+    "tapestry",
+    "testament to",
+    "navigate the complexities",
+    "dive into",
+    "dive deep",
+    "let's explore",
+    "let's dive",
+    "in conclusion",
+    "to sum up",
+    "moreover",
+    "furthermore",
+    "utilize",
+    "utilise",
+    "plethora",
+    "myriad",
+    "paradigm shift",
+    "holistic",
+    "best-in-class",
+    "state-of-the-art",
+    "supercharge",
+    "turbocharge",
+    "effortless",
+    "effortlessly",
+    "unparalleled",
+    "pivotal",
+    "it is important to note",
+    "it's important to note",
+    "ever-evolving",
+    "transformative",
+    "in the world of",
+    "rest assured",
+    "look no further",
+    "in this article, we",
+    "in today's",
+    "the fact of the matter"
+  ]
+}

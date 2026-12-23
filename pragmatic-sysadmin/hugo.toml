@@ -1,0 +1,190 @@
+baseURL = "https://pragmaticsysadmin.help/"
+canonifyURLs = true
+title = "Pragmatic Tech"
+theme = "PaperMod"
+
+# Tool metadata lives in catalog/ (the repo's single-source-of-truth directory,
+# alongside products.yaml and topics.yaml), so point Hugo's data dir at it.
+# This exposes catalog/tools.yaml as `site.Data.tools` for
+# layouts/sitemap.xml and layouts/partials/related-tools.html.
+dataDir = "catalog"
+
+defaultContentLanguage = "en"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[author]
+  name = "Pragmatic Sysadmin"
+
+[pagination]
+  pagerSize = 10
+enableRobotsTXT = true
+
+# Sitemap priorities — tells search engines which pages matter most
+[sitemap]
+  changefreq = "weekly"
+  priority = 0.5
+  filename = "sitemap.xml"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
+# Language settings
+[languages]
+  [languages.en]
+    languageName = "English"
+    label = "en"
+    weight = 1
+    title = "Pragmatic Tech"
+
+  [languages.fi]
+    languageName = "Suomi"
+    label = "fi"
+    weight = 2
+    title = "Pragmatic Tech"
+
+  [languages.es]
+    languageName = "Español"
+    label = "es"
+    weight = 3
+    title = "Pragmatic Tech"
+
+  [languages.zh]
+    languageName = "中文"
+    label = "zh"
+    weight = 4
+    title = "Pragmatic Tech"
+
+  [languages.ja]
+    languageName = "日本語"
+    label = "ja"
+    weight = 5
+    title = "Pragmatic Tech"
+
+  [languages.de]
+    languageName = "Deutsch"
+    label = "de"
+    weight = 6
+    title = "Pragmatic Tech"
+
+[params]
+  description = "Practical sysadmin guides, senior tech help for aging parents, and kids' learning games — without the buzzwords. By Jonne, a Finnish sysadmin."
+  defaultTheme = "auto"
+  ShowReadingTime = true
+  ShowPostNavLinks = true
+  ShowShareButtons = true
+  ShowBreadCrumbs = true
+  # homeInfoParams removed — redundant with the custom homepage
+  # (content/_index.md already has the hero). See layouts/_default/home.html
+  # Author information — kept as 'Pragmatic Sysadmin' because that's
+  # accurate for the author (Jonne is a sysadmin). The site brand is
+  # 'Pragmatic Tech' but the author identity stays the same.
+  author = "Pragmatic Sysadmin"
+  
+  # Fuse.js search options (used by PaperMod's fastsearch.js on /search/).
+  # PaperMod reads these keys in lowercase because Hugo lowercases param keys.
+  # `ignorelocation = true` searches the whole field (PaperMod's default), which
+  # matters here because the index stores full post bodies in `content`.
+  [params.fuseOpts]
+    iscasesensitive = false
+    shouldsort = true
+    minmatchcharlength = 2
+    threshold = 0.4
+    ignorelocation = true
+    keys = ["title", "permalink", "summary", "content"]
+
+  # SEO & Social
+  # NOTE: site-wide OG image is set in layouts/partials/extend_head.html
+  # so per-post OG images take precedence. Do NOT set `images` here or
+  # PaperMod's opengraph partial will emit a duplicate og:image tag.
+  keywords = ["sysadmin", "devops", "kubernetes", "home lab", "zero trust", "automation", "system administration", "cloud computing", "senior tech", "family tech"]
+  
+  # OpenGraph/Twitter Cards
+  twitterCards = true
+  openGraph = true
+  
+  # Navigation
+  [[params.socialIcons]]
+    name = "rss"
+    url = "index.xml"
+
+[[menu.main]]
+  identifier = "home"
+  name = "Home"
+  url = "/"
+  weight = 10
+
+[[menu.main]]
+  identifier = "search"
+  name = "Search"
+  url = "/search/"
+  weight = 11
+
+[[menu.main]]
+  identifier = "senior-tech"
+  name = "Senior Tech"
+  url = "/senior-tech/"
+  weight = 12
+
+[[menu.main]]
+  identifier = "sysadmin"
+  name = "Sysadmin Guides"
+  url = "/sysadmin/"
+  weight = 14
+
+[[menu.main]]
+  identifier = "meta"
+  name = "Meta"
+  url = "/meta/"
+  weight = 16
+
+[[menu.main]]
+  identifier = "about"
+  name = "About"
+  url = "/about/"
+  weight = 20
+
+[[menu.main]]
+  identifier = "newsletter"
+  name = "Newsletter"
+  url = "/newsletter/"
+  weight = 30
+
+[[menu.main]]
+  identifier = "archive"
+  name = "Archive"
+  url = "/newsletter/archive/"
+  weight = 31
+
+[[menu.main]]
+  identifier = "tools"
+  name = "Tools"
+  url = "/tools/"
+  weight = 40
+
+[[menu.main]]
+  identifier = "games"
+  name = "Games"
+  url = "/games/"
+  weight = 41
+
+[[menu.main]]
+  identifier = "shop"
+  name = "Shop"
+  url = "/shop/"
+  weight = 45
+
+[[menu.main]]
+  identifier = "resources"
+  name = "Resources"
+  url = "/resources/"
+  weight = 47
+
+[[menu.main]]
+  identifier = "kids"
+  name = "Kids"
+  url = "/kids/"
+  weight = 50

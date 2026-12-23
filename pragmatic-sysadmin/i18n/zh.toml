@@ -1,0 +1,36 @@
+# Chinese translations (i18n/zh.toml)
+[related_reads]
+  other = "相关阅读"
+
+[read_more]
+  other = "阅读更多"
+
+[minutes_read]
+  other = "分钟阅读"
+
+[about]
+  other = "关于"
+
+[search]
+  other = "搜索"
+
+[archive]
+  other = "归档"
+
+[tools]
+  other = "工具"
+
+[shop]
+  other = "商店"
+
+[resources]
+  other = "资源"
+
+[kids]
+  other = "儿童"
+
+[newsletter]
+  other = "通讯"
+
+[affiliate_disclosure]
+  other = "以上某些链接是联盟链接。如果您通过它们购买，我会获得小额佣金，对您没有额外费用。我只链接到我实际使用的服务。"

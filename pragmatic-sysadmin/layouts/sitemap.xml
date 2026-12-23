@@ -1,0 +1,55 @@
+{{/* Custom sitemap template — excludes /tags/ and /categories/ pages.
+     These pages are noindex,follow (correctly), but leaving them in the
+     sitemap wastes Google's crawl budget. 116 tag pages + 23 category
+     pages = 139 URLs Google has to crawl but won't index. Excluding
+     them keeps the sitemap focused on indexable content.
+
+     /search/ is filtered for the same reason: it is noindex,follow and
+     renders its results client-side from index.json. */}}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  {{- range .Data.Pages -}}
+  {{- if and (ne .Section "tags") (ne .Section "categories") (ne .Layout "search") -}}
+  <url>
+    <loc>{{ .Permalink }}</loc>
+    {{- if not .Lastmod.IsZero }}
+    <lastmod>{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" }}</lastmod>
+    {{- end }}
+  </url>
+  {{- end -}}
+  {{- end -}}
+  {{/* The 12 interactive tools in static/tools/*.html are copied verbatim by
+       Hugo, so they are not Hugo pages and never appear via .Data.Pages —
+       which left every tool page out of the sitemap entirely. They are listed
+       here from catalog/tools.yaml (the single source of truth shared with
+       layouts/partials/related-tools.html and scripts/inject-tool-cta.py).
+
+       No <lastmod> is emitted: Hugo cannot stat static files, and a wrong or
+       missing lastmod is worse than none. */}}
+  {{- range site.Data.tools.tools }}
+  <url>
+    <loc>{{ .path | absURL }}</loc>
+  </url>
+  {{- end }}
+  {{/* Pages that Hugo's page collection cannot see. Some carry
+       "build: list: false" -- rendered, but kept out of .Data.Pages, which
+       is what this template ranges over. Others are static files that are
+       not Hugo pages at all: /buddy/ among them. The homepage was in here
+       too, and had never been in the sitemap.
+
+       The list lives in catalog/sitemap-extra.yaml, so there is exactly
+       one place to keep it, and scripts/check-sitemap-coverage.py checks
+       the result. */}}
+  {{- $extra := index site.Data "sitemap-extra" }}
+  {{- range $extra.pages }}
+  <url>
+    <loc>{{ .path | absURL }}</loc>
+    {{- with .changefreq }}
+    <changefreq>{{ . }}</changefreq>
+    {{- end }}
+    {{- with .priority }}
+    <priority>{{ . }}</priority>
+    {{- end }}
+  </url>
+  {{- end }}
+</urlset>

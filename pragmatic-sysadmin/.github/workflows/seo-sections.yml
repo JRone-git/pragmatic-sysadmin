@@ -1,0 +1,33 @@
+name: SEO section coverage
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-seo-sections:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Run SEO section coverage audit
+        # Fails the build when a content section (e.g. content/games/) is
+        # added but forgotten from the SEO slices in extend_head.html and
+        # latest-posts.html. Without this, new sections get no per-post
+        # Open Graph image, no BlogPosting JSON-LD, no reading-progress bar,
+        # and no homepage "Latest" listing — silently hurting organic traffic.
+        run: python scripts/check-seo-sections.py

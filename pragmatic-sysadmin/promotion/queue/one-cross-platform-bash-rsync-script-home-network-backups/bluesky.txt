@@ -1,0 +1,5 @@
+Automate home network backups across Linux, macOS, and Windows/WSL with a single OS-aware Bash and rsync script—complete with…
+
+https://pragmaticsysadmin.help/sysadmin/2026-12-17-one-cross-platform-bash-rsync-script-home-network-backups/
+
+#rsync #bash #backups

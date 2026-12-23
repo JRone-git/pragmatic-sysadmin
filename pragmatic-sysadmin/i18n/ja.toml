@@ -1,0 +1,36 @@
+# Japanese translations (i18n/ja.toml)
+[related_reads]
+  other = "関連記事"
+
+[read_more]
+  other = "続きを読む"
+
+[minutes_read]
+  other = "分で読めます"
+
+[about]
+  other = "概要"
+
+[search]
+  other = "検索"
+
+[archive]
+  other = "アーカイブ"
+
+[tools]
+  other = "ツール"
+
+[shop]
+  other = "ショップ"
+
+[resources]
+  other = "リソース"
+
+[kids]
+  other = "子供向け"
+
+[newsletter]
+  other = "ニュースレター"
+
+[affiliate_disclosure]
+  other = "上記のリンクの一部はアフィリエイトリンクです。それらを通じて購入すると、追加料金なしで小額の手数料をいただきます。実際に使用しているサービスのみリンクしています。"

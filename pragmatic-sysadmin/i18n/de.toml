@@ -1,0 +1,36 @@
+# German translations (i18n/de.toml)
+[related_reads]
+  other = "Weiterführende Lektüre"
+
+[read_more]
+  other = "Weiterlesen"
+
+[minutes_read]
+  other = "Minuten Lesezeit"
+
+[about]
+  other = "Über uns"
+
+[search]
+  other = "Suchen"
+
+[archive]
+  other = "Archiv"
+
+[tools]
+  other = "Werkzeuge"
+
+[shop]
+  other = "Shop"
+
+[resources]
+  other = "Ressourcen"
+
+[kids]
+  other = "Kinder"
+
+[newsletter]
+  other = "Newsletter"
+
+[affiliate_disclosure]
+  other = "Einige der oben genannten Links sind Affiliate-Links. Ich erhalte eine kleine Provision, wenn Sie darüber einkaufen – ohne zusätzliche Kosten für Sie. Ich verlinke nur Dienste, die ich selbst nutze."

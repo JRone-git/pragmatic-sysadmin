@@ -1,0 +1,36 @@
+# Spanish translations (i18n/es.toml)
+[related_reads]
+  other = "Lecturas relacionadas"
+
+[read_more]
+  other = "Leer más"
+
+[minutes_read]
+  other = "minutos de lectura"
+
+[about]
+  other = "Acerca de"
+
+[search]
+  other = "Buscar"
+
+[archive]
+  other = "Archivo"
+
+[tools]
+  other = "Herramientas"
+
+[shop]
+  other = "Tienda"
+
+[resources]
+  other = "Recursos"
+
+[kids]
+  other = "Niños"
+
+[newsletter]
+  other = "Boletín"
+
+[affiliate_disclosure]
+  other = "Algunos de los enlaces anteriores son enlaces de afiliado. Gano una pequeña comisión si compras a través de ellos, sin costo adicional para ti. Solo enlazo a servicios que realmente uso."
