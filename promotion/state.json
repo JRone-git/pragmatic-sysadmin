@@ -1,6 +1,6 @@
 {
   "last_posted": {
-    "bluesky": "2026-12-21T17:59:58+00:00",
+    "bluesky": "2026-12-25T00:33:02+00:00",
     "devto": "2026-11-14T15:15:12+00:00",
     "mastodon": "2026-12-16T19:15:51+00:00"
   },
@@ -724,8 +724,9 @@
     "i-was-the-only-it-person-for-3-years-the-documentation-i-wish-i-d-written": {
       "channels": {
         "bluesky": {
-          "at": "2026-10-05T10:25:08+00:00",
-          "status": "seeded"
+          "at": "2026-12-25T00:33:02+00:00",
+          "ref": "at://did:plc:v4dlyf3ushulmfjn2ja2owpz/app.bsky.feed.post/3n5hdvrggws2s",
+          "status": "posted"
         },
         "devto": {
           "at": "2026-11-14T15:15:12+00:00",
