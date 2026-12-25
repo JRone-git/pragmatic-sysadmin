@@ -39,6 +39,17 @@ SITE_URL = "https://pragmaticsysadmin.help/"
 SITEMAP_URL = "https://pragmaticsysadmin.help/sitemap.xml"
 SCOPE = "https://www.googleapis.com/auth/webmasters"
 
+# Per-API-call timeout (seconds). Google's URL Inspection API can be slow;
+# 10 s is enough for a healthy response and keeps the step from hanging.
+API_TIMEOUT = 10
+
+# Max URLs to inspect per run. Inspecting all 60+ queued URLs every deploy
+# blows the GitHub Actions step budget. Inspect a rotating subset instead.
+MAX_INSPECT_PER_RUN = 5
+
+# Overall deadline for the URL-inspection loop (seconds).
+INSPECT_DEADLINE = 120
+
 
 def b64url(data: bytes) -> str:
     return base64.urlsafe_b64encode(data).rstrip(b"=").decode()
@@ -91,7 +102,7 @@ def access_token(sa: dict) -> str:
         method="POST",
     )
     try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
+        with urllib.request.urlopen(req, timeout=API_TIMEOUT) as resp:
             data = json.loads(resp.read())
     except (urllib.error.URLError, TimeoutError, socket.timeout, OSError) as e:
         raise RuntimeError(f"token request failed: {e}") from e
@@ -106,7 +117,7 @@ def api(method: str, url: str, token: str, payload: dict | None = None):
         headers["Content-Type"] = "application/json"
     req = urllib.request.Request(url, data=body, headers=headers, method=method)
     try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
+        with urllib.request.urlopen(req, timeout=API_TIMEOUT) as resp:
             raw = resp.read()
             return resp.status, json.loads(raw) if raw else {}
     except urllib.error.HTTPError as e:
@@ -151,7 +162,18 @@ def queued_urls() -> list[str]:
 def inspect_urls(token: str, urls: list[str]) -> bool:
     ok = True
     url = "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect"
-    for target in urls:
+
+    # Inspect only a bounded subset per run so the step stays within its
+    # time budget. The queue rotates, so every URL gets inspected eventually.
+    urls = urls[:MAX_INSPECT_PER_RUN]
+
+    started = time.time()
+    for i, target in enumerate(urls):
+        if time.time() - started > INSPECT_DEADLINE:
+            remaining = len(urls) - i
+            print(f"  ...stopping after {INSPECT_DEADLINE}s deadline; "
+                  f"{remaining} URL(s) deferred to next run.")
+            break
         status, body = api("POST", url, token, {
             "inspectionUrl": target,
             "siteUrl": SITE_URL,
@@ -182,10 +204,11 @@ def main() -> int:
         return 1
 
     ok = submit_sitemap(token)
-    urls = queued_urls()
-    if urls:
-        print(f"Inspecting {len(urls)} queued URL(s)…")
-        ok = inspect_urls(token, urls) and ok
+    all_urls = queued_urls()
+    if all_urls:
+        to_inspect = all_urls[:MAX_INSPECT_PER_RUN]
+        print(f"Inspecting {len(to_inspect)}/{len(all_urls)} queued URL(s)…")
+        ok = inspect_urls(token, to_inspect) and ok
     else:
         print("No queued URLs to inspect.")
     return 0 if ok else 1
