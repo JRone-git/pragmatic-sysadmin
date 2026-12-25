@@ -53,9 +53,34 @@ def site_root_path(url: str) -> str:
 
 
 def read_sitemap_urls() -> set[str]:
+    """Read all <loc> URLs from sitemap.xml, following sitemap indexes.
+
+    Handles both flat sitemaps (<urlset>) and sitemap indexes
+    (<sitemapindex>) -- for indexes, recursively reads each referenced
+    sitemap file relative to PUBLIC.
+    """
     if not SITEMAP.exists():
         return set()
+
     text = SITEMAP.read_text(encoding="utf-8")
+
+    # Detect sitemap index: root element is <sitemapindex>
+    if "<sitemapindex" in text[:200]:
+        # Sitemap index: read each referenced sitemap
+        index_locs = re.findall(r"<loc>([^<]+)</loc>", text)
+        all_urls: set[str] = set()
+        for loc in index_locs:
+            if loc.startswith(BASE):
+                rest = loc[len(BASE):]
+                sitemap_file = PUBLIC / rest
+                if sitemap_file.exists():
+                    sub_text = sitemap_file.read_text(encoding="utf-8")
+                    all_urls |= set(re.findall(r"<loc>([^<]+)</loc>", sub_text))
+            else:
+                all_urls.add(loc)
+        return all_urls
+
+    # Flat sitemap: collect all <loc> URLs
     return set(re.findall(r"<loc>([^<]+)</loc>", text))
 
 

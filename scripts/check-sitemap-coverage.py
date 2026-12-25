@@ -97,15 +97,45 @@ def file_for(url: str) -> str | None:
     return rest
 
 
+def read_sitemap_urls(sitemap_path: Path) -> set[str]:
+    """Read all <loc> URLs from a sitemap file.
+
+    Handles both flat sitemaps (<urlset>) and sitemap indexes
+    (<sitemapindex>) -- for indexes, recursively reads each referenced
+    sitemap file relative to PUBLIC.
+    """
+    if not sitemap_path.exists():
+        return set()
+
+    text = sitemap_path.read_text(encoding="utf-8")
+
+    # Detect sitemap index: root element is <sitemapindex>
+    if "<sitemapindex" in text[:200]:
+        # Sitemap index: read each referenced sitemap
+        index_locs = re.findall(r"<loc>([^<]+)</loc>", text)
+        all_urls: set[str] = set()
+        for loc in index_locs:
+            # Convert sitemap URL to a path under PUBLIC
+            # e.g. https://pragmaticsysadmin.help/en/sitemap.xml -> public/en/sitemap.xml
+            if loc.startswith(BASE):
+                rest = loc[len(BASE):]
+                sitemap_file = PUBLIC / rest
+                all_urls |= read_sitemap_urls(sitemap_file)
+            else:
+                all_urls.add(loc)
+        return all_urls
+
+    # Flat sitemap: collect all <loc> URLs
+    return set(re.findall(r"<loc>([^<]+)</loc>", text))
+
+
 def main() -> int:
     sitemap_path = PUBLIC / "sitemap.xml"
     if not sitemap_path.exists():
         print("FAIL: public/sitemap.xml not found -- build the site first.")
         return 1
 
-    sitemap = sitemap_path.read_text(encoding="utf-8")
-    locs = re.findall(r"<loc>([^<]+)</loc>", sitemap)
-    listed = set(locs)
+    listed = read_sitemap_urls(sitemap_path)
 
     pages = sorted(PUBLIC.rglob("*.html"))
     if not pages:
@@ -160,7 +190,7 @@ def main() -> int:
 
     print("sitemap coverage")
     print("-" * 62)
-    print(f"  sitemap URLs          : {len(locs)}")
+    print(f"  sitemap URLs          : {len(listed)}")
     print(f"  indexable pages       : {len(indexable)}")
     print(f"  noindex (skipped)     : {counts['noindex']}")
     print(f"  alias/duplicate       : {counts['alias']}")
@@ -184,7 +214,7 @@ def main() -> int:
     missing = [(u, p, c) for u, p, c in indexable if u not in listed]
 
     dangling = []
-    for loc in locs:
+    for loc in listed:
         target = file_for(loc)
         if target is None or not (PUBLIC / target).exists():
             dangling.append(loc)
