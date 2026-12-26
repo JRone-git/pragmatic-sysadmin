@@ -1,6 +1,6 @@
 {
   "last_posted": {
-    "bluesky": "2026-12-25T00:33:02+00:00",
+    "bluesky": "2026-12-26T01:21:01+00:00",
     "devto": "2026-11-14T15:15:12+00:00",
     "mastodon": "2026-12-16T19:15:51+00:00"
   },
@@ -1508,6 +1508,20 @@
       "section": "senior-tech",
       "title": "The Quarterly Tech Checkup: What to Do When You Visit Your Aging Parent's Phone",
       "url": "https://pragmaticsysadmin.help/senior-tech/2026-07-02-the-quarterly-tech-checkup/"
+    },
+    "tool-requests-and-utility-tools": {
+      "channels": {
+        "bluesky": {
+          "at": "2026-12-26T01:21:01+00:00",
+          "ref": "at://did:plc:v4dlyf3ushulmfjn2ja2owpz/app.bsky.feed.post/3n5jx2j3bsc2z",
+          "status": "posted"
+        }
+      },
+      "published_at": "2026-12-20T00:00:00+00:00",
+      "queued_at": "2026-12-26T01:21:01+00:00",
+      "section": "posts",
+      "title": "Tool Requests & Utility Posts",
+      "url": "https://pragmaticsysadmin.help/posts/2026-12-20-tool-requests-and-utility-tools/"
     },
     "ultimate-secure-fast-home-network-2025": {
       "channels": {
