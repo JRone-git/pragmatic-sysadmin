@@ -40,6 +40,6 @@ Every post lives in `content/posts/` as a plain Markdown file with frontmatter d
 - New tool requests go through **GitHub Issues** with a dedicated form template (`.github/ISSUE_TEMPLATE/tool-request.yml`).
 - Styling uses PaperMod theme with custom CSS in `assets/css/extended/tool-request.css` so light and dark modes match automatically.
 
-{{ partial "tool-request.html" . }}
+{{< tool-request >}}
 
 [Request a new tool →](https://github.com/JRone-git/pragmatic-sysadmin/issues/new?template=tool-request.yml&title=Tool+request%3A)
