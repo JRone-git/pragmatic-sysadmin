@@ -1,0 +1,33 @@
+name: Tool Request
+description: Submit a request for a new utility tool or post.
+title: "Tool request: "
+labels: ["tool-request"]
+body:
+  - type: textarea
+    id: problem_or_workflow
+    attributes:
+      label: "Problem or workflow you want to solve"
+      description: What everyday annoyance or workflow needs a tool?
+      placeholder: "e.g. I have many IMG_ files from my camera and no easy way to sort duplicates."
+    validations:
+      required: true
+  - type: dropdown
+    id: os_environment
+    attributes:
+      label: "Your OS / environment"
+      description: Where would the tool run?
+      options:
+        - Linux / Bash
+        - Windows / PowerShell
+        - macOS
+        - Python / Cross-platform
+    validations:
+      required: true
+  - type: textarea
+    id: details_input_output
+    attributes:
+      label: "Details / expected input & output (optional)"
+      description: Any specifics — expected input format, desired behavior, constraints.
+      placeholder: "e.g. Input: a folder of photos. Output: sorted by date, duplicates moved to a subfolder."
+    validations:
+      required: false

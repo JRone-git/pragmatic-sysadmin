@@ -1,0 +1,27 @@
+/* Tool Request Button */
+.tool-request-btn {
+  display: inline-block;
+  background-color: var(--primary);
+  color: var(--theme);
+  border: 1px solid var(--border);
+  padding: var(--entry) 1rem;
+  border-radius: var(--radius) var(--radius) var(--radius) var(--radius);
+  font-size: var(--entry);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.tool-request-btn:hover {
+  background-color: var(--secondary);
+  color: var(--primary);
+}
+
+.tool-request-btn:focus {
+  outline: 2px solid var(--primary);
+}
+
+.tool-request-link {
+  display: inline-block;
+  margin-top: 1rem;
+}
