@@ -1180,6 +1180,12 @@ def cmd_auto_post(args) -> int:
                 set_channel(ps, channel, "posted", ref=ref)
                 state["last_posted"][channel] = now().isoformat(timespec="seconds")
             posted += 1
+            if channel == "devto" and not args.dry_run and posted < limit:
+                # dev.to rate-limits article writes well below its published
+                # figure: two in twelve seconds came back 429. Pacing the
+                # batch keeps it inside the limit instead of bouncing off
+                # it and relying on the 40-second retry loop.
+                time.sleep(DEVTO_POST_PAUSE_SECONDS)
         if posted:
             print(f"{channel}: posted {posted}.")
             published_any = True
