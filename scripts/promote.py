@@ -6,8 +6,8 @@ Turns every newly published post into platform-ready promotion:
   generate        Find published posts not yet promoted, write pitch packages
                   to promotion/queue/<slug>/ (HN, Reddit, Bluesky, Mastodon,
                   dev.to cross-post) and register them in promotion/state.json.
-  auto-post       Post queued content to the safe auto channels (Bluesky)
-                  - cadence-enforced, dry-run capable.
+  auto-post       Post queued content to the safe auto channels (Bluesky,
+                  Mastodon, dev.to) - cadence-enforced, dry-run capable.
   issue-body      Print the GitHub issue body (HN/Reddit drafts + prefill
                   links) for one queued post.
   open-issues     Create/update the tracking issue labelled `promotion` for
@@ -20,8 +20,9 @@ Turns every newly published post into platform-ready promotion:
                   doesn't die after week one.
 
 Zero third-party dependencies (repo rule): stdlib only.
-Cadence rule from hacker-news-pitches.md: at most one post per platform per
-48 hours - enforced via promotion/state.json.
+Cadence rule from hacker-news-pitches.md, enforced via promotion/state.json:
+one post per platform per run, at least 24h apart on Bluesky/dev.to and 48h
+on Mastodon.
 """
 
 from __future__ import annotations
@@ -47,7 +48,7 @@ RELEASE_PATH = PROMO_DIR / "release.yaml"
 
 BASE_URL = "https://pragmaticsysadmin.help"
 SECTIONS = ("sysadmin", "senior-tech", "meta", "posts")
-AUTO_CHANNELS = ("bluesky",)
+AUTO_CHANNELS = ("bluesky", "mastodon", "devto")
 CADENCE_HOURS = 48  # default: "once per platform per 48 hours" - see hacker-news-pitches.md
 MAX_PER_RUN = 1  # default: max posts per auto channel per run
 EVERGREEN_MIN_AGE_DAYS = 30
@@ -491,7 +492,10 @@ def post_bluesky(text: str, *, dry_run: bool) -> str:
     handle = os.environ.get("BLUESKY_HANDLE", "")
     app_pw = os.environ.get("BLUESKY_APP_PASSWORD", "")
     if not handle or not app_pw:
-        raise RuntimeError("BLUESKY_HANDLE / BLUESKY_APP_PASSWORD not set")
+        # A missing secret is a setup problem, not a bad post: fail the
+        # channel once with a clear reason instead of marking every
+        # pending post failed one by one.
+        raise ConfigError("BLUESKY_HANDLE / BLUESKY_APP_PASSWORD not set")
 
     status, raw = _req(
         "https://bsky.social/xrpc/com.atproto.server.createSession",
@@ -545,7 +549,9 @@ def post_mastodon(text: str, *, dry_run: bool) -> str:
     instance = os.environ.get("MASTODON_INSTANCE", "mastodon.social").strip("/")
     token = os.environ.get("MASTODON_ACCESS_TOKEN", "")
     if not token:
-        raise RuntimeError("MASTODON_ACCESS_TOKEN not set")
+        # Same rule as Bluesky: a missing secret is a setup problem, so it
+        # must fail the channel cleanly rather than post by post.
+        raise ConfigError("MASTODON_ACCESS_TOKEN not set")
 
     status, raw = _req(
         f"https://{instance}/api/v1/statuses",
@@ -1104,14 +1110,17 @@ def cmd_rebuild(args) -> int:
 def cmd_auto_post(args) -> int:
     """Post queued content to the safe auto channels, cadence-enforced."""
     state = load_state()
-    poster = {"bluesky": post_bluesky}
+    # The social channels take the rendered blurb; dev.to takes the whole
+    # package (front matter, body, canonical URL, tags), so it is dispatched
+    # separately rather than through the poster table.
+    poster = {"bluesky": post_bluesky, "mastodon": post_mastodon}
     exit_code = 0
     force = getattr(args, "force", False)
     release = load_release()
     # A queued package outlives the post it was made for. Ask the post
     # files which of them are still publishable before posting anything.
     publishable = _publishable_slugs()
-    devto_published = 0
+    published_any = False
     for channel in AUTO_CHANNELS:
         if args.channels and channel not in args.channels.split(","):
             continue
@@ -1120,6 +1129,8 @@ def cmd_auto_post(args) -> int:
         # wave through the social channels - those stay on their cadence
         # whatever the file says.
         skip_cadence = force
+        if channel == "devto" and release.get("devto_ignore_cadence"):
+            skip_cadence = True
         if not skip_cadence:
             wait = cadence - hours_since(state, channel)
             if wait > 0:
@@ -1127,13 +1138,30 @@ def cmd_auto_post(args) -> int:
                       "Skipping.")
                 continue
         limit = CHANNEL_MAX_PER_RUN.get(channel, MAX_PER_RUN)
+        if channel == "devto":
+            # A manual dispatch (--batch) or a release ticket can widen the
+            # dev.to batch. The social channels stay at one post per run so
+            # a follower timeline is never dumped, no matter what.
+            limit = getattr(args, "batch", 0) or release.get("devto_batch") or limit
         posted = 0
-        for slug, ps, pkg in _pending_posts(state, channel, publishable):
+        candidates = list(_pending_posts(state, channel, publishable))
+        if not candidates:
+            # A silent step looks like a crash in the logs: a run once
+            # printed nothing between the step banners and finished in
+            # 0.09 seconds. Say what happened instead.
+            print(f"{channel}: nothing to post.")
+            continue
+        for slug, ps, pkg in candidates:
             if posted >= limit:
                 break
-            text = (pkg / f"{channel}.txt").read_text(encoding="utf-8")
             try:
-                ref = poster[channel](text, dry_run=args.dry_run)
+                if channel == "devto":
+                    # Waits out dev.to's 429s instead of marking the post
+                    # failed and abandoning the rest of the batch.
+                    ref = _post_devto_with_retry(pkg, dry_run=args.dry_run)
+                else:
+                    text = (pkg / f"{channel}.txt").read_text(encoding="utf-8")
+                    ref = poster[channel](text, dry_run=args.dry_run)
             except ConfigError as e:
                 # A setup problem will fail every post. Stop rather than
                 # spamming failures, and say what is actually wrong.
@@ -1141,7 +1169,7 @@ def cmd_auto_post(args) -> int:
                 set_channel(ps, channel, "failed", error=str(e))
                 exit_code = 1
                 break
-            except RuntimeError as e:
+            except (RuntimeError, OSError) as e:
                 # One bad article should not cost us the rest of the batch.
                 # Leave it eligible so the next run tries it again.
                 print(f"{channel}/{slug}: FAILED - {e}")
@@ -1152,8 +1180,19 @@ def cmd_auto_post(args) -> int:
                 set_channel(ps, channel, "posted", ref=ref)
                 state["last_posted"][channel] = now().isoformat(timespec="seconds")
             posted += 1
+        if posted:
+            print(f"{channel}: posted {posted}.")
+            published_any = True
     if not args.dry_run:
         save_state(state)
+        # The release ticket is a one-shot: it is spent the moment a run
+        # actually published something, so it cannot repeat on later pushes.
+        if published_any and release:
+            try:
+                RELEASE_PATH.unlink()
+                print("release.yaml: spent, removed.")
+            except FileNotFoundError:
+                pass
     else:
         print("(dry-run: state not saved)")
     return exit_code

@@ -218,8 +218,9 @@ Every new post is automatically pitched to the channels that matter — see
 
 - **`scripts/promote.py generate`** — writes ready-to-submit pitches
   (HN, Reddit, Bluesky, Mastodon, dev.to) into `promotion/queue/<slug>/`
-- **`promote.yml` workflow** — auto-posts to Bluesky/Mastodon/dev.to with a
-  48-hour cadence and opens a `📣 Promote:` tracking issue for HN/Reddit
+- **`promote.yml` workflow** — auto-posts to Bluesky/Mastodon/dev.to (24h
+  cadence on Bluesky and dev.to, 48h on Mastodon; one social post per run)
+  and opens a `📣 Promote:` tracking issue for HN/Reddit
 - **`promote-approve.yml`** — comment `/submit hn` or
   `/submit reddit r/sysadmin` on the issue to publish (API or copy-paste)
 - **`evergreen.yml`** — weekly reshare of an older post so the back
