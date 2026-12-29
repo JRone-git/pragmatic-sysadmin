@@ -1,8 +1,8 @@
 {
   "last_posted": {
     "bluesky": "2026-12-26T01:21:01+00:00",
-    "devto": "2026-11-14T15:15:12+00:00",
-    "mastodon": "2026-12-16T19:15:51+00:00"
+    "devto": "2026-12-29T14:27:09+00:00",
+    "mastodon": "2026-12-29T14:25:07+00:00"
   },
   "posts": {
     "2fa-elderly-parent-email": {
@@ -369,6 +369,11 @@
         "bluesky": {
           "at": "2026-11-22T15:28:42+00:00",
           "ref": "at://did:plc:v4dlyf3ushulmfjn2ja2owpz/app.bsky.feed.post/3n2vwkxt4nu2f",
+          "status": "posted"
+        },
+        "devto": {
+          "at": "2026-12-29T14:27:09+00:00",
+          "ref": "https://dev.to/jronegit/cloud-cost-optimization-how-to-cut-your-aws-and-azure-bill-3od8",
           "status": "posted"
         }
       },
@@ -914,6 +919,11 @@
           "at": "2026-12-18T15:08:53+00:00",
           "ref": "at://did:plc:v4dlyf3ushulmfjn2ja2owpz/app.bsky.feed.post/3n4xbli2yec2a",
           "status": "posted"
+        },
+        "devto": {
+          "at": "2026-12-29T14:25:48+00:00",
+          "ref": "https://dev.to/jronegit/one-cross-platform-bash-rsync-script-for-home-network-backups-4hnh",
+          "status": "posted"
         }
       },
       "published_at": "2026-12-17T00:00:00+00:00",
@@ -1052,6 +1062,11 @@
         "bluesky": {
           "at": "2026-12-20T12:38:44+00:00",
           "ref": "at://did:plc:v4dlyf3ushulmfjn2ja2owpz/app.bsky.feed.post/3n5424tisg42x",
+          "status": "posted"
+        },
+        "devto": {
+          "at": "2026-12-29T14:26:28+00:00",
+          "ref": "https://dev.to/jronegit/practical-security-checklist-before-selling-or-donating-an-old-laptop-or-phone-39p7",
           "status": "posted"
         }
       },
@@ -1515,6 +1530,16 @@
           "at": "2026-12-26T01:21:01+00:00",
           "ref": "at://did:plc:v4dlyf3ushulmfjn2ja2owpz/app.bsky.feed.post/3n5jx2j3bsc2z",
           "status": "posted"
+        },
+        "devto": {
+          "at": "2026-12-29T14:25:07+00:00",
+          "ref": "https://dev.to/jronegit/tool-requests-utility-posts-g8f",
+          "status": "posted"
+        },
+        "mastodon": {
+          "at": "2026-12-29T14:25:07+00:00",
+          "ref": "https://mastodon.social/@JRone/117870055073982683",
+          "status": "posted"
         }
       },
       "published_at": "2026-12-20T00:00:00+00:00",
@@ -1557,6 +1582,11 @@
         "bluesky": {
           "at": "2026-12-21T17:59:58+00:00",
           "ref": "at://did:plc:v4dlyf3ushulmfjn2ja2owpz/app.bsky.feed.post/3n574k5tg2x2u",
+          "status": "posted"
+        },
+        "devto": {
+          "at": "2026-12-29T14:25:47+00:00",
+          "ref": "https://dev.to/jronegit/why-does-plugging-in-a-usb-device-still-feel-like-2005-and-should-i-fix-it-k5l",
           "status": "posted"
         }
       },
