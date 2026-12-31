@@ -209,6 +209,35 @@
       "title": "The Best Free Phone Apps for Seniors in 2026 (Tested by My 78-Year-Old Mom)",
       "url": "https://pragmaticsysadmin.help/senior-tech/2026-06-27-best-free-phone-apps-seniors/"
     },
+    "best-password-manager-seniors-2026": {
+      "channels": {
+        "bluesky": {
+          "at": "2026-12-31T20:15:07+00:00",
+          "status": "seeded"
+        },
+        "devto": {
+          "at": "2026-12-31T20:15:07+00:00",
+          "status": "seeded"
+        },
+        "hn": {
+          "at": "2026-12-31T20:15:07+00:00",
+          "status": "seeded"
+        },
+        "mastodon": {
+          "at": "2026-12-31T20:15:07+00:00",
+          "status": "seeded"
+        },
+        "reddit": {
+          "at": "2026-12-31T20:15:07+00:00",
+          "status": "seeded"
+        }
+      },
+      "published_at": "2026-07-27T10:00:00+00:00",
+      "queued_at": "2026-12-31T20:15:07+00:00",
+      "section": "senior-tech",
+      "title": "Best Password Manager for Seniors in 2026 (Tested by Real Grandparents)",
+      "url": "https://pragmaticsysadmin.help/senior-tech/2026-07-27-best-password-manager-seniors-2026/"
+    },
     "best-phones-for-seniors-2026": {
       "channels": {
         "bluesky": {

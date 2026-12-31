@@ -3,7 +3,7 @@
 **Subreddit:** r/eldercare
 
 **Title:**
-> Best Phones for Seniors in 2026 (Tested by Real Grandparents)
+> Best Cell Phones for Seniors 2026 (Tested by Real Grandparents)
 
 **Body:**
 

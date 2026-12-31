@@ -1,5 +1,5 @@
 ---
-title: "Best Phones for Seniors in 2026 (Tested by Real Grandparents)"
+title: "Best Cell Phones for Seniors 2026 (Tested by Real Grandparents)"
 canonical_url: https://pragmaticsysadmin.help/senior-tech/2026-07-01-best-phones-for-seniors-2026/
 tags: bestphonesforseniors, phonesforelderly, seniorphone, livelyphone
 ---

@@ -1,5 +1,5 @@
 ---
-title: "Essential Home Automation for Older Parents: A Practical, Low-Cost Setup Guide"
+title: "Home Automation for Grandparents: Simple Setup Guide (2026)"
 canonical_url: https://pragmaticsysadmin.help/senior-tech/essential-home-automation-older-parents-practical-setup-guide/
 tags: homeautomation, seniortech, smarthome, budgetsetup
 ---

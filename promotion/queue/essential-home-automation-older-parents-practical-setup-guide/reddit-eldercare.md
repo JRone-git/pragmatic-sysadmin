@@ -3,11 +3,11 @@
 **Subreddit:** r/eldercare
 
 **Title:**
-> Essential Home Automation for Older Parents: A Practical, Low-Cost Setup Guide
+> Home Automation for Grandparents: Simple Setup Guide (2026)
 
 **Body:**
 
-A practical guide to setting up safe, affordable home automation for aging parents on a budget. Smart plugs from €5, DIY motion sensors, leak detectors, Zigbee, and Home Assistant — no monthly fees.
+Set up home automation for grandparents in one afternoon. Smart plugs from €5, motion sensors, leak detectors, Zigbee, and Home Assistant — no monthly fees, no subscriptions. Step-by-step for non-technical users.
 
 Full write-up (no paywall, no tracking): https://pragmaticsysadmin.help/senior-tech/essential-home-automation-older-parents-practical-setup-guide/
 
