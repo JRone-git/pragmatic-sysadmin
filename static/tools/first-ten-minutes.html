@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Server: First 10 Minutes — Interactive Checklist</title>
+  <link rel="canonical" href="https://pragmaticsysadmin.help/tools/first-ten-minutes.html">
+  <meta name="description" content="The interactive first-10-minutes checklist for a new Linux server: orient, patch, lock down SSH, firewall, and verify — with copy-paste commands for Debian/Ubuntu and RHEL/Fedora.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pragmatic Sysadmin">
+  <meta property="og:title" content="New Server: First 10 Minutes — Interactive Checklist">
+  <meta property="og:description" content="The interactive first-10-minutes checklist for a new Linux server: orient, patch, lock down SSH, firewall, and verify — with copy-paste commands for Debian/Ubuntu and RHEL/Fedora.">
+  <meta property="og:url" content="https://pragmaticsysadmin.help/tools/first-ten-minutes.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="New Server: First 10 Minutes — Interactive Checklist">
+  <meta name="twitter:description" content="The interactive first-10-minutes checklist for a new Linux server: orient, patch, lock down SSH, firewall, and verify — with copy-paste commands for Debian/Ubuntu and RHEL/Fedora.">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"New Server: First 10 Minutes — Interactive Checklist","url":"https://pragmaticsysadmin.help/tools/first-ten-minutes.html","description":"The interactive first-10-minutes checklist for a new Linux server.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in the browser)","browserRequirements":"Requires JavaScript","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@type":"CollectionPage","name":"Sysadmin Tools","url":"https://pragmaticsysadmin.help/tools/"},"publisher":{"@type":"Organization","name":"Pragmatic Sysadmin","url":"https://pragmaticsysadmin.help/"}}
+  </script>
+  <style>
+    :root { --green:#5a7a5e; --orange:#c97b5e; --ink:#2a2a2a; --muted:#666; --bg:#fafaf6; --line:#d6cfbe; }
+    * { box-sizing: border-box; }
+    body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; margin:0; color:var(--ink); background:#fff; }
+    .wrap { max-width:860px; margin:0 auto; padding:1.5rem 1.25rem 3rem; }
+    h1 { font-size:1.55rem; margin:1.4rem 0 .3rem; }
+    .sub { color:var(--muted); margin:0 0 1.2rem; line-height:1.5; }
+    .sticky { position:sticky; top:0; background:#fff; z-index:50; padding:.7rem 0; border-bottom:1px solid var(--line); margin-bottom:1rem; }
+    .bar { height:10px; background:#e8e4da; border-radius:6px; overflow:hidden; }
+    .bar > div { height:100%; background:var(--green); width:0%; transition:width .25s ease; }
+    .bar-label { font-size:.82rem; color:var(--muted); margin-top:.35rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; }
+    .reset { background:none; border:1px solid var(--line); border-radius:5px; padding:.25rem .6rem; font-size:.78rem; color:var(--muted); cursor:pointer; }
+    .reset:hover { border-color:var(--orange); color:var(--orange); }
+    .distro { display:flex; gap:.4rem; margin:0 0 1rem; }
+    .distro button { flex:0 0 auto; padding:.4rem .9rem; border:1px solid var(--line); background:var(--bg); border-radius:6px; cursor:pointer; font-size:.85rem; font-weight:600; color:var(--muted); }
+    .distro button.active { background:var(--green); border-color:var(--green); color:#fff; }
+  </style>
+  <style>
+    .phase { margin:0 0 1.6rem; }
+    .phase h2 { font-size:1.02rem; display:flex; align-items:center; gap:.5rem; margin:0 0 .5rem; }
+    .phase h2 .clock { background:var(--green); color:#fff; font-size:.72rem; padding:.15rem .5rem; border-radius:999px; white-space:nowrap; }
+    .phase.done h2 .clock { background:var(--orange); }
+    .item { border:1px solid var(--line); border-left:3px solid var(--line); border-radius:7px; padding:.85rem 1rem; margin:.55rem 0; background:var(--bg); transition:border-color .15s ease, background .15s ease; }
+    .item.checked { border-left-color:var(--green); background:#eef2ee; opacity:.75; }
+    .item label.top { display:flex; gap:.6rem; align-items:flex-start; cursor:pointer; font-weight:600; font-size:.95rem; }
+    .item label.top input { margin-top:.22rem; width:1.02rem; height:1.02rem; accent-color:var(--green); cursor:pointer; }
+    .item .why { color:var(--muted); font-size:.83rem; margin:.45rem 0 0; line-height:1.45; }
+    .cmd { display:flex; align-items:stretch; gap:.4rem; margin-top:.6rem; }
+    .cmd code { flex:1; display:block; background:#0f172a; color:#e2e8f0; padding:.55rem .7rem; border-radius:6px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.8rem; white-space:pre-wrap; word-break:break-all; line-height:1.45; }
+    .cmd button { flex:0 0 auto; background:var(--green); color:#fff; border:0; border-radius:6px; padding:.4rem .7rem; font-size:.78rem; font-weight:600; cursor:pointer; }
+    .cmd button:hover { background:#4a684e; }
+    .cmd button.ok { background:var(--orange); }
+    .note { border:1px solid var(--line); border-left:3px solid var(--orange); border-radius:7px; padding:.8rem 1rem; background:#fdf6f0; font-size:.86rem; line-height:1.5; margin:1.2rem 0; }
+    footer.p { border-top:1px solid var(--line); margin-top:2.5rem; padding-top:1rem; font-size:.85rem; color:var(--muted); line-height:1.6; }
+    footer.p a { color:var(--green); }
+  </style>
+</head>
+<body>
+<!-- Pragmatic Sysadmin Global Navigation -->
+<nav style="background:#0f172a; border-bottom:1px solid #334155; padding:0.6rem 1.25rem; display:flex; justify-content:space-between; align-items:center; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; font-size:0.875rem; color:#cbd5e1; z-index:99999; position:relative;">
+  <div style="display:flex; align-items:center; gap:0.75rem;">
+    <a href="https://pragmaticsysadmin.help/" style="color:#f8fafc; font-weight:700; text-decoration:none; display:flex; align-items:center; gap:0.4rem;"><span>🐧</span> Pragmatic Sysadmin</a>
+    <span style="color:#475569;">|</span>
+    <span style="color:#94a3b8;">Free Web Tools</span>
+  </div>
+  <div style="display:flex; gap:1.25rem; align-items:center;">
+    <a href="https://pragmaticsysadmin.help/tools/" style="color:#93c5fd; text-decoration:none;">All Tools</a>
+    <a href="https://pragmaticsysadmin.help/sysadmin/" style="color:#cbd5e1; text-decoration:none;">Guides</a>
+    <a href="https://pragmaticsysadmin.help/" style="background:#2563eb; color:#fff; padding:0.25rem 0.65rem; border-radius:4px; text-decoration:none; font-weight:500; font-size:0.8rem;">Home →</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <h1>New Server: First 10 Minutes</h1>
+  <p class="sub">The onboarding checklist I run on every fresh Linux box — a home-lab VM, a €4 VPS, or a cloud instance someone handed me. Orient, patch, lock the front door, firewall, verify. Progress is saved in your browser.</p>
+
+  <div class="sticky">
+    <div class="bar"><div id="bar"></div></div>
+    <div class="bar-label"><span id="count">0 of 0 done</span><button class="reset" id="reset" type="button">↺ Reset checklist</button></div>
+  </div>
+
+  <div class="distro" role="group" aria-label="Distribution">
+    <button id="btn-deb" class="active" type="button">Debian / Ubuntu (apt)</button>
+    <button id="btn-rhel" type="button">RHEL / Fedora (dnf)</button>
+  </div>
+  <div class="phase" data-phase="1">
+    <h2><span class="clock">0–2 min</span> Orient yourself</h2>
+    <div class="item">
+      <label class="top"><input type="checkbox"> See who you are and what you're on</label>
+      <p class="why">Am I root? What distro and version? A Debian 12 box and an Ubuntu 24.04 box behave differently enough that you want to know before typing anything else.</p>
+      <div class="cmd"><code data-deb="whoami && id
+cat /etc/os-release" data-rhel="whoami && id
+cat /etc/os-release"></code><button type="button">Copy</button></div>
+    </div>
+    <div class="item">
+      <label class="top"><input type="checkbox"> Check disk, memory, and CPU</label>
+      <p class="why">Know your limits before installing anything. A 1 GB RAM box should not be your next Kubernetes node, and a full / on day one usually means a wrong-size volume.</p>
+      <div class="cmd"><code data-deb="free -h && df -h && nproc" data-rhel="free -h && df -h && nproc"></code><button type="button">Copy</button></div>
+    </div>
+    <div class="item">
+      <label class="top"><input type="checkbox"> See what's already listening</label>
+      <p class="why">Cloud images sometimes ship with services you didn't ask for. This is your baseline — snapshot it mentally so you can spot the surprise later.</p>
+      <div class="cmd"><code data-deb="ss -tulpn" data-rhel="ss -tulpn"></code><button type="button">Copy</button></div>
+    </div>
+  </div>
+
+  <div class="phase" data-phase="2">
+    <h2><span class="clock">2–4 min</span> Lock the front door (SSH)</h2>
+    <div class="item">
+      <label class="top"><input type="checkbox"> Create a non-root user with sudo</label>
+      <p class="why">Working as root all day is how "oops" becomes "outage". Give yourself a normal account and escalate only when needed.</p>
+      <div class="cmd"><code data-deb="adduser jonne
+usermod -aG sudo jonne" data-rhel="useradd -m jonne
+passwd jonne
+usermod -aG wheel jonne"></code><button type="button">Copy</button></div>
+    </div>
+    <div class="item">
+      <label class="top"><input type="checkbox"> Install your SSH key for that user</label>
+      <p class="why">Key-only login removes the password-guessing attack surface entirely. Run this on the server while you still have a working session.</p>
+      <div class="cmd"><code data-deb="sudo mkdir -p /home/jonne/.ssh
+echo 'ssh-ed25519 AAAA... your@machine' | sudo tee /home/jonne/.ssh/authorized_keys
+sudo chmod 700 /home/jonne/.ssh
+sudo chmod 600 /home/jonne/.ssh/authorized_keys
+sudo chown -R jonne:jonne /home/jonne/.ssh" data-rhel="sudo mkdir -p /home/jonne/.ssh
+echo 'ssh-ed25519 AAAA... your@machine' | sudo tee /home/jonne/.ssh/authorized_keys
+sudo chmod 700 /home/jonne/.ssh
+sudo chmod 600 /home/jonne/.ssh/authorized_keys
+sudo chown -R jonne:jonne /home/jonne/.ssh"></code><button type="button">Copy</button></div>
+    </div>
+    <div class="item">
+      <label class="top"><input type="checkbox"> TEST the new login before going further</label>
+      <p class="why">Open a second terminal and log in as the new user with the key. If it fails, do not disable root login yet — you'll lock yourself out. This checkbox is the one that saves careers.</p>
+      <div class="cmd"><code data-deb="ssh jonne@your-server" data-rhel="ssh jonne@your-server"></code><button type="button">Copy</button></div>
+    </div>
+    <div class="item">
+      <label class="top"><input type="checkbox"> Disable root login and password auth</label>
+      <p class="why">Only after the test login worked. Password auth off is the single biggest reduction in log noise you'll ever see.</p>
+      <div class="cmd"><code data-deb="sudo sed -i 's/^#\?PermitRootLogin.*/PermitRootLogin no/;s/^#\?PasswordAuthentication.*/PasswordAuthentication no/' /etc/ssh/sshd_config
+sudo sshd -t && sudo systemctl reload ssh" data-rhel="sudo sed -i 's/^#\?PermitRootLogin.*/PermitRootLogin no/;s/^#\?PasswordAuthentication.*/PasswordAuthentication no/' /etc/ssh/sshd_config
+sudo sshd -t && sudo systemctl reload sshd"></code><button type="button">Copy</button></div>
+    </div>
+  </div>
+  <div class="phase" data-phase="3">
+    <h2><span class="clock">4–6 min</span> Patch what you inherited</h2>
+    <div class="item">
+      <label class="top"><input type="checkbox"> Update everything</label>
+      <p class="why">The image you launched from was built months ago. Every unpatched CVE in it is a known hole with a public exploit. This takes the longest — start it, and do the next phase while it runs.</p>
+      <div class="cmd"><code data-deb="sudo apt update && sudo apt upgrade -y" data-rhel="sudo dnf upgrade -y"></code><button type="button">Copy</button></div>
+    </div>
+    <div class="item">
+      <label class="top"><input type="checkbox"> Turn on automatic security updates</label>
+      <p class="why">The server you set up today and stop touching in March needs the kernel patches from April. Let the boring patches apply themselves; you handle the ones that need a reboot.</p>
+      <div class="cmd"><code data-deb="sudo apt install -y unattended-upgrades
+sudo dpkg-reconfigure -plow unattended-upgrades" data-rhel="sudo dnf install -y dnf-automatic
+sudo systemctl enable --now dnf-automatic.timer"></code><button type="button">Copy</button></div>
+    </div>
+  </div>
+
+  <div class="phase" data-phase="4">
+    <h2><span class="clock">6–8 min</span> Firewall and time</h2>
+    <div class="item">
+      <label class="top"><input type="checkbox"> Enable the firewall, allow SSH first</label>
+      <p class="why">Order matters: allow SSH before you enable the filter, or the session you're typing in is the one you're about to cut off. Same story as the SSH test above.</p>
+      <div class="cmd"><code data-deb="sudo ufw allow OpenSSH
+sudo ufw --force enable
+sudo ufw status verbose" data-rhel="sudo firewall-cmd --permanent --add-service=ssh
+sudo firewall-cmd --permanent --add-service=https
+sudo firewall-cmd --reload
+sudo firewall-cmd --list-all"></code><button type="button">Copy</button></div>
+    </div>
+    <div class="item">
+      <label class="top"><input type="checkbox"> Install fail2ban</label>
+      <p class="why">Even with passwords off, bots keep knocking. fail2ban reads the knocks and bans the knockers — less noise, and a shorter log to read on Friday.</p>
+      <div class="cmd"><code data-deb="sudo apt install -y fail2ban
+sudo systemctl enable --now fail2ban" data-rhel="sudo dnf install -y fail2ban
+sudo systemctl enable --now fail2ban"></code><button type="button">Copy</button></div>
+    </div>
+    <div class="item">
+      <label class="top"><input type="checkbox"> Set the timezone</label>
+      <p class="why">Logs are evidence. Evidence with the wrong timestamp is worse than none — "the incident happened at 03:14" only means something if 03:14 is your 03:14.</p>
+      <div class="cmd"><code data-deb="sudo timedatectl set-timezone Europe/Helsinki
+timedatectl" data-rhel="sudo timedatectl set-timezone Europe/Helsinki
+timedatectl"></code><button type="button">Copy</button></div>
+    </div>
+  </div>
+
+  <div class="phase" data-phase="5">
+    <h2><span class="clock">8–10 min</span> Verify and take a baseline</h2>
+    <div class="item">
+      <label class="top"><input type="checkbox"> Check for failed services</label>
+      <p class="why">A fresh box should have zero failed units. If something is already broken on minute nine, you want to know now — not when it's load-bearing.</p>
+      <div class="cmd"><code data-deb="systemctl --failed --no-pager" data-rhel="systemctl --failed --no-pager"></code><button type="button">Copy</button></div>
+    </div>
+    <div class="item">
+      <label class="top"><input type="checkbox"> Snapshot the listening ports again</label>
+      <p class="why">Compare against the minute-one baseline. New ports should be things you installed; anything else is a question worth asking.</p>
+      <div class="cmd"><code data-deb="ss -tulpn" data-rhel="ss -tulpn"></code><button type="button">Copy</button></div>
+    </div>
+    <div class="item">
+      <label class="top"><input type="checkbox"> Reboot if the kernel was updated, then confirm you're back</label>
+      <p class="why">A kernel patch that isn't loaded isn't a patch. Reboot, confirm you can log in and the box came up clean — that's the real test of everything you just did.</p>
+      <div class="cmd"><code data-deb="sudo reboot" data-rhel="sudo reboot"></code><button type="button">Copy</button></div>
+    </div>
+  </div>
+
+  <div class="note">⚠️ <strong>The two career-saving checkboxes:</strong> test the new SSH login (phase 2) before disabling root, and allow SSH in the firewall before enabling it. Every "I locked myself out" story starts by skipping one of those.</div>
+
+  <footer class="p">
+    <p>Part of the <a href="https://pragmaticsysadmin.help/tools/">free sysadmin tools</a> collection — everything runs in your browser, nothing is uploaded.</p>
+    <p>Written after 15 years of onboarding servers, and one memorable afternoon of <em>not</em> being able to get back into a VPS. Read the companion guide: <a href="https://pragmaticsysadmin.help/sysadmin/">sysadmin guides</a>.</p>
+  </footer>
+</div>
+<script>
+(function () {
+  var KEY = "ftm-checklist-v1";
+  var DKEY = "ftm-distro";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.item input[type="checkbox"]'));
+  var codes = Array.prototype.slice.call(document.querySelectorAll('.cmd code'));
+  var bar = document.getElementById("bar");
+  var count = document.getElementById("count");
+  var btnDeb = document.getElementById("btn-deb");
+  var btnRhel = document.getElementById("btn-rhel");
+
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return []; }
+  }
+  function save(done) {
+    try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {}
+  }
+
+  function setDistro(which, persist) {
+    codes.forEach(function (c) { c.textContent = c.getAttribute("data-" + which) || ""; });
+    btnDeb.classList.toggle("active", which === "deb");
+    btnRhel.classList.toggle("active", which === "rhel");
+    if (persist) { try { localStorage.setItem(DKEY, which); } catch (e) {} }
+  }
+
+  function refresh() {
+    var done = boxes.filter(function (b) { return b.checked; }).length;
+    bar.style.width = (boxes.length ? (done / boxes.length) * 100 : 0) + "%";
+    count.textContent = done + " of " + boxes.length + " done" + (done === boxes.length && boxes.length ? " — server onboarded 🎉" : "");
+    document.querySelectorAll(".phase").forEach(function (ph) {
+      var pb = ph.querySelectorAll('input[type="checkbox"]');
+      var allDone = Array.prototype.slice.call(pb).every(function (b) { return b.checked; });
+      ph.classList.toggle("done", allDone && pb.length > 0);
+    });
+  }
+
+  // Restore state
+  var saved = load();
+  boxes.forEach(function (b, i) { b.checked = saved.indexOf(i) !== -1; });
+  var d = null;
+  try { d = localStorage.getItem(DKEY); } catch (e) {}
+  setDistro(d === "rhel" ? "rhel" : "deb", false);
+  refresh();
+
+  // Checkbox events
+  boxes.forEach(function (b, i) {
+    b.addEventListener("change", function () {
+      var done = boxes.map(function (x, j) { return x.checked ? j : -1; }).filter(function (j) { return j >= 0; });
+      save(done);
+      b.closest(".item").classList.toggle("checked", b.checked);
+      refresh();
+    });
+  });
+  document.querySelectorAll(".item").forEach(function (it) {
+    it.classList.toggle("checked", it.querySelector('input[type="checkbox"]').checked);
+  });
+
+  // Distro toggle
+  btnDeb.addEventListener("click", function () { setDistro("deb", true); });
+  btnRhel.addEventListener("click", function () { setDistro("rhel", true); });
+
+  // Copy buttons
+  document.querySelectorAll(".cmd button").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var text = btn.parentNode.querySelector("code").textContent;
+      function ok() {
+        var old = btn.textContent;
+        btn.textContent = "Copied ✓";
+        btn.classList.add("ok");
+        setTimeout(function () { btn.textContent = old; btn.classList.remove("ok"); }, 1400);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(ok, function () { fallback(); });
+      } else { fallback(); }
+      function fallback() {
+        var ta = document.createElement("textarea");
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); ok(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  // Reset
+  document.getElementById("reset").addEventListener("click", function () {
+    boxes.forEach(function (b) { b.checked = false; b.closest(".item").classList.remove("checked"); });
+    save([]);
+    refresh();
+  });
+})();
+</script>
+</body>
+</html>

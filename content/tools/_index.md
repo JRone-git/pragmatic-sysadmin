@@ -82,6 +82,12 @@ Click any tool to open it. All run client-side — nothing uploaded, no tracking
 
 <div class="tool-grid">
 
+<a href="/tools/first-ten-minutes.html" class="tool-card">
+<div class="name">New Server: First 10 Minutes</div>
+<p class="desc">The interactive onboarding checklist for any fresh Linux box: orient, patch, lock down SSH, firewall, verify. Copy-paste commands for Debian/Ubuntu and RHEL/Fedora, progress saved in your browser.</p>
+<span class="tag">checklist · new</span>
+</a>
+
 <a href="/tools/script-generator.html" class="tool-card">
 <div class="name">PowerShell/Bash Script Generator</div>
 <p class="desc">Pick your shell (PowerShell or Bash) and a task (disk check, process monitor, etc.). Get instant, copy-paste-ready code.</p>
