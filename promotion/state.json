@@ -1,6 +1,6 @@
 {
   "last_posted": {
-    "bluesky": "2026-12-30T17:06:11+00:00",
+    "bluesky": "2026-12-31T20:06:12+00:00",
     "devto": "2026-12-31T16:42:39+00:00",
     "mastodon": "2026-12-31T16:37:17+00:00"
   },
@@ -1021,8 +1021,9 @@
     "plain-english-explain-any-command-error-concept": {
       "channels": {
         "bluesky": {
-          "at": "2026-10-05T10:25:08+00:00",
-          "status": "seeded"
+          "at": "2026-12-31T20:06:12+00:00",
+          "ref": "at://did:plc:v4dlyf3ushulmfjn2ja2owpz/app.bsky.feed.post/3n5yib33st72m",
+          "status": "posted"
         },
         "devto": {
           "at": "2026-12-31T16:40:38+00:00",
