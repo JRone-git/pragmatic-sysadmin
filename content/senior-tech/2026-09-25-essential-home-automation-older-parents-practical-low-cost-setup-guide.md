@@ -1,8 +1,8 @@
 ---
-title: "Essential Home Automation for Older Parents: A Practical, Low-Cost Setup Guide"
+title: "Home Automation for Grandparents: Simple Setup Guide (2026)"
 date: 2026-09-25
 author: "Pragmatic Sysadmin"
-description: "A practical guide to setting up safe, affordable home automation for aging parents on a budget. Smart plugs from €5, DIY motion sensors, leak detectors, Zigbee, and Home Assistant — no monthly fees."
+description: "Set up home automation for grandparents in one afternoon. Smart plugs from €5, motion sensors, leak detectors, Zigbee, and Home Assistant — no monthly fees, no subscriptions. Step-by-step for non-technical users."
 draft: false
 tags: ["home-automation", "senior-tech", "smart-home", "budget-setup", "privacy", "accessibility", "diy", "esp8266", "tasmota", "esphome", "zigbee"]
 slug: essential-home-automation-older-parents-practical-setup-guide

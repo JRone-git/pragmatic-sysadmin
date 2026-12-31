@@ -1,5 +1,5 @@
 ---
-title: "Best Phones for Seniors in 2026 (Tested by Real Grandparents)"
+title: "Best Cell Phones for Seniors 2026 (Tested by Real Grandparents)"
 date: 2026-07-01T10:00:00.000Z
 categories:
   - Family Tech
