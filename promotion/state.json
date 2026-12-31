@@ -1,8 +1,8 @@
 {
   "last_posted": {
     "bluesky": "2026-12-30T17:06:11+00:00",
-    "devto": "2026-12-29T14:27:09+00:00",
-    "mastodon": "2026-12-29T14:25:07+00:00"
+    "devto": "2026-12-31T16:42:39+00:00",
+    "mastodon": "2026-12-31T16:37:17+00:00"
   },
   "posts": {
     "2fa-elderly-parent-email": {
@@ -486,6 +486,11 @@
           "at": "2026-11-19T17:27:43+00:00",
           "ref": "at://did:plc:v4dlyf3ushulmfjn2ja2owpz/app.bsky.feed.post/3n2olt26vos2f",
           "status": "posted"
+        },
+        "devto": {
+          "at": "2026-12-31T16:37:17+00:00",
+          "error": "dev.to post failed: 422 b'{\"error\":\"Canonical url has already been taken. Email support@dev.to for further details.\",\"status\":422}'",
+          "status": "failed"
         }
       },
       "published_at": "2026-11-17T00:00:00+00:00",
@@ -764,8 +769,9 @@
           "status": "seeded"
         },
         "devto": {
-          "at": "2026-10-05T10:25:08+00:00",
-          "status": "seeded"
+          "at": "2026-12-31T16:37:57+00:00",
+          "error": "dev.to post failed: 422 b'{\"error\":\"Canonical url has already been taken. Email support@dev.to for further details.\",\"status\":422}'",
+          "status": "failed"
         },
         "hn": {
           "at": "2026-10-05T10:25:08+00:00",
@@ -793,8 +799,9 @@
           "status": "seeded"
         },
         "devto": {
-          "at": "2026-10-05T10:25:08+00:00",
-          "status": "seeded"
+          "at": "2026-12-31T16:38:37+00:00",
+          "error": "dev.to post failed: 422 b'{\"error\":\"Canonical url has already been taken. Email support@dev.to for further details.\",\"status\":422}'",
+          "status": "failed"
         },
         "hn": {
           "at": "2026-10-05T10:25:08+00:00",
@@ -824,8 +831,9 @@
           "status": "seeded"
         },
         "devto": {
-          "at": "2026-10-05T10:25:08+00:00",
-          "status": "seeded"
+          "at": "2026-12-31T16:39:17+00:00",
+          "error": "dev.to post failed: 422 b'{\"error\":\"Canonical url has already been taken. Email support@dev.to for further details.\",\"status\":422}'",
+          "status": "failed"
         },
         "hn": {
           "at": "2026-10-05T10:25:08+00:00",
@@ -939,8 +947,9 @@
           "status": "seeded"
         },
         "devto": {
-          "at": "2026-10-05T10:25:08+00:00",
-          "status": "seeded"
+          "at": "2026-12-31T16:39:58+00:00",
+          "error": "dev.to post failed: 422 b'{\"error\":\"Canonical url has already been taken. Email support@dev.to for further details.\",\"status\":422}'",
+          "status": "failed"
         },
         "hn": {
           "at": "2026-10-05T10:25:08+00:00",
@@ -1016,8 +1025,9 @@
           "status": "seeded"
         },
         "devto": {
-          "at": "2026-10-05T10:25:08+00:00",
-          "status": "seeded"
+          "at": "2026-12-31T16:40:38+00:00",
+          "ref": "https://dev.to/jronegit/i-built-a-tool-that-explains-any-command-or-error-in-plain-language-179a",
+          "status": "posted"
         },
         "hn": {
           "at": "2026-10-05T10:25:08+00:00",
@@ -1083,8 +1093,9 @@
           "status": "seeded"
         },
         "devto": {
-          "at": "2026-10-05T10:25:08+00:00",
-          "status": "seeded"
+          "at": "2026-12-31T16:41:19+00:00",
+          "ref": "https://dev.to/jronegit/privacy-first-ai-for-seniors-apple-claude-and-local-llms-49ho",
+          "status": "posted"
         },
         "hn": {
           "at": "2026-10-05T10:25:08+00:00",
@@ -1131,8 +1142,9 @@
           "status": "seeded"
         },
         "devto": {
-          "at": "2026-10-05T10:25:08+00:00",
-          "status": "seeded"
+          "at": "2026-12-31T16:41:19+00:00",
+          "ref": "https://dev.to/jronegit/self-hosting-isnt-free-the-honest-math-of-running-your-own-server-20k7",
+          "status": "posted"
         },
         "hn": {
           "at": "2026-10-05T10:25:08+00:00",
@@ -1160,8 +1172,9 @@
           "status": "seeded"
         },
         "devto": {
-          "at": "2026-10-05T10:25:08+00:00",
-          "status": "seeded"
+          "at": "2026-12-31T16:41:59+00:00",
+          "ref": "https://dev.to/jronegit/setting-up-a-home-lab-a-beginners-guide-3dnm",
+          "status": "posted"
         },
         "hn": {
           "at": "2026-10-05T10:25:08+00:00",
@@ -1189,8 +1202,9 @@
           "status": "seeded"
         },
         "devto": {
-          "at": "2026-10-05T10:25:08+00:00",
-          "status": "seeded"
+          "at": "2026-12-31T16:42:39+00:00",
+          "ref": "https://dev.to/jronegit/how-to-set-up-an-iphone-for-an-elderly-parent-in-30-minutes-1i17",
+          "status": "posted"
         },
         "hn": {
           "at": "2026-10-05T10:25:08+00:00",
@@ -1589,6 +1603,11 @@
         "devto": {
           "at": "2026-12-29T14:25:47+00:00",
           "ref": "https://dev.to/jronegit/why-does-plugging-in-a-usb-device-still-feel-like-2005-and-should-i-fix-it-k5l",
+          "status": "posted"
+        },
+        "mastodon": {
+          "at": "2026-12-31T16:37:17+00:00",
+          "ref": "https://mastodon.social/@JRone/117881899342482017",
           "status": "posted"
         }
       },
