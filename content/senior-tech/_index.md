@@ -1,6 +1,6 @@
 ---
-title: "Senior & Family Tech"
-description: "Practical tech guides for helping aging parents stay safe online, choosing the right phones, and setting up a secure home network. No jargon, no BS."
+title: "Senior Tech for Aging Parents: Phones, Safety & Setup"
+description: "Jargon-free guides for helping aging parents with phones, online safety, scams, and home Wi-Fi — tested on real seniors by a working sysadmin."
 ---
 
 Practical technology guides for families. If you're helping a parent, grandparent, or aging loved one navigate technology, you're in the right place.

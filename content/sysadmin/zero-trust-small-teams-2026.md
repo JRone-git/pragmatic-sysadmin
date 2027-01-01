@@ -2,7 +2,7 @@
 title: "Zero Trust for Small Teams: Practical Steps"
 author: "Pragmatic Sysadmin"
 date: "2025-10-26T00:00:00.000Z"
-description: "How to implement zero trust security in small organizations without breaking the bank."
+description: "Zero trust without a dedicated security team: practical steps, free and cheap tools, and a realistic rollout plan for small IT teams on lean budgets."
 tags: ["security", "zero trust", "sysadmin", "small business"]
 draft: false
 aliases:

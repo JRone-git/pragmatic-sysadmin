@@ -2,7 +2,7 @@
 title: "Replace Google Photos with Immich (The Honest 2026 Guide)"
 date: 2026-11-10
 draft: false
-description: "Immich gives you Google Photos on your own disk — but it needs 8 GB of RAM, a public endpoint and a few sharp edges. Here is what actually happens."
+description: "Immich gives you Google Photos on your own disk — free and private. But it needs 8 GB of RAM, a public endpoint, and a few sharp edges. Here's what actually happens."
 tags: ["self-hosted", "immich", "photos", "privacy", "docker"]
 categories: ["System administration"]
 author: "Pragmatic Sysadmin"

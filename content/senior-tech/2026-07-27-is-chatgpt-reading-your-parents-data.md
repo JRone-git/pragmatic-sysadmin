@@ -9,8 +9,8 @@ ShowToc: true
 TocOpen: false
 canonicalUrl: "https://pragmaticsysadmin.help/senior-tech/2026-07-27-is-chatgpt-reading-your-parents-data/"
 seo:
-  title: "Is ChatGPT Reading Your Parents' Data? AI Privacy Explained (2026)"
-  description: "What ChatGPT, Claude, and Gemini do with chat logs, how to turn off model training, and what your elderly parents should never type into an AI in 2026."
+  title: "Is ChatGPT Reading Your Parents' Data? How to Stop It"
+  description: "ChatGPT trains on free-tier chats by default. How to turn it off for your parents, which AI apps are private, and what seniors should never type into an AI (2026)."
 faq:
   - question: "Does ChatGPT use my parents' conversations to train its models?"
     answer: "Yes, by default, on the free tier. OpenAI's terms allow free-tier conversations to be sampled into training data. ChatGPT Plus and Pro subscriptions have training disabled by default. The free-tier training can be turned off by disabling \"Chat history & training\" in Settings → Data Controls."

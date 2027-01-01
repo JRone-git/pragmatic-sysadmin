@@ -1,7 +1,7 @@
 ---
-title: "Tools I Actually Use Daily (Honest Recommendations for Sysadmins and Family Caregivers)"
+title: "Tools I Actually Use: Sysadmin & Caregiver Picks (2026)"
 date: 2026-06-30T14:00:00.000Z
-description: "A curated list of the hosting, security, monitoring, senior-tech, and productivity tools I actually use every day. Both audiences — sysadmins and people helping their parents with technology. Updated quarterly."
+description: "Hosting, security, monitoring, and senior-tech tools a working sysadmin actually uses daily — honest picks for sysadmins and family caregivers. No sponsors."
 author: "Pragmatic Sysadmin"
 ---
 

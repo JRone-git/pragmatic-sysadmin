@@ -2,7 +2,7 @@
 title: "Sysadmin Myths Busted: What Actually Works in 2026"
 date: 2025-10-19
 draft: false
-description: "Debunking the most persistent sysadmin myths with real-world solutions for 2026."
+description: "The sysadmin myths that waste your time in 2026 — cloud costs, backups, 'more monitoring is better' — busted with what actually works in modern IT."
 tags: ["sysadmin", "myths", "productivity", "automation"]
 aliases:
   - /posts/sysadmin-myths-busted-2026/

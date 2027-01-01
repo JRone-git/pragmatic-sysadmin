@@ -1,8 +1,8 @@
 ---
-title: "Tech in a Busy Household: Balancing Home Networks, Gaming Rigs, and DIY Tinkering"
+title: "Home Network QoS for a Busy Household: Gaming & Homelab"
 date: 2026-10-28
 author: "Pragmatic Sysadmin"
-description: "A practical guide to running a home network with gaming PCs, smart home, kids' devices, and your own homelab projects in it. Segmentation, QoS, IP management, and a tinkering budget that keeps the family online."
+description: "How to configure QoS on a home network so gaming, video calls, streaming, and homelab tinkering stop fighting for bandwidth — plus router picks and IP management."
 draft: false
 tags: ["networking", "homelab", "gaming", "wifi", "router", "qos", "home-lab"]
 slug: tech-in-a-busy-household-networks-gaming-rigs-diy-tinkering

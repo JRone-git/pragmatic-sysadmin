@@ -1,8 +1,8 @@
 ---
-title: "Plex vs Jellyfin in 2026: The Paywall and the Hardware"
+title: "Plex vs Jellyfin in 2026: Free Forever vs a $749 Paywall"
 date: 2026-11-10
 draft: false
-description: "Plex put remote streaming behind a subscription in 2025 and raised the lifetime pass to $749.99. Jellyfin has never had a paid tier. Here is what changes."
+description: "Plex put remote streaming behind a paywall and raised its lifetime pass to $749.99. Jellyfin is completely free. Real costs, hardware needs, and which to pick."
 tags: ["self-hosted", "streaming", "media-server", "homelab", "privacy"]
 categories: ["System administration"]
 author: "Pragmatic Sysadmin"
