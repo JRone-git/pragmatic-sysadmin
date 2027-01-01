@@ -3,11 +3,11 @@
 **Subreddit:** r/techsupport
 
 **Title:**
-> Local LLMs as System Tooling: Running Sub-3B Models on Edge and Budget Hardware
+> Run a Local LLM on Old Hardware (Sub-3B Models That Work)
 
 **Body:**
 
-You need an AI assistant that runs on your own machine. Here is how to set up a local sub-3B model for privacy and reliability without buying new hardware.
+You don't need a GPU or new hardware. How to run sub-3B local LLMs on old machines — private AI that works offline, with setup steps and real performance numbers.
 
 Full write-up (no paywall, no tracking): https://pragmaticsysadmin.help/senior-tech/2026-10-05-local-llms-as-system-tooling-running-sub-3b-models/
 

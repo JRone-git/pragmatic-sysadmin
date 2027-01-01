@@ -5,7 +5,7 @@
 
 **Body:**
 
-Stop drowning in log files. Learn how to find the exact problem in millions of lines of logs without losing your mind.
+Find the one error that matters in a 50GB log file. Practical grep, journalctl, and log-reading techniques that turn hours of scrolling into minutes.
 
 Full write-up with the commands and checklists:
 https://pragmaticsysadmin.help/sysadmin/2025-12-17-the-art-of-reading-logs-like-a-detective-finding-needles-in-haystacks/

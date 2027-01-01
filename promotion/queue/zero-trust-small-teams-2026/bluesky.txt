@@ -1,4 +1,4 @@
-How to implement zero trust security in small organizations without breaking the bank.
+Zero trust without a dedicated security team: practical steps, free and cheap tools, and a realistic rollout plan for small IT teams on lean budgets.
 
 https://pragmaticsysadmin.help/sysadmin/zero-trust-small-teams-2026/
 

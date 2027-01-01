@@ -7,7 +7,7 @@
 
 **Body:**
 
-Immich gives you Google Photos on your own disk — but it needs 8 GB of RAM, a public endpoint and a few sharp edges. Here is what actually happens.
+Immich gives you Google Photos on your own disk — free and private. But it needs 8 GB of RAM, a public endpoint, and a few sharp edges. Here's what actually happens.
 
 Full write-up (no paywall, no tracking): https://pragmaticsysadmin.help/sysadmin/2026-11-10-replace-google-photos-with-immich/
 

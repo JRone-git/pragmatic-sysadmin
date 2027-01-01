@@ -1,5 +1,5 @@
 ---
-title: "Local LLMs as System Tooling: Running Sub-3B Models on Edge and Budget Hardware"
+title: "Run a Local LLM on Old Hardware (Sub-3B Models That Work)"
 canonical_url: https://pragmaticsysadmin.help/senior-tech/2026-10-05-local-llms-as-system-tooling-running-sub-3b-models/
 tags: ai, localllm, privacy, seniortech
 ---

@@ -1,7 +1,7 @@
 {
   "slug": "the-art-of-reading-logs-like-a-detective-finding-needles-in-haystacks",
   "title": "The Art of Reading Logs Like a Detective: Finding Needles in Haystacks",
-  "description": "Stop drowning in log files. Learn how to find the exact problem in millions of lines of logs without losing your mind.",
+  "description": "Find the one error that matters in a 50GB log file. Practical grep, journalctl, and log-reading techniques that turn hours of scrolling into minutes.",
   "tags": [
     "logging",
     "troubleshooting",

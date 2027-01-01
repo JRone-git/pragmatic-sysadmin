@@ -1,5 +1,5 @@
 ---
-title: "Plex vs Jellyfin in 2026: The Paywall and the Hardware"
+title: "Plex vs Jellyfin in 2026: Free Forever vs a $749 Paywall"
 canonical_url: https://pragmaticsysadmin.help/sysadmin/2026-11-10-plex-vs-jellyfin-the-paywall-and-the-hardware/
 tags: selfhosted, streaming, mediaserver, homelab
 ---

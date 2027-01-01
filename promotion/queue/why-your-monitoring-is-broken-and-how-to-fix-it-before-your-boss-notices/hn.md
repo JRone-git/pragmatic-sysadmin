@@ -5,7 +5,7 @@
 
 **Body:**
 
-Your monitoring says everything is fine and your users still file tickets. The blind spots, the fixes, and how to prove it works.
+Your monitoring says all clear and users still file tickets. The blind spots behind silent failures, the fixes, and how to prove your alerting actually works.
 
 Full write-up with the commands and checklists:
 https://pragmaticsysadmin.help/sysadmin/2025-11-06-why-your-monitoring-is-broken-and-how-to-fix-it-before-your-boss-notices/

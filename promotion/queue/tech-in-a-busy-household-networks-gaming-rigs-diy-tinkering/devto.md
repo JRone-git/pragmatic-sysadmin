@@ -1,5 +1,5 @@
 ---
-title: "Tech in a Busy Household: Balancing Home Networks, Gaming Rigs, and DIY Tinkering"
+title: "Home Network QoS for a Busy Household: Gaming & Homelab"
 canonical_url: https://pragmaticsysadmin.help/sysadmin/tech-in-a-busy-household-networks-gaming-rigs-diy-tinkering/
 tags: networking, homelab, gaming, wifi
 ---
