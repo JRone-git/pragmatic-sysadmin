@@ -1,0 +1,5 @@
+Build a containerization homelab on one cheap mini PC: hardware sizing, Docker Compose layout, reverse proxy with TLS, when to graduate to K3s…
+
+https://pragmaticsysadmin.help/sysadmin/2027-01-01-how-to-build-a-homelab-for-containerization/
+
+#homelab #docker #containers

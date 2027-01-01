@@ -1,6 +1,6 @@
 {
   "last_posted": {
-    "bluesky": "2026-12-31T20:06:12+00:00",
+    "bluesky": "2027-01-01T20:15:08+00:00",
     "devto": "2027-01-01T16:56:07+00:00",
     "mastodon": "2026-12-31T16:37:17+00:00"
   },
@@ -728,6 +728,20 @@
       "section": "sysadmin",
       "title": "How to Actually Reduce Your Cloud Spend Before Year-End 2025",
       "url": "https://pragmaticsysadmin.help/sysadmin/how-reduce-cloud-spend-before-year-end-2025/"
+    },
+    "how-to-build-a-homelab-for-containerization": {
+      "channels": {
+        "bluesky": {
+          "at": "2027-01-01T20:15:08+00:00",
+          "ref": "at://did:plc:v4dlyf3ushulmfjn2ja2owpz/app.bsky.feed.post/3n62z7xv4b52z",
+          "status": "posted"
+        }
+      },
+      "published_at": "2027-01-01T00:00:00+00:00",
+      "queued_at": "2027-01-01T20:15:05+00:00",
+      "section": "sysadmin",
+      "title": "How to Build a Homelab for Containerization (2026 Edition)",
+      "url": "https://pragmaticsysadmin.help/sysadmin/2027-01-01-how-to-build-a-homelab-for-containerization/"
     },
     "i-built-my-own-jarvis-local-multi-agent-ai-assistant": {
       "channels": {
